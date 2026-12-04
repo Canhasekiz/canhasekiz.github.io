@@ -710,7 +710,7 @@ function openRoute() {
 /* ------------------------------------------------------------------ baslat */
 function boot() {
   sfx.setPack('chip');
-  sfx.ambient('rain');
+  // Ortam sesi yok: 'rain' surekli tiz cizirti olarak duyuluyordu (kullanici sikayeti 05.12).
   chrome = mountChrome({
     page: SKIN, skin: SKIN,
     onAbout: () => viaPiko(PIKO.about, openAbout),
