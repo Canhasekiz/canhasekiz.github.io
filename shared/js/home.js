@@ -1,0 +1,54 @@
+// Karsilama sayfasi.
+import { t, applyI18n, onLang } from './i18n.js';
+import { mountChrome } from './chrome.js';
+import { openAbout, openContact, openFromRoute, isViewerOpen } from './viewer.js';
+import { sfx } from './sound.js';
+import { el, lastTheme } from './util.js';
+
+const DICT = {
+  skipMain: { tr: 'İçeriğe geç', en: 'Skip to content' },
+  role: { tr: 'MİMAR', en: 'ARCHITECT' },
+  portfolio: { tr: 'PORTFOLYO 2026', en: 'PORTFOLIO 2026' },
+  pickH: { tr: 'Bir deneyim seç', en: 'Pick an experience' },
+  pickP: {
+    tr: 'Aynı projeler, üç farklı oda. Hepsinde sesli, animasyonlu bir gezinti var; acelen varsa hızlı bakışa geç.',
+    en: 'The same projects in three different rooms, each an animated tour with sound. In a hurry? Use the quick view.',
+  },
+  dAtolye: {
+    tr: 'Bodrum manzaralı çizim atölyesi. Kübo rafları gösterir; pafta kendini çizer, proje bir şarkıyla açılır.',
+    en: 'A drawing studio with a view of Bodrum. Kubo shows you the shelves; the sheet draws itself and the project opens with a song.',
+  },
+  dKonsol: {
+    tr: 'Retro bir oda. Piko kartuşu takar, CRT televizyon açılış ekranıyla projeyi başlatır.',
+    en: 'A retro room. Piko plugs in the cartridge and the CRT boots the project with a title screen.',
+  },
+  dMaket: {
+    tr: '3D maket masası. Her proje bir maket; kamera içine uçar, 1/100 ölçekli Mini rehberlik eder.',
+    en: 'A 3D model table. Every project is a maquette; the camera flies inside, guided by Mini, a 1:100 figure.',
+  },
+  enter: { tr: 'Gir →', en: 'Enter →' },
+  foot: { tr: 'Mimarlık / İç mekân / Uygulama', en: 'Architecture / Interiors / Construction' },
+  lastVisit: { tr: ' · son ziyaret', en: ' · last visited' },
+  credit: { tr: 'Sesler ve müzik bu site için özgün üretildi.', en: 'All sounds and music were made for this site.' },
+};
+
+mountChrome({ page: 'home', skin: 'default' });
+const apply = () => {
+  applyI18n(document, DICT);
+  document.title = document.documentElement.lang === 'en'
+    ? 'Ahmet Can Hasekiz · Architect · Portfolio 2026'
+    : 'Ahmet Can Hasekiz · Mimar · Portfolyo 2026';
+};
+apply();
+onLang(apply);
+
+const BACK = { tr: 'Geri dön', en: 'Back' };
+document.querySelector('[data-act="about"]').addEventListener('click', () => openAbout({ skin: 'default', backLabel: BACK }));
+document.querySelector('[data-act="contact"]').addEventListener('click', () => openContact({ skin: 'default', backLabel: BACK }));
+document.querySelectorAll('.exp').forEach((a) => {
+  a.addEventListener('pointerenter', () => sfx.play('hover'));
+  if (a.dataset.theme === lastTheme()) a.querySelector('.exp__no').append(el('span', { 'data-i18n': 'lastVisit' }, t(DICT.lastVisit)));
+});
+openFromRoute({ skin: 'default', backLabel: BACK });
+// Ileri tusu / sayfa ici #/... baglantisi: viewer kapaliyken rotayi ac.
+window.addEventListener('hashchange', () => { if (!isViewerOpen()) openFromRoute({ skin: 'default', backLabel: BACK }); });

@@ -1,0 +1,329 @@
+/* Maket temasi: studyo zemini, 3B tuval, erisilebilir maket butonlari, bilgi karti, deri degiskenleri. */
+.theme-maket {
+  --mk-ink: #1d2420;
+  --mk-bg-1: #fbfaf6;
+  --mk-bg-2: #ece8de;
+  --mk-bg-3: #dfd9cc;
+  background:
+    radial-gradient(120% 90% at 50% 18%, var(--mk-bg-1) 0%, var(--mk-bg-2) 62%, var(--mk-bg-3) 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.mk { position: fixed; inset: 0; outline: none; }
+
+/* --------------------------------------------------------------- sahne */
+.mk-stage {
+  position: absolute; inset: 0;
+  z-index: var(--z-scene);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mk-stage.is-pointing { cursor: pointer; }
+.mk-stage.is-drag, .mk-stage.is-drag * { cursor: grabbing !important; }
+.mk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 600ms ease; }
+.is-ready .mk-canvas { opacity: 1; }
+
+/* baslik + ipucu */
+.mk-title {
+  position: absolute; z-index: var(--z-hud); left: 28px; top: calc(var(--chrome-h) + 18px);
+  pointer-events: none; color: var(--green);
+}
+.mk-title h1 {
+  font: 900 clamp(22px, 1.6vw + 8px, 30px)/1 var(--font-head); letter-spacing: -.015em;
+}
+.mk-title h1::after { content: ''; display: block; width: 44px; height: 4px; margin-top: 10px; background: var(--terra); }
+.mk-kicker {
+  font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 9px;
+}
+.mk-hint {
+  position: absolute; z-index: var(--z-hud); right: 28px; top: calc(var(--chrome-h) + 20px);
+  display: flex; align-items: center; gap: 8px;
+  font: 500 12px/1 var(--font-mono); color: var(--muted); letter-spacing: .04em;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(251, 250, 246, .7);
+  pointer-events: none; transition: opacity 500ms ease;
+}
+.mk.has-dragged .mk-hint { opacity: 0; }
+
+/* bolge etiketleri (masaya basili gibi) */
+.mk-zones { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.mk-zone {
+  position: absolute; left: 0; top: 0;
+  display: flex; align-items: baseline; gap: 8px; white-space: nowrap;
+  font: 600 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: #5b4a33;
+  translate: 0 -60%;
+}
+.mk-zone small { font: 500 10px/1 var(--font-mono); color: rgba(91, 74, 51, .7); letter-spacing: .08em; }
+/* kesim altliginin arka kenarina yapisik yesil sekme: ahsapta da altlikta da okunur */
+.mk-zone[data-group="academic"] { color: #eef4ef; background: #2b5f4d; padding: 4px 7px 3px; border-radius: 3px 3px 0 0; }
+.mk-zone[data-group="academic"] small { color: rgba(233, 241, 234, .75); }
+.mk-zone[data-group="tool"] { color: #4f3b22; }
+.mk-zone { transition: opacity 220ms ease; }
+.mk-zone.is-dim { opacity: .14; }
+.mk-zone.is-tight { font-size: 10px; letter-spacing: .05em; gap: 5px; }
+
+/* --------------------------------------------------------------- maket butonlari (3B modunda gorunmez hedef + etiket) */
+.mk-list { position: absolute; inset: 0; z-index: 2; pointer-events: none; outline: none; }
+.mk-group, .mk-ul, .mk-ul li { display: block; margin: 0; padding: 0; list-style: none; }
+.mk-gh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mk-obj {
+  position: absolute; left: -9999px; top: 0; width: 60px; height: 60px; min-width: 44px; min-height: 44px;
+  padding: 0; margin: 0; border: 0; background: transparent; color: var(--green);
+  pointer-events: auto; cursor: pointer; border-radius: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.mk-obj:focus-visible { outline: none; }
+.mk-obj::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 16px;
+  border: 2px solid var(--terra); box-shadow: 0 0 0 4px rgba(251, 250, 246, .75);
+  opacity: 0; transform: scale(.97); transition: opacity 160ms ease, transform 200ms var(--ease-out);
+  pointer-events: none;
+}
+.mk-obj:focus-visible::after { opacity: 1; transform: none; }
+.mk-fc { display: none; }
+
+.mk-tag {
+  position: absolute; left: var(--tx, 50%); top: var(--ty, 100%);
+  transform: translate(-50%, 6px);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 4px 8px 4px 6px; border-radius: 4px;
+  background: rgba(251, 250, 246, .9); border: 1px solid rgba(17, 63, 49, .14);
+  box-shadow: 0 1px 2px rgba(40, 30, 10, .08);
+  font: 500 11.5px/1.1 var(--font-mono); color: var(--green); letter-spacing: .01em;
+  transition: background 160ms ease, color 160ms ease, transform 200ms var(--ease-out);
+}
+.mk-tag b { font-weight: 600; color: var(--muted); }
+.mk-tag__sw { width: 8px; height: 8px; border-radius: 2px; background: var(--acc); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.mk-obj:hover .mk-tag, .mk-obj:focus-visible .mk-tag, .mk-obj.is-sel .mk-tag {
+  background: var(--green); color: #fff; border-color: var(--green);
+}
+.mk-obj:hover .mk-tag b, .mk-obj:focus-visible .mk-tag b, .mk-obj.is-sel .mk-tag b { color: rgba(255, 255, 255, .72); }
+/* dikey duzen: etiket sutun araligini asmaz (--tag-max, maket.js fitTags); sigmayan varsa
+   tum etiketler iki satir olur (no ustte, kisa ad altta) */
+.mk[data-layout="tall"] .mk-tag { max-width: var(--tag-max, none); }
+.mk-list.is-stack .mk-tag {
+  flex-direction: column; align-items: flex-start; gap: 1px;
+  white-space: normal; text-align: left; padding-top: 3px; padding-bottom: 4px;
+}
+.mk-list.is-stack .mk-tag__sw { display: none; }
+.mk-list.is-stack .mk-tag { border-left: 3px solid var(--acc); }
+
+/* --------------------------------------------------------------- bilgi karti */
+.mk-card {
+  position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+  width: max-content; max-width: min(300px, calc(100vw - 32px));
+  display: grid; gap: 5px;
+  padding: 12px 14px 12px; border-radius: 10px;
+  background: #fffefb; border: 1px solid rgba(17, 63, 49, .14);
+  box-shadow: 0 14px 34px -12px rgba(40, 30, 10, .35), 0 2px 6px rgba(40, 30, 10, .08);
+  color: var(--ink);
+  animation: mk-card-in 200ms var(--ease-out);
+}
+.mk-card::before {
+  content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--acc);
+}
+@keyframes mk-card-in { from { opacity: 0; } }
+.mk-card { transition: opacity 180ms ease; }
+.mk-card.is-off { opacity: 0; }
+.mk-card__k { display: flex; align-items: center; gap: 7px; font: 500 10.5px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mk-card__k i { display: none; }
+.mk-card__t { font: 800 17px/1.15 var(--font-head); color: var(--green); letter-spacing: -.005em; }
+.mk-card__ty { font: 400 13px/1.35 var(--font-body); color: var(--muted); }
+.mk-card__h { margin-top: 3px; font: 600 11px/1.2 var(--font-mono); color: var(--terra); letter-spacing: .04em; }
+
+/* --------------------------------------------------------------- gecis rengi (kapak renklerine yumusak gecis) */
+.mk-wash {
+  position: fixed; inset: 0; z-index: calc(var(--z-viewer) - 1); pointer-events: none;
+  opacity: 0; transition: opacity 700ms ease;
+  background: var(--paper);
+}
+.mk-wash.is-fast { transition-duration: 160ms; }
+.mk-wash { overflow: hidden; }
+.mk-wash__img {
+  position: absolute; inset: -8%; background: center / cover no-repeat;
+  filter: blur(42px) saturate(1.12); transform: scale(1.08);
+}
+/* ucus sirasinda etiketler ve baslik cekilir */
+.mk-title, .mk-zones, .mk-list .mk-tag { transition: opacity 260ms ease; }
+.mk.is-flying .mk-title, .mk.is-flying .mk-hint, .mk.is-flying .mk-zones, .mk.is-flying .mk-tag, .mk.is-flying .mk-card { opacity: 0; }
+
+/* --------------------------------------------------------------- dikey telefon */
+@media (max-width: 699px) {
+  .mk-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mk-hint { display: none; }
+  .mk-tag {
+    font-size: 10px; line-height: 1.15; padding: 3px 5px; gap: 4px;
+    white-space: normal; width: max-content; max-width: 88px; text-align: left;
+  }
+  .mk-tag__sw { display: none; }
+  .mk-tag { border-left: 3px solid var(--acc); }
+  .mk-tag b { font-size: 9.5px; }
+  .mk--flat .mk-title { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .mk--flat .mk { padding-bottom: 210px; }
+  .mk-zone { font-size: 10px; letter-spacing: .12em; }
+  .mk-card { width: calc(100vw - 24px); max-width: 520px; }
+}
+/* cok dar telefon (360 px): tek satir etiket sutun araligina sigsin */
+@media (max-width: 374px) {
+  .mk-tag { font-size: 9.5px; padding: 3px 4px; gap: 3px; }
+  .mk-tag b { font-size: 9px; }
+}
+
+/* --------------------------------------------------------------- WebGL yedegi: kart listesi */
+.mk--flat { overflow: auto; }
+.mk--flat .mk { position: static; min-height: 100vh; padding: calc(var(--chrome-h) + 24px) clamp(16px, 4vw, 48px) 140px; display: flex; flex-direction: column; }
+.mk--flat .mk-nogl { order: 1; }
+.mk--flat .mk-stage { order: 2; }
+.mk--flat .mk-title { position: static; margin-bottom: 14px; }
+.mk--flat .mk-hint, .mk--flat .mk-zones { display: none; }
+.mk--flat .mk-stage { position: static; touch-action: auto; user-select: auto; }
+.mk-nogl { max-width: 62ch; color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+.mk--flat .mk-list { position: static; pointer-events: auto; display: grid; gap: 28px; max-width: 1200px; }
+.mk--flat .mk-gh {
+  position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+  display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px;
+  font: 800 18px/1.1 var(--font-head); color: var(--green);
+}
+.mk--flat .mk-gh__n { font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.mk--flat .mk-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.mk--flat .mk-ul li { display: block; }
+.mk--flat .mk-obj {
+  position: relative; left: auto; top: auto; width: 100%; height: 100%; min-height: 120px;
+  display: block; text-align: left; padding: 16px 16px 14px; border-radius: 10px;
+  background: #fffefb; border: 1px solid rgba(17, 63, 49, .14);
+  box-shadow: 0 1px 2px rgba(40, 30, 10, .06);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms ease;
+}
+.mk--flat .mk-obj::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 0 0 10px 10px; background: var(--acc); }
+.mk--flat .mk-obj:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(40, 30, 10, .35); }
+.mk--flat .mk-tag { display: none; }
+.mk--flat .mk-fc { display: grid; gap: 4px; }
+.mk-fc__no { font: 600 12px/1 var(--font-mono); color: var(--muted); }
+.mk-fc__t { font: 800 16px/1.2 var(--font-head); color: var(--green); }
+.mk-fc__ty { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.mk-fc__y { font: 500 12px/1 var(--font-mono); color: var(--muted); margin-top: 4px; }
+
+/* --------------------------------------------------------------- deriler */
+.chr[data-skin="maket"], .chr__drawer[data-skin="maket"] {
+  --chr-bg: color-mix(in srgb, #fbfaf6 78%, transparent);
+  --chr-border: rgba(17, 63, 49, .1);
+  --chr-panel-bg: #fbfaf6;
+  --chr-radius: 8px;
+}
+
+.dlg[data-skin="maket"] {
+  --dlg-bg: #fffefb;
+  --dlg-ink: var(--ink);
+  --dlg-border: rgba(17, 63, 49, .16);
+  --dlg-border-w: 1px;
+  --dlg-radius: 14px;
+  --dlg-shadow: 0 18px 40px -16px rgba(40, 30, 10, .38), 0 2px 6px rgba(40, 30, 10, .08);
+  --dlg-name-bg: var(--terra);
+  --dlg-name-ink: #fff;
+  --dlg-size: clamp(15px, .7vw + 10px, 18px);
+  --dlg-max: 640px;
+  --dlg-next: var(--terra);
+}
+.dlg[data-skin="maket"] .dlg__name { border-radius: 999px; padding: 6px 12px; font-size: 11px; left: 58px; }
+/* konusan Mini'nin portresi (ad etiketinin solunda) */
+.mk-ava {
+  position: absolute; left: 12px; top: 0; width: 40px; height: 40px; transform: translateY(-62%);
+  border-radius: 50%; background: #efe9dc; border: 2px solid #fffefb;
+  box-shadow: 0 0 0 1px rgba(17, 63, 49, .16), 0 4px 10px -4px rgba(40, 30, 10, .35);
+  overflow: hidden; pointer-events: none;
+}
+.mk-ava svg { display: block; width: 100%; height: 100%; }
+.mk-ava.is-talk svg { animation: mk-ava-talk 420ms ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes mk-ava-talk { to { transform: translateY(-1.5px) rotate(-2deg); } }
+/* sahnede konusma isareti: Mini'nin basinin ustunde kiremit ok */
+.mk-mark {
+  position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none;
+  width: 0; height: 0; opacity: 0; transition: opacity 180ms ease;
+}
+.mk-mark.is-on { opacity: 1; }
+.mk-mark i {
+  position: absolute; left: -9px; bottom: 4px; width: 18px; height: 18px; border-radius: 50% 50% 50% 0;
+  background: var(--terra); border: 2px solid #fffefb; transform: rotate(-45deg);
+  box-shadow: 0 3px 8px -2px rgba(40, 30, 10, .4);
+}
+.mk-mark.is-talk i { animation: mk-mark-bob 520ms ease-in-out infinite alternate; }
+@keyframes mk-mark-bob { to { translate: 0 -3px; } }
+.mk.is-flying .mk-mark { opacity: 0; }
+
+/* Proje sayfasi: maket malzemesi. Acik balsa/karton zemin, gri mukavva cizgiler, kesik koseli
+   kartlar (maket kartonu gibi), 1/100 olcek cubugu motifi (kicker ve baslik alti). Atolye'nin
+   kagit/pafta izgarasindan ve Konsol'un koyu ekranindan ayrisir. */
+.pv[data-skin="maket"] {
+  --pv-bg: #F3EEE3;
+  --pv-bg-2: #FBF8F1;
+  --pv-ink: var(--ink);
+  --pv-muted: #5a5f58;
+  --pv-head: var(--green);
+  --pv-head-2: var(--terra);
+  --pv-accent: var(--terra);
+  --pv-line: #cfc6b4;
+  --pv-line-strong: #b3a993;
+  --pv-radius: 2px;
+  --pv-backdrop: rgba(224, 216, 199, .72);
+  --pv-bar-bg: color-mix(in srgb, #EEE7D8 92%, transparent);
+  --pv-btn-bg: #FBF8F1;
+  --pv-btn-ink: var(--green);
+  --pv-btn-border: #b3a993;
+  --pv-enter: scale(1.025);
+  --mk-cut: 10px;
+}
+.pv[data-skin="maket"] .pv__sheet {
+  transition: opacity 420ms ease, transform 700ms var(--ease-out);
+  /* balsa lifi: cok hafif dikey damar */
+  background-color: var(--pv-bg);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(150, 118, 70, .035) 0 1px, transparent 1px 5px, rgba(150, 118, 70, .02) 5px 7px, transparent 7px 13px);
+}
+.pv[data-skin="maket"] .pv__bar {
+  /* ust cubugun alt kenari: cetvel taksimati */
+  border-bottom: 1px solid var(--pv-line-strong);
+  background-image: repeating-linear-gradient(90deg, var(--pv-line-strong) 0 1px, transparent 1px 10px);
+  background-size: 100% 5px; background-repeat: no-repeat; background-position: 0 100%;
+}
+.pv[data-skin="maket"] .pv__btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.pv[data-skin="maket"] .pv__lb .pv__btn:hover { background: transparent; color: inherit; border-color: currentColor; }
+/* kicker: 1/100 olcek cubugu (siyah-beyaz dort bolme) */
+.pv[data-skin="maket"] .pv__kicker::before {
+  width: 40px; height: 6px; background:
+    linear-gradient(90deg, var(--pv-head) 0 25%, #fffefb 25% 50%, var(--pv-head) 50% 75%, #fffefb 75% 100%);
+  box-shadow: inset 0 0 0 1px var(--pv-head);
+}
+/* baslik alti: taksimatli cetvel, ilk bolme vurgu renginde */
+.pv[data-skin="maket"] .pv__title::after {
+  width: 120px; height: 8px; margin-top: 18px;
+  background:
+    linear-gradient(90deg, var(--pv-head-2) 0 30px, transparent 30px),
+    repeating-linear-gradient(90deg, var(--pv-head) 0 1.5px, transparent 1.5px 10px) 0 100% / 100% 8px no-repeat,
+    linear-gradient(var(--pv-head), var(--pv-head)) 0 100% / 100% 1.5px no-repeat;
+}
+/* kesik koseli kartlar (maket kartonu) */
+.pv[data-skin="maket"] .pv__hl,
+.pv[data-skin="maket"] .pv__step,
+.pv[data-skin="maket"] .pv__pncard,
+.pv[data-skin="maket"] .pv__cbtn,
+.pv[data-skin="maket"] .pv__output {
+  clip-path: polygon(var(--mk-cut) 0, 100% 0, 100% calc(100% - var(--mk-cut)), calc(100% - var(--mk-cut)) 100%, 0 100%, 0 var(--mk-cut));
+}
+.pv[data-skin="maket"] .pv__hl { background: var(--pv-bg-2); box-shadow: inset 0 0 0 1px var(--pv-line); }
+.pv[data-skin="maket"] .pv__pncard, .pv[data-skin="maket"] .pv__cbtn { background: var(--pv-bg-2); }
+.pv[data-skin="maket"] .pv__zoom { box-shadow: 0 0 0 1px var(--pv-line); }
+.pv[data-skin="maket"] .pv__facts { border-top-width: 3px; }
+.pv[data-skin="maket"] .pv__fact { border-bottom-style: dashed; }
+.pv[data-skin="maket"] .pv__foot { border-top: 1px solid var(--pv-line-strong); background: repeating-linear-gradient(90deg, var(--pv-line-strong) 0 1px, transparent 1px 10px) 0 0 / 100% 5px no-repeat; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-canvas { transition: none; }
+  /* yalnizca kisa bir opaklik solmasi (hareket yok) */
+  /* base.css tum gecisleri .001ms'ye indiriyor (!important); bu solma bilerek korunur */
+  .theme-maket .mk-wash, .theme-maket .mk-wash.is-fast { transition: opacity 160ms ease !important; }
+  .mk-zone { transition: none; }
+  .mk-card { animation: none; }
+  .mk-ava.is-talk svg, .mk-mark.is-talk i { animation: none; }
+}

@@ -1,0 +1,36 @@
+/* Marka belirtecleri (PDF portfolyodan). Temalar bunlari ezmez; kendi degiskenlerini tanimlar. */
+:root {
+  --paper: #F9F9F4;
+  --paper-2: #F1F1E8;
+  --green: #113F31;
+  --green-2: #1E5A47;
+  --terra: #C34F2A;
+  --terra-2: #A8401F;
+  --muted: #5C655F;
+  --ink: #1D2420;
+  --line: rgba(17, 63, 49, .16);
+  --line-strong: rgba(17, 63, 49, .32);
+  --white: #fff;
+
+  --font-head: 'Montserrat', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --radius: 4px;
+  --chrome-h: 56px;
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-1: 140ms; --dur-2: 240ms; --dur-3: 420ms;
+
+  /* Katman sirasi: sahne < diyalog < ust menu < proje sayfasi < isik kutusu */
+  --z-scene: 1;
+  --z-hud: 20;
+  --z-dialog: 40;
+  --z-chrome: 50;
+  --z-viewer: 80;
+  --z-lightbox: 90;
+  --z-toast: 100;
+}

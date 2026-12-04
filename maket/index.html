@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maket · Ahmet Can Hasekiz</title>
+<meta name="description" content="Mimar Ahmet Can Hasekiz’in projeleri, ahşap bir maket masasında beyaz kütle maketleri olarak. Bir makete tıkla, içine gir.">
+<link rel="icon" href="../shared/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/css/tokens.css">
+<link rel="stylesheet" href="../shared/css/base.css">
+<link rel="stylesheet" href="../shared/css/chrome.css">
+<link rel="stylesheet" href="../shared/css/dialog.css">
+<link rel="stylesheet" href="../shared/css/viewer.css">
+<link rel="stylesheet" href="maket.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="theme-maket">
+<a class="skip" href="#mk-list" data-i18n="mkSkip">Maketlere geç</a>
+<main id="scene" class="mk" tabindex="-1">
+  <header class="mk-title">
+    <p class="mk-kicker"><span data-i18n="mkScale">Ölçek 1/100</span> <span aria-hidden="true">·</span> <span data-i18n="mkCount">16 proje, 2 araç</span></p>
+    <h1 data-i18n="mkTitle">Maket masası</h1>
+    <p class="sr-only" data-i18n="mkIntro">Ahmet Can Hasekiz’in 16 projesi ve 2 aracı, ahşap bir masada beyaz maketler olarak duruyor.</p>
+  </header>
+  <p class="mk-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/></svg>
+    <span data-i18n="mkDrag">Sürükle: masayı çevir</span>
+  </p>
+  <div class="mk-stage" id="mk-stage">
+    <canvas class="mk-canvas" aria-hidden="true"></canvas>
+    <div class="mk-zones" aria-hidden="true"></div>
+    <nav class="mk-list" id="mk-list" tabindex="-1" data-i18n-attr="aria-label:mkList" aria-label="Maketler"></nav>
+    <div class="mk-card" aria-hidden="true" hidden></div>
+  </div>
+  <p class="mk-nogl" hidden data-i18n="mkNoGl"></p>
+  <div class="mk-wash" aria-hidden="true"><div class="mk-wash__img"></div></div>
+</main>
+<script type="module" src="maket.js"></script>
+</body>
+</html>

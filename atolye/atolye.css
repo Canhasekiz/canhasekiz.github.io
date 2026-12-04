@@ -1,0 +1,277 @@
+/* Atolye temasi: Bodrum'da gun isigi alan bir cizim atolyesi. */
+.theme-atolye {
+  --atl-g: #113F31;
+  --atl-terra: #C34F2A;
+  --atl-wall: #F3EEE3;
+  --atl-paper: #FBFAF5;
+  --atl-roll: #F8F3E7;
+  --atl-blue: #2E6E8E;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  background: var(--atl-wall);
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------ sahne */
+.atl {
+  position: fixed; inset: var(--chrome-h) 0 0 0; z-index: var(--z-scene);
+  overflow: hidden; outline: none;
+  background: var(--atl-wall);
+  -webkit-tap-highlight-color: transparent;
+}
+/* kagit dokusu (sabit, kamerayla olceklenmez) */
+.atl::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07  0 0 0 0 .2  0 0 0 0 .15  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .16; mix-blend-mode: multiply;
+}
+.atl.is-song { top: 0; } /* menu gizliyken ustte bos serit kalmasin (Stage.layout telafi eder) */
+.atl.is-dim .atl__world { opacity: .55; transition: opacity 120ms; }
+
+.atl__world {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0;
+  /* kalici katman: sarkida kamera olcegi compositor'da uygulanir; bir kez yuksek olcekte
+     rasterlenen katman sonraki sarkilarda yeniden rasterlenmez (ilk geciste donmalar azalir) */
+  will-change: transform;
+}
+/* sarkida her karede degisen parcalar kendi katmaninda: buyuk dunya katmanini kirletmesin */
+.atl.is-song .atl-flyer, .atl.is-song .atl-pafta, .atl.is-song .atl-kubo { will-change: transform; }
+.atl__bg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+/* pencere manzarasi hareketleri (yavas, sakin) */
+.atl-boat { animation: atl-sail 38s ease-in-out infinite alternate; }
+.atl-boat__hull { animation: atl-bob 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.atl-waves { animation: atl-waves 7s ease-in-out infinite alternate; }
+.atl-gull { animation: atl-gull 26s linear infinite; }
+.atl-mill__sails { transform-box: fill-box; transform-origin: 50% 50%; animation: atl-spin 22s linear infinite; }
+.atl-cloud { animation: atl-cloud 60s ease-in-out infinite alternate; }
+@keyframes atl-sail { from { transform: translateX(40px); } to { transform: translateX(-150px); } }
+@keyframes atl-bob { 50% { transform: translateY(2px) rotate(-1.5deg); } }
+@keyframes atl-waves { to { transform: translateX(-14px); } }
+@keyframes atl-gull { from { transform: translate(-40px, 6px); } 50% { transform: translate(120px, -10px); } to { transform: translate(300px, 4px); } }
+@keyframes atl-spin { to { transform: rotate(360deg); } }
+@keyframes atl-cloud { to { transform: translateX(30px); } }
+html.pv-open .atl *, .atl.is-song .atl__bg * { animation-play-state: paused !important; }
+
+/* ------------------------------------------------------------ tabelalar */
+.atl-sign {
+  position: absolute; z-index: 1; pointer-events: none;
+  transform: translate(-50%, 0) rotate(var(--rot, 0deg));
+  padding: 4px 14px 5px; background: var(--atl-paper);
+  border: 1.5px solid var(--atl-g); border-radius: 3px;
+  box-shadow: 2px 3px 0 rgba(17, 63, 49, .12);
+  font: 700 25px/1 var(--font-hand); color: var(--atl-g); white-space: nowrap;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.atl-sign::before {
+  content: ''; position: absolute; left: 50%; top: -6px; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%; background: var(--atl-terra); border: 1.5px solid var(--atl-g);
+}
+.atl-sign small { font: 600 13px/1 var(--font-mono); color: var(--atl-terra); letter-spacing: .04em; }
+.atl-sign--left { transform: rotate(var(--rot, 0deg)); }
+.atl-sign--left::before { left: 18px; }
+.atl[data-mode="port"] .atl-sign { font-size: 18px; padding: 2px 10px 3px; }
+
+/* ------------------------------------------------------------ nesneler */
+.atl-objs { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.atl-obj {
+  position: absolute; z-index: 1; margin: 0; padding: 0; border: 0; background: none; color: var(--atl-g);
+  pointer-events: auto; cursor: pointer; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.atl-obj:focus-visible { outline: 3px solid var(--atl-terra); outline-offset: 4px; border-radius: 10px; z-index: 3; }
+
+/* pafta rulosu */
+.roll__body, .atl-flyer {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.75) 0 16%, transparent 16% 70%, rgba(17,63,49,.07) 70% 100%),
+    var(--atl-roll);
+  border: 2px solid var(--atl-g); border-radius: 14px / 50%;
+}
+.atl-obj--roll .roll__body { inset: var(--hit, 0px) 0; } /* dugme dokunma payi kadar buyuk, rulo ayni */
+.roll__body {
+  display: flex; align-items: center; gap: 8px; padding: 0 34px 0 28px; overflow: hidden;
+  transition: transform 260ms var(--ease-out);
+}
+.roll__cap, .atl-flyer .roll__cap {
+  position: absolute; left: -2px; top: -2px; bottom: -2px; width: 22px;
+  border: 2px solid var(--atl-g); border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, var(--atl-g) 0 9%, #fff 10% 30%, rgba(17,63,49,.35) 31% 34%, #fff 35% 55%, rgba(17,63,49,.3) 56% 59%, var(--atl-roll) 60%);
+}
+.roll__band, .atl-flyer .roll__band {
+  position: absolute; right: 22px; top: -2px; bottom: -2px; width: 12px;
+  background: var(--accent); border-left: 2px solid var(--atl-g); border-right: 2px solid var(--atl-g);
+}
+.roll__no {
+  flex: none; font: 600 12px/1 var(--font-mono); letter-spacing: .02em;
+  padding: 4px 4px 3px; border: 1.5px solid var(--atl-g); border-radius: 2px; background: var(--atl-paper);
+}
+.roll__name { font: 600 16.5px/1.05 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.005em; }
+.roll__shadow {
+  position: absolute; left: 10px; right: 10px; bottom: calc(var(--hit, 0px) - 5px); height: 8px; border-radius: 50%;
+  background: rgba(17, 63, 49, .22); filter: blur(2px); opacity: .6; transition: opacity 260ms, transform 260ms var(--ease-out);
+}
+.atl-obj--roll:hover .roll__body, .atl-obj--roll:focus-visible .roll__body, .atl-obj--roll.is-sel .roll__body {
+  transform: translate(var(--pull, 8px), -5px) scale(1.035);
+}
+.atl-obj--roll:hover .roll__shadow, .atl-obj--roll:focus-visible .roll__shadow, .atl-obj--roll.is-sel .roll__shadow { opacity: 1; transform: translate(var(--pull, 8px), 2px); }
+.atl-obj--roll.is-taken .roll__body { opacity: 0; transition: opacity 120ms; }
+.atl-obj--roll.is-taken .roll__shadow { opacity: 0; }
+.atl-obj--roll:focus-visible { outline-offset: calc(6px - var(--hit, 0px)); border-radius: 16px; }
+.roll__name.is-long { font-size: 14.5px; letter-spacing: -.02em; }
+
+/* maketler ve araclar */
+.obj__art { position: absolute; left: 0; right: 0; top: 0; display: block; transition: transform 260ms var(--ease-out); }
+.obj__art svg { width: 100%; height: auto; overflow: visible; }
+.obj__label {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  display: inline-flex; gap: 5px; align-items: baseline; white-space: nowrap;
+  padding: 3px 8px; border-radius: 3px;
+  background: var(--atl-paper); border: 1.5px solid var(--atl-g);
+  font: 600 14px/1.1 var(--font-body);
+}
+.obj__label b { font: 600 11.5px/1 var(--font-mono); color: var(--atl-terra); }
+.atl-obj--model:hover .obj__art, .atl-obj--model:focus-visible .obj__art, .atl-obj--model.is-sel .obj__art,
+.atl-obj--tool:hover .obj__art, .atl-obj--tool:focus-visible .obj__art, .atl-obj--tool.is-sel .obj__art { transform: translateY(-7px) rotate(-1.5deg); }
+.atl-obj--model:hover .obj__label, .atl-obj--model:focus-visible .obj__label, .atl-obj--model.is-sel .obj__label,
+.atl-obj--tool:hover .obj__label, .atl-obj--tool:focus-visible .obj__label, .atl-obj--tool.is-sel .obj__label { background: var(--atl-g); color: #fff; }
+.atl-obj--model:hover .obj__label b, .atl-obj--model:focus-visible .obj__label b, .atl-obj--model.is-sel .obj__label b,
+.atl-obj--tool:hover .obj__label b, .atl-obj--tool:focus-visible .obj__label b, .atl-obj--tool.is-sel .obj__label b { color: #F6C3AE; }
+.atl[data-mode="port"] .obj__label { font-size: 12.5px; padding: 2px 6px; }
+.atl[data-mode="port"] .obj__label b { font-size: 10.5px; }
+.atl[data-mode="port"] .roll__name { font-size: 14.5px; letter-spacing: -.01em; }
+.atl[data-mode="port"] .roll__name.is-long { font-size: 12.5px; letter-spacing: -.025em; }
+.atl[data-mode="port"] .roll__body { padding-left: 25px; padding-right: 32px; gap: 6px; }
+.atl[data-mode="port"] .roll__no { font-size: 11px; padding: 3px 3px 2px; }
+
+/* ------------------------------------------------------------ Kubo */
+.atl-kubo {
+  position: absolute; z-index: 2; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+  --mouth: 0; --lx: 0px; --ly: 0px;
+  -webkit-tap-highlight-color: transparent;
+}
+/* dikey yerlesimde sarki boyunca Kubo pencere onunden paftanin yanina iner */
+.atl-kubo[data-song] { transform-origin: 0 0; transition: transform 820ms cubic-bezier(.45, 0, .2, 1); }
+.atl.is-song .atl-kubo[data-song] { transform: translate(var(--ks-x), var(--ks-y)) scale(var(--ks-s)); }
+.atl-kubo:focus-visible { outline: 3px solid var(--atl-terra); outline-offset: 4px; border-radius: 12px; }
+.kubo__svg { width: 100%; height: 100%; overflow: visible; }
+.kubo__body { transform-box: fill-box; transform-origin: 50% 100%; animation: kubo-sway 3.4s ease-in-out infinite; }
+.atl-kubo.is-jump .kubo__body { animation: kubo-jump 600ms var(--ease-out); }
+.atl-kubo.is-talking .kubo__body { animation-duration: 1.1s; }
+.atl-kubo.is-singing .kubo__body { animation: kubo-dance .48s ease-in-out infinite alternate; }
+.kubo__door { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(calc(1 - var(--mouth) * .72)); }
+.kubo__pupil { transform: translate(var(--lx), var(--ly)); transition: transform 180ms var(--ease-out); }
+.kubo__lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 70ms ease-in; }
+.atl-kubo.is-blink .kubo__lid { transform: scaleY(1); }
+.kubo__note { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.atl-kubo.is-singing .kubo__note { animation: kubo-note 1.3s ease-out infinite; }
+.atl-kubo.is-singing .kubo__note.n2 { animation-delay: .43s; }
+.atl-kubo.is-singing .kubo__note.n3 { animation-delay: .86s; }
+.kubo__shadow { transform-box: fill-box; transform-origin: 50% 50%; }
+.atl-kubo.is-jump .kubo__shadow { animation: kubo-shadow 600ms var(--ease-out); }
+@keyframes kubo-sway { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3px) rotate(-.8deg); } }
+@keyframes kubo-jump { 0% { transform: scale(1.04, .94); } 35% { transform: translateY(-22px) scale(.97, 1.04); } 70% { transform: translateY(0) scale(1.05, .95); } 100% { transform: none; } }
+@keyframes kubo-dance { from { transform: translateY(0) rotate(-2.2deg) scale(1.01, .99); } to { transform: translateY(-6px) rotate(2.2deg) scale(.99, 1.02); } }
+@keyframes kubo-note { 0% { opacity: 0; transform: translate(0, 6px) scale(.7); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -34px) scale(1.1) rotate(12deg); } }
+@keyframes kubo-shadow { 35% { transform: scale(.7); opacity: .08; } }
+
+/* ------------------------------------------------------------ bilgi karti */
+.atl-card {
+  position: absolute; z-index: 5; pointer-events: none;
+  display: grid; gap: 3px; width: max-content;
+  padding: 10px 14px 11px 18px;
+  background: var(--atl-paper); color: var(--atl-g);
+  border: 2px solid var(--atl-g); border-radius: 6px;
+  box-shadow: 4px 5px 0 rgba(17, 63, 49, .14);
+  opacity: 0; transform: translateY(6px); transition: opacity 160ms, transform 220ms var(--ease-out);
+}
+.atl-card.is-on { opacity: 1; transform: none; }
+.atl-card::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--accent); }
+.atl-card__no { font: 600 12px/1.2 var(--font-mono); color: var(--atl-terra); letter-spacing: .04em; text-transform: uppercase; }
+.atl-card__title { font: 800 19px/1.12 var(--font-head); color: var(--atl-g); }
+.atl-card__type { font: 400 14px/1.3 var(--font-body); color: #3E4943; }
+.atl-card__hint { font: 600 17px/1 var(--font-hand); font-style: normal; color: var(--atl-terra); margin-top: 3px; }
+.atl[data-mode="port"] .atl-card__title { font-size: 16px; }
+.atl[data-mode="port"] .atl-card__type { font-size: 12.5px; }
+
+/* ------------------------------------------------------------ gecis */
+.atl-flyer { z-index: 6; overflow: visible; box-shadow: 0 10px 14px -8px rgba(17, 63, 49, .35); }
+.atl-pafta {
+  position: absolute; z-index: 4; overflow: hidden;
+  box-shadow: 0 2px 0 rgba(17, 63, 49, .25);
+}
+.atl-pafta svg { width: 100%; height: 100%; display: block; }
+.atl.is-song .atl-objs, .atl.is-song .atl-kubo { pointer-events: none; }
+.atl-flash {
+  position: fixed; inset: 0; z-index: calc(var(--z-viewer) + 5); pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #FFFFFF 0 40%, #FBF8EE 100%);
+}
+
+/* ------------------------------------------------------------ giris animasyonu (<= 3 sn) */
+.atl:not(.intro-done) .atl__world { animation: atl-in 700ms var(--ease-out) both; }
+.atl:not(.intro-done) .atl-obj { animation: atl-drop 520ms var(--ease-back) both; animation-delay: calc(350ms + var(--i) * 45ms); }
+.atl:not(.intro-done) .atl-kubo { animation: atl-pop 640ms var(--ease-back) both; animation-delay: 700ms; }
+.atl:not(.intro-done) .atl-sign { animation: atl-fade 500ms ease both; animation-delay: 500ms; }
+@keyframes atl-in { from { opacity: 0; } }
+@keyframes atl-drop { from { opacity: 0; translate: 0 -14px; } }
+@keyframes atl-pop { from { opacity: 0; transform: scale(.6, .2); transform-origin: 50% 100%; } }
+@keyframes atl-fade { from { opacity: 0; } }
+
+/* ------------------------------------------------------------ deriler: diyalog */
+.dlg[data-skin="atolye"] {
+  --dlg-bg: var(--atl-paper);
+  --dlg-ink: #1D2A24;
+  --dlg-border: var(--atl-g);
+  --dlg-border-w: 2px;
+  --dlg-radius: 10px;
+  --dlg-shadow: 5px 6px 0 rgba(17, 63, 49, .16);
+  --dlg-name-bg: var(--atl-terra);
+  --dlg-name-ink: #fff;
+  --dlg-max: 620px;
+  --dlg-size: clamp(15px, .55vw + 11px, 18px);
+}
+.dlg[data-skin="atolye"] .dlg__box::after {
+  content: ''; position: absolute; left: 50%; top: -11px; width: 18px; height: 18px; margin-left: -9px;
+  background: var(--dlg-bg); border-left: 2px solid var(--dlg-border); border-top: 2px solid var(--dlg-border);
+  transform: rotate(45deg);
+}
+.dlg--top[data-skin="atolye"] .dlg__box::after {
+  left: auto; right: 40px; top: auto; bottom: -11px; transform: rotate(225deg);
+}
+.dlg[data-skin="atolye"] .dlg__name { font-family: var(--font-head); letter-spacing: .1em; }
+
+/* ------------------------------------------------------------ deriler: ust menu */
+.chr[data-skin="atolye"], .chr__drawer[data-skin="atolye"] {
+  --chr-bg: color-mix(in srgb, #F7F3EA 88%, transparent);
+  --chr-panel-bg: #FBF8F1;
+  --chr-border: rgba(17, 63, 49, .18);
+  --chr-radius: 6px;
+}
+
+/* ------------------------------------------------------------ deriler: proje sayfasi */
+.pv[data-skin="atolye"] {
+  --pv-bg: #FBF9F3;
+  --pv-bg-2: #F2ECDF;
+  --pv-ink: #1D2420;
+  --pv-muted: #56605A;
+  --pv-head: #113F31;
+  --pv-head-2: #C34F2A;
+  --pv-accent: #C34F2A;
+  --pv-line: rgba(17, 63, 49, .18);
+  --pv-radius: 6px;
+  --pv-backdrop: rgba(251, 248, 238, .9);
+  --pv-btn-bg: #FBF9F3;
+  --pv-enter: translateY(14px) scale(.995);
+}
+.pv[data-skin="atolye"] .pv__sheet {
+  background-color: var(--pv-bg);
+  background-image:
+    linear-gradient(rgba(46, 110, 142, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 110, 142, .055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pv[data-skin="atolye"] .pv__close-label { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .atl-boat, .atl-boat__hull, .atl-waves, .atl-gull, .atl-mill__sails, .atl-cloud, .kubo__body { animation: none !important; }
+}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valenza Sanal Satış Ofisi · Portfolyo demosu</title>
+<meta name="description" content="Valenza sanal satış ofisi, portfolyo demosu: binayı gezin, katınızı ve dairenizi seçin, planı ve iç mekânları inceleyin.">
+<meta name="theme-color" content="#2B2D2F">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Valenza">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="mode-intro light-gunduz demo-on">
+<!-- Portfolyo demosu şeridi (kapatılabilir) -->
+<div id="demoBar" role="region" aria-label="Portfolyo demosu">
+  <p class="demo-who"><b>Portfolyo demosu</b><span class="demo-sep" aria-hidden="true"> · </span><span class="demo-name">Ahmet Can Hasekiz</span></p>
+  <a class="demo-back" href="../../"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Portfolyoya dön</a>
+  <button class="demo-x" id="demoClose" aria-label="Şeridi kapat"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 32 24"><ellipse cx="16" cy="14" rx="13" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M26.6 10.6l2.6 2.9-3.7 1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="3" width="7" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z M4 7.5 12 12l8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.8l1.4 4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4 1.4v2.8A2.1 2.1 0 0 1 18.4 19.5 15 15 0 0 1 4.5 5.6 2.1 2.1 0 0 1 6.6 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.6 18.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-bina" viewBox="0 0 24 24"><path d="M5 20.5V8.5L12 4l7 4.5v12M3.5 20.5h17M9 11h2M13 11h2M9 14.5h2M13 14.5h2M10.5 20.5v-3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4.5h16v15H4zM4 11h7v8.5M11 4.5V8M14 11h6M14 11v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-liste" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4.8" cy="6.5" r="1.3" fill="currentColor"/><circle cx="4.8" cy="12" r="1.3" fill="currentColor"/><circle cx="4.8" cy="17.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-ic" viewBox="0 0 24 24"><path d="M3.5 19.5h17M5.5 19.5v-6.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6.5M7.5 11V8a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3M5.5 16h13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.3v5.4l4.6-2.7z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- Sahne: bina renderları -->
+<main id="stage" aria-label="Bina görünümü">
+  <div class="backdrop" aria-hidden="true"></div>
+</main>
+
+<!-- Açılış -->
+<section id="intro" aria-label="Açılış">
+  <video id="introVideo" muted loop playsinline preload="auto" poster="video/poster.webp" aria-hidden="true"></video>
+  <div class="intro-shade"></div>
+  <div class="intro-body">
+    <h1 class="wordmark-xl">VALENZA</h1>
+    <p class="intro-firm">Sanal satış ofisi</p>
+    <p class="intro-lede" id="introLede"></p>
+    <div class="intro-actions">
+      <button class="btn btn-primary" data-go="bina">Projeyi keşfedin</button>
+      <button class="btn btn-ghost" data-go="film"><svg class="ic"><use href="#i-play"/></svg>Filmi izleyin</button>
+    </div>
+  </div>
+</section>
+
+<!-- Üst çubuk -->
+<header class="topbar">
+  <button class="brand" data-go="intro" aria-label="Açılışa dön">
+    <span class="wordmark">VALENZA</span>
+    <span class="brand-firm">Portfolyo demosu</span>
+  </button>
+  <nav class="tabs" aria-label="Bölümler">
+    <button data-go="bina"><svg class="ic"><use href="#i-bina"/></svg><span>Bina</span></button>
+    <button data-go="plan"><svg class="ic"><use href="#i-plan"/></svg><span>Kat planı</span></button>
+    <button data-go="liste"><svg class="ic"><use href="#i-liste"/></svg><span>Daireler</span></button>
+    <button data-go="ic"><svg class="ic"><use href="#i-ic"/></svg><span>İç mekân</span></button>
+    <button data-go="film"><svg class="ic"><use href="#i-film"/></svg><span>Film</span></button>
+  </nav>
+  <div class="tools">
+    <div class="daynight" role="group" aria-label="Işık">
+      <button data-light="gunduz" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg><span>Gündüz</span></button>
+      <button data-light="gece" aria-pressed="false"><svg class="ic"><use href="#i-moon"/></svg><span>Gece</span></button>
+    </div>
+    <button class="iconbtn" id="btnFull" aria-label="Tam ekran"><svg class="ic"><use href="#i-full"/></svg></button>
+    <button class="iconbtn" id="btnMore" aria-label="Diğer" aria-haspopup="menu" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg></button>
+    <div class="menu" id="moreMenu" role="menu" hidden>
+      <button role="menuitem" id="miTour">Otomatik turu başlat</button>
+      <button role="menuitem" id="miInstall" hidden>Uygulamayı yükle</button>
+      <button role="menuitem" id="miShare">Bağlantıyı paylaş</button>
+      <button role="menuitem" id="miAdmin">Yönetici modu</button>
+    </div>
+  </div>
+</header>
+
+<!-- Bina: kat şeridi -->
+<aside id="floorStrip" class="glass" aria-label="Kat seçimi">
+  <p class="strip-title">Katınızı seçin</p>
+  <svg class="strip-roof" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 21 L48 3 H152 L194 21" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+  <ol class="strip-floors" id="stripFloors"></ol>
+  <p class="strip-legend"><span class="dot musait"></span>Müsait <span class="dot rezerve"></span>Rezerve <span class="dot satildi"></span>Satıldı</p>
+</aside>
+
+<!-- Bina: görünüm seçici -->
+<nav id="viewNav" aria-label="Görünümler">
+  <button class="round" id="prevView" aria-label="Önceki görünüm"><svg class="ic"><use href="#i-left"/></svg></button>
+  <div class="view-meta">
+    <p class="view-name" id="viewName"></p>
+    <div class="view-dots" id="viewDots"></div>
+  </div>
+  <button class="round" id="nextView" aria-label="Sonraki görünüm"><svg class="ic"><use href="#i-right"/></svg></button>
+</nav>
+<p id="dragHint"><svg class="ic-wide"><use href="#i-orbit"/></svg><span>Binanın çevresinde dönmek için sürükleyin</span></p>
+
+<!-- Kat planı -->
+<section id="planScreen" aria-label="Kat planı">
+  <div class="plan-side glass">
+    <h2 class="side-title">Kat planı</h2>
+    <div class="floor-chips" id="floorChips" role="group" aria-label="Kat"></div>
+    <p class="side-note">1., 2. ve 3. katların planı aynıdır. Her katta 6 daire vardır.</p>
+    <div class="legend" id="planLegend"></div>
+    <label class="switch"><input type="checkbox" id="onlyFree"><span>Yalnızca müsait daireler</span></label>
+    <button class="btn btn-ghost btn-sm" id="btn3d" aria-pressed="false"><svg class="ic"><use href="#i-cube"/></svg><span>3B görünüm</span></button>
+  </div>
+  <div class="plan-stage" id="planStage">
+    <div class="plate" id="plate">
+      <div class="plate-slab" id="plateSlab" aria-hidden="true"></div>
+      <svg id="planSvg" role="img" aria-label="Normal kat planı"></svg>
+    </div>
+    <div class="north" aria-hidden="true"><svg viewBox="0 0 24 36"><path d="M12 2 18 22 12 17 6 22z" fill="currentColor"/></svg><span>K</span></div>
+    <p class="plan-hint" id="planHint">Bir daireye dokunun</p>
+  </div>
+  <div id="planTip" class="tip" hidden></div>
+</section>
+
+<!-- Daire listesi -->
+<section id="listScreen" aria-label="Daireler">
+  <div class="list-wrap glass">
+    <div class="list-head">
+      <h2 class="side-title">Daireler</h2>
+      <div class="filters" id="listFilters" role="group" aria-label="Durum"></div>
+    </div>
+    <div class="table-scroll">
+      <table class="units">
+        <thead><tr>
+          <th data-sort="kat" scope="col">Daire</th>
+          <th data-sort="brut" scope="col" class="num">Brüt</th>
+          <th data-sort="net" scope="col" class="num">Net</th>
+          <th data-sort="bbrut" scope="col" class="num">Balkon</th>
+          <th data-sort="cephe" scope="col">Cephe</th>
+          <th data-sort="durum" scope="col">Durum</th>
+        </tr></thead>
+        <tbody id="unitRows"></tbody>
+      </table>
+    </div>
+    <p class="list-note">Alanlar m² cinsindendir, 28.11.2026 tarihli kat planı paftasından alınmıştır.</p>
+  </div>
+</section>
+
+<!-- İç mekân -->
+<section id="tourScreen" aria-label="İç mekân gezintisi">
+  <div class="tour-view" id="tourView"></div>
+  <div class="tour-caption">
+    <p class="tour-room" id="tourRoom"></p>
+    <p class="tour-unit" id="tourUnit"></p>
+  </div>
+  <button class="round tour-prev" id="tourPrev" aria-label="Önceki oda"><svg class="ic"><use href="#i-left"/></svg></button>
+  <button class="round tour-next" id="tourNext" aria-label="Sonraki oda"><svg class="ic"><use href="#i-right"/></svg></button>
+  <div class="tour-mini glass" id="tourMini" aria-label="Daire planı"></div>
+  <div class="tour-strip" id="tourStrip" role="listbox" aria-label="Odalar"></div>
+</section>
+
+<!-- Film -->
+<section id="filmScreen" aria-label="Tanıtım filmi">
+  <video id="film" controls playsinline preload="none" poster="video/poster.webp"></video>
+</section>
+
+<!-- Daire ayrıntısı -->
+<aside id="drawer" class="glass-strong" aria-label="Daire ayrıntısı" hidden>
+  <button class="iconbtn drawer-close" id="drawerClose" aria-label="Kapat"><svg class="ic"><use href="#i-close"/></svg></button>
+  <div id="drawerBody"></div>
+</aside>
+
+<!-- İletişim -->
+<div id="contactSheet" class="sheet glass-strong" role="dialog" aria-label="Bilgi alın" hidden>
+  <button class="iconbtn drawer-close" data-close="contactSheet" aria-label="Kapat"><svg class="ic"><use href="#i-close"/></svg></button>
+  <h2 class="sheet-title">Bilgi alın</h2>
+  <p class="sheet-sub" id="contactFor"></p>
+  <div class="contact-list" id="contactList"></div>
+</div>
+
+<!-- iOS yükleme yardımı -->
+<div id="iosSheet" class="sheet glass-strong" role="dialog" aria-label="Ana ekrana ekleyin" hidden>
+  <button class="iconbtn drawer-close" data-close="iosSheet" aria-label="Kapat"><svg class="ic"><use href="#i-close"/></svg></button>
+  <h2 class="sheet-title">Ana ekrana ekleyin</h2>
+  <p>Safari'de alttaki paylaş simgesine dokunun, ardından <b>Ana Ekrana Ekle</b>'yi seçin. Valenza, telefonunuzda uygulama gibi açılır.</p>
+</div>
+
+<button id="ctaContact" class="btn btn-primary cta" hidden>Bilgi alın</button>
+
+<div id="adminBar" hidden>
+  <p>Yönetici modu: daireye dokunup durumunu seçin. Değişiklikler bu cihazda saklanır.</p>
+  <button class="btn btn-sm btn-primary" id="adminSave">Durum dosyasını indir</button>
+  <button class="btn btn-sm btn-ghost" id="adminExit">Kapat</button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/durumlar.js"></script>
+<script src="js/ayarlar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+[
+ {
+  "file": "proje/valenza.mp3",
+  "slug": "valenza",
+  "dropAt": 3.0,
+  "title": "valenza_1301",
+  "bpm": 112
+ },
+ {
+  "file": "proje/gokcebel.mp3",
+  "slug": "gokcebel",
+  "dropAt": 3.0,
+  "title": "gokcebel_1301",
+  "bpm": 128
+ },
+ {
+  "file": "proje/yalikavak.mp3",
+  "slug": "yalikavak",
+  "dropAt": 3.0,
+  "title": "yalikavak_2602",
+  "bpm": 115
+ },
+ {
+  "file": "proje/elysium.mp3",
+  "slug": "elysium",
+  "dropAt": 3.0,
+  "title": "elysium_1301",
+  "bpm": 102
+ },
+ {
+  "file": "proje/puppetry.mp3",
+  "slug": "puppetry",
+  "dropAt": 3.0,
+  "title": "puppetry_1301",
+  "bpm": 120
+ },
+ {
+  "file": "proje/restoran.mp3",
+  "slug": "restoran",
+  "dropAt": 3.0,
+  "title": "restoran_5204",
+  "bpm": 134
+ },
+ {
+  "file": "proje/cepmex.mp3",
+  "slug": "cepmex",
+  "dropAt": 3.0,
+  "title": "cepmex_1301",
+  "bpm": 125
+ },
+ {
+  "file": "proje/moda.mp3",
+  "slug": "moda",
+  "dropAt": 3.0,
+  "title": "moda_2602",
+  "bpm": 148
+ },
+ {
+  "file": "proje/karma.mp3",
+  "slug": "karma",
+  "dropAt": 3.0,
+  "title": "karma_1301",
+  "bpm": 122
+ },
+ {
+  "file": "proje/plan-cozumu.mp3",
+  "slug": "plan-cozumu",
+  "dropAt": 3.0,
+  "title": "plan-cozumu_2602",
+  "bpm": 92
+ },
+ {
+  "file": "proje/ramsey.mp3",
+  "slug": "ramsey",
+  "dropAt": 3.0,
+  "title": "ramsey_1301",
+  "bpm": 104
+ },
+ {
+  "file": "proje/volveras.mp3",
+  "slug": "volveras",
+  "dropAt": 3.0,
+  "title": "volveras_2602",
+  "bpm": 131
+ },
+ {
+  "file": "proje/ay-reklam.mp3",
+  "slug": "ay-reklam",
+  "dropAt": 3.0,
+  "title": "ay-reklam_2602",
+  "bpm": 59
+ },
+ {
+  "file": "proje/kultur-muzesi.mp3",
+  "slug": "kultur-muzesi",
+  "dropAt": 3.0,
+  "title": "kultur-muzesi_5204",
+  "bpm": 104
+ },
+ {
+  "file": "proje/konut-rezidans.mp3",
+  "slug": "konut-rezidans",
+  "dropAt": 3.0,
+  "title": "konut-rezidans_2602",
+  "bpm": 115
+ },
+ {
+  "file": "proje/lojistik.mp3",
+  "slug": "lojistik",
+  "dropAt": 3.0,
+  "title": "lojistik_1301",
+  "bpm": 120
+ },
+ {
+  "file": "proje/is-plani.mp3",
+  "slug": "is-plani",
+  "dropAt": 3.0,
+  "title": "is-plani_2602",
+  "bpm": 120
+ },
+ {
+  "file": "proje/arsa-video.mp3",
+  "slug": "arsa-video",
+  "dropAt": 3.0,
+  "title": "arsa-video_2602",
+  "bpm": 110
+ }
+]

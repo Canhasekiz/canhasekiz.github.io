@@ -1,0 +1,62 @@
+/* Diyalog kutusu (shared/js/dialog.js). Temalar yalnizca degiskenleri ezer:
+   .dlg[data-skin="konsol"] { --dlg-bg: ...; } */
+.dlg {
+  --dlg-bg: var(--paper);
+  --dlg-ink: var(--ink);
+  --dlg-border: var(--green);
+  --dlg-border-w: 2px;
+  --dlg-radius: 6px;
+  --dlg-shadow: 0 10px 30px rgba(17, 40, 32, .18);
+  --dlg-name-bg: var(--green);
+  --dlg-name-ink: #fff;
+  --dlg-font: var(--font-body);
+  --dlg-name-font: var(--font-head);
+  --dlg-size: clamp(15px, 1.05vw + 10px, 19px);
+  --dlg-next: var(--terra);
+  --dlg-max: 760px;
+  --dlg-gap: 20px;
+
+  position: fixed; left: 50%; z-index: var(--z-dialog);
+  width: min(var(--dlg-max), calc(100% - 24px));
+  transform: translate(-50%, 16px); opacity: 0;
+  transition: opacity var(--dur-2), transform var(--dur-3) var(--ease-out);
+  pointer-events: none;
+}
+.dlg--bottom { bottom: max(var(--dlg-gap), env(safe-area-inset-bottom, 0px)); }
+.dlg--top { top: calc(var(--chrome-h) + 12px); transform: translate(-50%, -16px); }
+.dlg.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+.dlg__box {
+  position: relative;
+  background: var(--dlg-bg); color: var(--dlg-ink);
+  border: var(--dlg-border-w) solid var(--dlg-border); border-radius: var(--dlg-radius);
+  box-shadow: var(--dlg-shadow);
+  padding: 18px 52px 18px 20px; min-height: 76px;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.dlg__name {
+  position: absolute; left: 16px; top: 0; transform: translateY(-58%);
+  background: var(--dlg-name-bg); color: var(--dlg-name-ink);
+  font: 800 12px/1 var(--dlg-name-font); letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 10px; border-radius: 3px;
+}
+.dlg__text {
+  font: 500 var(--dlg-size)/1.45 var(--dlg-font);
+  min-height: 1.45em; white-space: pre-line; overflow-wrap: anywhere;
+}
+.dlg__sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.dlg__next {
+  position: absolute; right: 14px; bottom: 10px;
+  width: 30px; height: 30px; display: grid; place-items: center;
+  background: none; border: 0; color: var(--dlg-next); font-size: 16px; line-height: 1;
+  animation: dlg-bob 900ms var(--ease-in-out) infinite alternate;
+}
+@keyframes dlg-bob { to { transform: translateY(4px); } }
+
+@media (max-width: 600px) {
+  .dlg__box { padding: 16px 44px 14px 14px; }
+  .dlg { --dlg-gap: 12px; }
+}
