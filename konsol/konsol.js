@@ -4,6 +4,7 @@ import { ALL, getItem, indexOf } from '../shared/js/data.js';
 import { t, onLang, applyI18n, getLang } from '../shared/js/i18n.js';
 import { el, sleep, tween, ease, lerp, reducedMotion, isTouch } from '../shared/js/util.js';
 import { sfx } from '../shared/js/sound.js';
+import { stings } from '../shared/js/stings.js';
 import { Dialog } from '../shared/js/dialog.js';
 import {
   openProject, openAbout, openContact, openFromRoute, onViewer, isViewerOpen, routeFromHash,
@@ -361,6 +362,7 @@ function onEnter(c) {
   if (run) return;
   clearTimeout(leaveT);
   markAct();
+  stings.prefer(c.dataset.slug); // bu projenin muzigini kuyrugun basina al
   tv.preview(c.dataset.slug);
   const g = c.dataset.group;
   if ((g === 'academic' || g === 'tool') && !saidBox.has(g) && !isViewerOpen() && !hoverBlocked()) {
@@ -465,6 +467,7 @@ function fly(btn) {
 /* ------------------------------------------------------------------ acma akisi */
 let run = null;
 let chrome = null;
+let fadeTimer = 0;
 let lastAct = performance.now();
 const markAct = () => { lastAct = performance.now(); };
 
@@ -480,12 +483,17 @@ function activate(btn) {
 async function start(slug, btn) {
   const p = getItem(slug);
   let skipRes; const skipP = new Promise((r) => { skipRes = r; });
-  const R = { slug, btn, skipped: false, done: false, skip() { if (!this.skipped) { this.skipped = true; skipRes(); } } };
+  const R = { slug, btn, h: null, skipped: false, done: false,
+    skip() { if (!this.skipped) { this.skipped = true; this.h?.skipToDrop(); skipRes(); } } };
   run = R;
   const step = (pr) => Promise.race([pr, skipP]);
   setRoving(btn);
   clearTimeout(hoverT);
   sfx.play('select');
+  // Projenin kendi muzigi: akis (~3 sn) muzigin patlama anina (3,0 sn) denk gelir, proje o anda acilir.
+  stings.load(); stings.prefer(slug);
+  clearTimeout(fadeTimer);
+  if (!reducedMotion()) R.h = stings.play({ slug });
   tv.title(slug);
   say(fmt(pick(PIKO.opening), p.title), { hold: Infinity, instant: true });
 
@@ -507,11 +515,12 @@ async function start(slug, btn) {
   sfx.play('power');
   await step(tv.powerOff(180).then(() => tv.powerOn('title', 380)));
   if (R.skipped) return finish(R);
-  sfx.play('boot', { seed: indexOf(slug) });
+  if (!R.h) sfx.play('boot', { seed: indexOf(slug) }); // muzik caliyorsa cingil onunla cakismasin
   chrome?.hide(true); hush();
   await step(Promise.all([camera.zoom(tv.screen, 760), tv.expand(760)]));
   if (R.skipped) return finish(R);
-  await step(sleep(600)); // acilis ekrani bir an okunur; toplam akis <= 3,5 sn kalir
+  // acilis ekrani bir an okunur; muzik varsa patlamasi da beklenir (en gec 3,0 sn'de gelir)
+  await step(Promise.all([sleep(600), R.h ? R.h.drop : null]));
   return finish(R);
 }
 
@@ -528,6 +537,8 @@ function finish(R) {
   hush();
   run = null;
   openProject(R.slug, { skin: SKIN, from: R.btn, backLabel: TXT.backLabel });
+  clearTimeout(fadeTimer);
+  if (R.h) { const h = R.h; fadeTimer = setTimeout(() => h.fadeOut(1.5), 3400); }
   setTimeout(() => { if (isViewerOpen()) { resetScene(); chrome?.hide(false); } }, 420);
 }
 
@@ -555,6 +566,8 @@ window.addEventListener('keydown', (e) => {
 onViewer('open', () => { setTimeout(() => { if (isViewerOpen()) scene.classList.add('is-paused'); }, 450); });
 onViewer('change', ({ slug }) => { if (slug) setRoving(cartBy(slug)); });
 onViewer('close', ({ kind, slug }) => {
+  clearTimeout(fadeTimer);
+  stings.stop(0.6);
   clearTimeout(hoverT);
   hoverBlockUntil = performance.now() + 260 + 2600;
   resetScene();
@@ -711,6 +724,15 @@ function openRoute() {
 function boot() {
   sfx.setPack('chip');
   // Ortam sesi yok: 'rain' surekli tiz cizirti olarak duyuluyordu (kullanici sikayeti 05.12).
+  // ilk etkilesimde proje muziklerini yukle ki ilk kartusta hazir olsun
+  const warm = () => {
+    stings.load();
+    window.removeEventListener('pointerdown', warm, true);
+    window.removeEventListener('keydown', warm, true);
+  };
+  window.addEventListener('pointerdown', warm, true);
+  window.addEventListener('keydown', warm, true);
+  sfx.onChange((m) => { if (m) stings.stop(0.2); });
   chrome = mountChrome({
     page: SKIN, skin: SKIN,
     onAbout: () => viaPiko(PIKO.about, openAbout),

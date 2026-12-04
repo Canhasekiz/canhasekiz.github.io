@@ -5,6 +5,7 @@ import { ALL, GROUPS, PROJECTS, TOOLS, getItem, coverOf } from '../shared/js/dat
 import { t, onLang, applyI18n } from '../shared/js/i18n.js';
 import { el, sleep, reducedMotion, isTouch, preload } from '../shared/js/util.js';
 import { sfx } from '../shared/js/sound.js';
+import { stings } from '../shared/js/stings.js';
 import { Dialog } from '../shared/js/dialog.js';
 import { openProject, openAbout, openContact, openFromRoute, onViewer, isViewerOpen, routeFromHash } from '../shared/js/viewer.js';
 import { mountChrome } from '../shared/js/chrome.js';
@@ -240,6 +241,8 @@ function setWash(o) { wash.style.opacity = String(o); wash.classList.toggle('is-
 let walkTimer = 0;
 function select(slug, { source = 'focus', talkLine = true } = {}) {
   if (!slug) return;
+  stings.prefer(slug); // bu projenin muzigini kuyrugun basina al
+  if (source === 'touch') stings.load(); // dokunmatik: ikinci dokunusa kadar muzigi indir
   selected = slug; rove(slug); returnSlug = slug; markSel(slug);
   S?.setSelected(slug);
   const hint = source === 'touch' ? TXT.tapAgain : source === 'focus' ? TXT.enterOpen : TXT.clickOpen;
@@ -293,34 +296,41 @@ async function openSlug(slug) {
   }
 
   chrome.hide(true);
+  // Projenin kendi muzigi: kosu + ucus (~2,7 sn) muzigin patlama anina (3,0 sn) yetisir, proje o anda acilir.
+  stings.load(); stings.prefer(slug);
+  clearTimeout(fadeTimer);
+  const h = stings.play({ slug });
   let skipped = false; let fl = null;
-  skipNow = () => { skipped = true; S.mini.finish(); };
+  skipNow = () => { skipped = true; h?.skipToDrop(); S.mini.finish(); };
   // 1) Mini maketin onune kosar (<= 0.75 sn)
   await Promise.race([S.miniTo(slug, { run: true }), sleep(900)]);
   if (!live()) return;
   // 2) kamera maketin onune/icine ucar (1.6 sn, easeInOutCubic); son anda kapak renklerine gecis
   wash.classList.remove('is-fast');
   main.classList.add('is-flying');
-  sfx.play('fly', { dur: 1.6 });
+  if (!h) sfx.play('fly', { dur: 1.6 }); // muzik caliyorsa ruzgar sesi onu bulandirmasin
   fl = S.flight(slug, 'in', skipped ? 0.25 : 1.6);
   const washTimer = setTimeout(() => { if (live()) setWash(1); }, skipped ? 0 : 900);
-  skipNow = () => { fl.finish(); clearTimeout(washTimer); setWash(1); wash.classList.add('is-fast'); };
+  skipNow = () => { skipped = true; h?.skipToDrop(); fl.finish(); clearTimeout(washTimer); setWash(1); wash.classList.add('is-fast'); };
   await fl.promise;
   if (!live()) { clearTimeout(washTimer); return; }
   setWash(1);
-  await sleep(skipped ? 60 : 220);
+  await Promise.all([sleep(skipped ? 60 : 220), h && !skipped ? h.drop : null]);
   if (!live()) return;
   skipNow = null;
   dlg.hide();
-  sfx.play('arrive');
+  if (!h) sfx.play('arrive');
   busy = false;
   openProject(slug, { skin: SKIN, from: btn, backLabel });
+  if (h) fadeTimer = setTimeout(() => h.fadeOut(1.5), 3400);
 }
+let fadeTimer = 0;
 
 /** Akisi yarida birak (viewer baska yoldan acildiysa): durumu temizle. */
 function abortFlow() {
   if (!busy) return;
   flowTok++; busy = false; skipNow = null;
+  clearTimeout(fadeTimer); stings.stop(0.4);
   main.classList.remove('is-flying');
 }
 
@@ -345,6 +355,8 @@ onViewer('open', () => {
 });
 onViewer('change', ({ kind, slug }) => { if (kind === 'project' && slug) { returnSlug = slug; selected = slug; rove(slug); markSel(slug); } });
 onViewer('close', ({ kind }) => {
+  clearTimeout(fadeTimer);
+  stings.stop(0.6);
   chrome.hide(false);
   main.classList.remove('is-flying');
   S?.resume();
@@ -761,6 +773,16 @@ async function boot() {
   await sleep(reduced || !S ? 200 : 650);
   introTalk();
 }
+
+// ilk etkilesimde proje muziklerini yukle ki ilk makette hazir olsun
+const warmSongs = () => {
+  stings.load();
+  window.removeEventListener('pointerdown', warmSongs, true);
+  window.removeEventListener('keydown', warmSongs, true);
+};
+window.addEventListener('pointerdown', warmSongs, true);
+window.addEventListener('keydown', warmSongs, true);
+sfx.onChange((m) => { if (m) stings.stop(0.2); });
 
 window.addEventListener('hashchange', () => {
   if (isViewerOpen() || busy) return;
