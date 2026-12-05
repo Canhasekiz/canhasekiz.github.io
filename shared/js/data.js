@@ -133,8 +133,8 @@ export const PROJECTS = [
       {
         h: { tr: 'Daire planları ve iç mekân', en: 'Flat plans and interiors' },
         p: {
-          tr: 'Kat planı mobilyalı olarak yeniden çizildi; her daire için net ve brüt alanları gösteren ayrı paftalar hazırlandı. Örnek daire için salon, mutfak, yatak odaları, banyo, kiler ve antre görselleştirildi.',
-          en: 'The floor plan was redrawn with furniture, and a separate sheet showing net and gross areas was prepared for each flat. For the sample flat, the living room, kitchen, bedrooms, bathroom, pantry and entrance hall were visualised.',
+          tr: 'Kat planı mobilyalı olarak yeniden çizildi; her daire için oda oda alanları gösteren ayrı paftalar hazırlandı. Örnek daire için salon, mutfak, yatak odaları, banyo, kiler ve antre görselleştirildi.',
+          en: 'The floor plan was redrawn with furniture, and a separate sheet showing room-by-room areas was prepared for each flat. For the sample flat, the living room, kitchen, bedrooms, bathroom, pantry and entrance hall were visualised.',
         },
       },
       {
@@ -159,7 +159,7 @@ export const PROJECTS = [
       { cap: { tr: 'Güneydoğu köşe', en: 'South-east corner' } },
       { cap: { tr: 'Zemin kat vitrinleri ve cephe detayı', en: 'Ground-floor shopfronts and façade detail' } },
       { cap: { tr: 'Doğu cephesi ve araç rampası', en: 'East façade and car ramp' } },
-      { cap: { tr: 'Arka bahçe', en: 'Rear garden' } },
+      { cap: { tr: 'Güneybatı köşe', en: 'South-west corner' } },
       { cap: { tr: '1. kat mobilyalı plan', en: 'First floor, furnished plan' } },
       { cap: { tr: 'Daire 1 planı ve alan tablosu', en: 'Flat 1 plan and area schedule' } },
       { cap: { tr: 'Salon', en: 'Living room' } },
