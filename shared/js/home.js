@@ -4,6 +4,7 @@ import { mountChrome } from './chrome.js';
 import { openAbout, openContact, openFromRoute, isViewerOpen } from './viewer.js';
 import { sfx } from './sound.js';
 import { el, lastTheme } from './util.js';
+import { mountDraw } from './draw.js';
 
 const DICT = {
   skipMain: { tr: 'İçeriğe geç', en: 'Skip to content' },
@@ -11,8 +12,8 @@ const DICT = {
   portfolio: { tr: 'PORTFOLYO 2026', en: 'PORTFOLIO 2026' },
   pickH: { tr: 'Bir deneyim seç', en: 'Pick an experience' },
   pickP: {
-    tr: 'Aynı projeler, üç farklı oda. Hepsinde sesli, animasyonlu bir gezinti var; acelen varsa hızlı bakışa geç.',
-    en: 'The same projects in three different rooms, each an animated tour with sound. In a hurry? Use the quick view.',
+    tr: 'Aynı projeler, üç farklı oda. Aşağı kaydır, kalem odaları senin için çizsin. Acelen varsa hızlı bakışa geç.',
+    en: 'The same projects in three different rooms. Scroll down and the pencil draws them for you. In a hurry? Use the quick view.',
   },
   dAtolye: {
     tr: 'Bodrum manzaralı çizim atölyesi. Kübo rafları gösterir; pafta kendini çizer, proje bir şarkıyla açılır.',
@@ -45,10 +46,11 @@ onLang(apply);
 const BACK = { tr: 'Geri dön', en: 'Back' };
 document.querySelector('[data-act="about"]').addEventListener('click', () => openAbout({ skin: 'default', backLabel: BACK }));
 document.querySelector('[data-act="contact"]').addEventListener('click', () => openContact({ skin: 'default', backLabel: BACK }));
-document.querySelectorAll('.exp').forEach((a) => {
+document.querySelectorAll('.st__link').forEach((a) => {
   a.addEventListener('pointerenter', () => sfx.play('hover'));
   if (a.dataset.theme === lastTheme()) a.querySelector('.exp__no').append(el('span', { 'data-i18n': 'lastVisit' }, t(DICT.lastVisit)));
 });
+mountDraw(document.querySelector('.draw'));
 openFromRoute({ skin: 'default', backLabel: BACK });
 // Ileri tusu / sayfa ici #/... baglantisi: viewer kapaliyken rotayi ac.
 window.addEventListener('hashchange', () => { if (!isViewerOpen()) openFromRoute({ skin: 'default', backLabel: BACK }); });

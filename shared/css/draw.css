@@ -1,0 +1,58 @@
+/* Ana sayfa cizim akisi: kaydirdikca kalem kalin bir cizgi cizer, cizgi her temanin
+   cercevesini dolasir; tema once eskiz olarak cizilir, sonra renkli gorsele doner. */
+.draw { position: relative; isolation: isolate; padding-bottom: clamp(56px, 8vw, 110px); }
+.draw__line {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0;
+  overflow: visible; pointer-events: none;
+}
+.draw__path {
+  fill: none; stroke: var(--terra); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round;
+}
+.draw__pen { will-change: transform; filter: drop-shadow(0 6px 6px rgba(17, 40, 32, .25)); }
+.draw .pick__head, .draw .pick__alt { position: relative; z-index: 1; }
+
+.st-list { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; }
+.st { margin-top: clamp(140px, 22vh, 240px); }
+.st:first-child { margin-top: clamp(120px, 18vh, 200px); }
+.st__link {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px);
+  align-items: center; color: var(--ink); text-decoration: none;
+}
+.st:nth-child(even) .st__link { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.st:nth-child(even) .st__fig { order: 2; }
+.st__fig {
+  position: relative; display: block; aspect-ratio: 16 / 10; background: #fff;
+  border-radius: 4px; overflow: hidden; box-shadow: 0 1px 0 var(--line);
+  transition: box-shadow var(--dur-2), transform var(--dur-2) var(--ease-out);
+}
+.st__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.st__fig .sk { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--green); stroke-width: 2.4; }
+.st__txt { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
+.st .exp__t { font-size: clamp(30px, 3.4vw, 48px); }
+.st .exp__d { font-size: clamp(15px, .5vw + 12px, 18px); flex: none; }
+.st__link:hover .st__fig, .st__link:focus-visible .st__fig { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17, 40, 32, .16); }
+.st__link:hover .exp__t { color: var(--terra); }
+.st__link:focus-visible { outline: 3px solid var(--terra); outline-offset: 8px; border-radius: 4px; }
+.draw .pick__alt { margin-top: clamp(120px, 18vh, 200px); }
+
+/* JS cizim modunda: eskiz cizilir, renk sonra gelir, metin cizgi gelince belirir */
+.js-draw .st__fig { background: var(--paper); box-shadow: none; }
+.js-draw .sk path { stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--g, 0)); }
+.js-draw .st__img { clip-path: inset(0 calc((1 - var(--c, 0)) * 100%) 0 0); }
+.js-draw .st__fig .sk { opacity: calc(1 - var(--c, 0) * .9); }
+.js-draw .st__txt { opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); }
+.js-draw .st.is-on .st__txt { opacity: 1; transform: none; }
+.js-draw .st.is-ready .st__fig { box-shadow: 0 1px 0 var(--line); }
+
+@media (max-width: 819px) {
+  .st__link, .st:nth-child(even) .st__link { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .st:nth-child(even) .st__fig { order: 0; }
+  .st { margin-top: 120px; }
+  .st__txt { padding-left: 14px; }
+  .draw__path { stroke-width: 6; }
+  .draw__pen-r { transform: scale(.72); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw__pen { display: none; }
+  .js-draw .st__txt { transition: none; }
+}
