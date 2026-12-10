@@ -6,6 +6,7 @@ import { sfx } from './sound.js';
 import { el, lastTheme } from './util.js';
 import { mountDraw } from './draw.js';
 import { mountCover } from './cover.js';
+import { mountFeature } from './feature.js';
 
 const DICT = {
   skipMain: { tr: 'İçeriğe geç', en: 'Skip to content' },
@@ -32,6 +33,17 @@ const DICT = {
   foot: { tr: 'Mimarlık / İç mekân / Uygulama', en: 'Architecture / Interiors / Construction' },
   lastVisit: { tr: ' · son ziyaret', en: ' · last visited' },
   credit: { tr: 'Sesler ve müzik bu site için özgün üretildi.', en: 'All sounds and music were made for this site.' },
+  fxKicker: { tr: 'ÖNE ÇIKAN PROJE · 14', en: 'FEATURED PROJECT · 14' },
+  fxH: { tr: 'Kültür Müzesi', en: 'Museum of Culture' },
+  fxP: { tr: 'Eğrisel bir örtünün altında sergi, atölye ve konferans salonu. Kaydır, yapı katmanlarına ayrılsın.', en: 'Exhibitions, workshops and a conference hall under one curved roof. Scroll and the building comes apart, layer by layer.' },
+  fx1h: { tr: 'Örtü', en: 'Roof' },
+  fx1p: { tr: 'Tek parça eğrisel kabuk; bütün programı aynı çatı altında toplar.', en: 'A single curved shell that gathers the whole programme under one roof.' },
+  fx2h: { tr: 'Dış çeper', en: 'Outer envelope' },
+  fx2p: { tr: 'Örtünün altında yapıyı saran eğrisel duvar bandı.', en: 'A curved band of wall that wraps the building beneath the roof.' },
+  fx3h: { tr: 'Zemin kat', en: 'Ground floor' },
+  fx3p: { tr: 'Sergi, atölye, konferans salonu ve fuaye tek akan planda.', en: 'Exhibitions, workshops, the conference hall and the foyer in one flowing plan.' },
+  fxCta: { tr: 'Projeyi incele →', en: 'View the project →' },
+  fxAxo: { tr: 'PATLATILMIŞ AKSONOMETRİ', en: 'EXPLODED AXONOMETRIC' },
   ctaH: UI.ctaH, ctaP: UI.ctaP, email: UI.email, phone: UI.phone,
 };
 
@@ -54,6 +66,7 @@ document.querySelectorAll('.st__link').forEach((a) => {
 });
 mountCover(document.querySelector('.cover'));
 mountDraw(document.querySelector('.draw'));
+mountFeature(document.querySelector('.fx'), { backLabel: BACK });
 openFromRoute({ skin: 'default', backLabel: BACK });
 // Ileri tusu / sayfa ici #/... baglantisi: viewer kapaliyken rotayi ac.
 window.addEventListener('hashchange', () => { if (!isViewerOpen()) openFromRoute({ skin: 'default', backLabel: BACK }); });
