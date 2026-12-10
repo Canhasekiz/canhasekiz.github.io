@@ -86,6 +86,20 @@ export const UI = {
   maket: { tr: 'Maket', en: 'Model table' },
   home: { tr: 'Ana sayfa', en: 'Home' },
   scaleNote: { tr: 'Çizimler sayfaya göre ölçeklendirilmiştir.', en: 'Drawings are scaled to fit the page.' },
+  explore: { tr: 'Çizimi keşfet', en: 'Explore the drawing' },
+  notes: { tr: 'not', en: 'notes' },
+  labels: { tr: 'Etiketler', en: 'Labels' },
+  tour: { tr: 'Tur', en: 'Tour' },
+  stopTour: { tr: 'Turu durdur', en: 'Stop tour' },
+  zoomIn: { tr: 'Yakınlaştır', en: 'Zoom in' },
+  zoomOut: { tr: 'Uzaklaştır', en: 'Zoom out' },
+  fit: { tr: 'Sığdır', en: 'Fit' },
+  dragHint: { tr: 'Sürükle: kaydır · Tekerlek ya da iki parmak: yakınlaştır · Numaraya tıkla: notu oku', en: 'Drag to pan · Scroll or pinch to zoom · Click a number to read the note' },
+  aSubject: { tr: 'Proje', en: 'Project' },
+  aDrawing: { tr: 'Çizim', en: 'Drawing' },
+  aScale: { tr: 'Ölçek', en: 'Scale' },
+  nts: { tr: 'Ölçeksiz', en: 'Not to scale' },
+  note: { tr: 'Not', en: 'Note' },
 };
 
 /**

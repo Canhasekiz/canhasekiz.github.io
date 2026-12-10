@@ -5,6 +5,7 @@
 // demo: { href, label, note, lang? } -> proje sayfasinda "canli demo" baglantisi (viewer.js); lang = demo arayuzunun dili (hreflang).
 // Her metin alani { tr, en } nesnesidir; i18n.js icindeki t() ile okunur.
 import { MEDIA } from './media.js';
+import { PINS } from './pins.js';
 
 const ROOT = new URL('../../', import.meta.url).href;
 
@@ -524,7 +525,7 @@ export const PROJECTS = [
       { cap: { tr: 'Konut tipleri ve ortak açık alanlar / Vaziyet planı', en: 'Housing types and shared open spaces / Site plan' } },
       { cap: { tr: '3+1 / Ara kat: üst soldaki daire', en: '3+1 / Typical floor: upper-left apartment' } },
       { cap: { tr: '4+1 / Ara kat: daire ve çekirdek bağlantısı', en: '4+1 / Typical floor: apartment and core connection' } },
-      { cap: { tr: '1+1 yapı tipi / A-A kesiti', en: '1+1 building type / Section A-A' }, ground: 0.787 },
+      { cap: { tr: '1+1 yapı tipi / A-A kesiti', en: '1+1 building type / Section A-A' }, ground: 0.784 },
     ],
     tags: ['konut', 'akademik'],
   },
@@ -606,13 +607,14 @@ export const neighbours = (slug) => {
   const i = indexOf(slug);
   return { prev: ALL[(i - 1 + ALL.length) % ALL.length], next: ALL[(i + 1) % ALL.length] };
 };
-/** Proje gorsel listesi: [{url, srcset, w, h, alpha, kind, cap, ground?}]. ground: kesitte ±0.00 cizgisinin yuksekligi (0-1). */
+/** Proje gorsel listesi: [{url, srcset, w, h, alpha, kind, cap, ground?, pins?, scale?}]. ground: kesitte ±0.00 cizgisinin yuksekligi (0-1). pins: cizim gezgini notlari (pins.js). */
 export function galleryOf(slug) {
   const item = getItem(slug);
   const media = MEDIA[slug] || [];
   return media.map((m, i) => ({
     url: imgUrl(slug, i), url800: imgUrl(slug, i, 800), srcset: imgSrcset(slug, i),
     w: m.w, h: m.h, alpha: m.alpha, kind: m.kind, cap: item?.gallery?.[i]?.cap, ground: item?.gallery?.[i]?.ground,
+    pins: PINS[slug]?.[i]?.pins || null, scale: PINS[slug]?.[i]?.scale || null,
   }));
 }
 /** Kapak gorseli (yoksa null) */

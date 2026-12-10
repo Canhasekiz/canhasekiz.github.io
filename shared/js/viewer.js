@@ -38,13 +38,30 @@ function ensure() {
     <div class="pv__lb" hidden role="dialog" aria-modal="true" aria-labelledby="pv-lb-cap">
       <button class="pv__btn pv__lb-close" type="button" data-act="lb-close"><span aria-hidden="true">✕</span></button>
       <button class="pv__btn pv__icon pv__lb-prev" type="button" data-act="lb-prev"><span aria-hidden="true">‹</span></button>
-      <figure class="pv__lb-fig"><img alt=""><figcaption id="pv-lb-cap"></figcaption></figure>
+      <figure class="pv__lb-fig">
+        <div class="pv__lb-stage">
+          <div class="pv__lb-canvas"><img alt=""><div class="pv__lb-pins"></div></div>
+          <p class="pv__lb-hint" aria-hidden="true"></p>
+        </div>
+        <div class="pv__lb-tools" hidden>
+          <button class="pv__btn pv__lb-tool" type="button" data-act="lb-labels" aria-pressed="true"></button>
+          <button class="pv__btn pv__lb-tool pv__lb-tour" type="button" data-act="lb-tour" aria-pressed="false"></button>
+          <span class="pv__lb-sep" aria-hidden="true"></span>
+          <button class="pv__btn pv__icon pv__lb-tool" type="button" data-act="lb-out"><span aria-hidden="true">−</span></button>
+          <button class="pv__btn pv__icon pv__lb-tool" type="button" data-act="lb-in"><span aria-hidden="true">+</span></button>
+          <button class="pv__btn pv__icon pv__lb-tool" type="button" data-act="lb-fit"><span aria-hidden="true">⤢</span></button>
+        </div>
+        <div class="pv__lb-note" hidden aria-live="polite"></div>
+        <dl class="pv__lb-antet" hidden></dl>
+        <figcaption id="pv-lb-cap"></figcaption>
+      </figure>
       <button class="pv__btn pv__icon pv__lb-next" type="button" data-act="lb-next"><span aria-hidden="true">›</span></button>
     </div>`;
   document.body.appendChild(root);
   sheet = root.querySelector('.pv__sheet');
   content = root.querySelector('.pv__content');
   lightbox = root.querySelector('.pv__lb');
+  initExplorer();
   root.addEventListener('click', onClick);
   root.addEventListener('keydown', onKey);
   root.querySelector('.pv__backdrop').addEventListener('click', () => close('backdrop'));
@@ -62,6 +79,7 @@ function labelChrome() {
   root.querySelector('[data-act="lb-close"]').setAttribute('aria-label', t(UI.close));
   root.querySelector('[data-act="lb-prev"]').setAttribute('aria-label', t(UI.prev));
   root.querySelector('[data-act="lb-next"]').setAttribute('aria-label', t(UI.next));
+  labelTools();
   const c = root.querySelector('.pv__count');
   c.textContent = projectish ? `${String(indexOf(state.slug) + 1).padStart(2, '0')} / ${ALL.length}` : '';
 }
@@ -90,10 +108,14 @@ function figure(g, i, slug, { lead = false } = {}) {
           <span class="pv__ground-up">${esc(t(UI.above))} ↑</span><span class="pv__ground-dn">${esc(t(UI.below))} ↓</span>
         </span>` : '';
   const sizes = lead ? '(min-width: 1100px) 1040px, 100vw' : '(min-width: 1100px) 520px, 100vw';
+  // Notlu cizim: kosede "n not · Cizimi kesfet" rozeti; tiklayinca cizim gezgini acilir.
+  const n = g.pins?.length || 0;
+  const badge = n ? `<span class="pv__pinbadge" aria-hidden="true"><b>${n}</b> ${esc(t(UI.notes))} · ${esc(t(UI.explore))} ↗</span>` : '';
+  const label = n ? t(UI.explore) : t(UI.openImage);
   return `
-    <figure class="${cls}">
-      <button class="pv__zoom" type="button" data-act="zoom" data-i="${i}" aria-label="${esc(t(UI.openImage))}${cap ? ': ' + esc(cap) : ''}">
-        <img src="${g.url800}" srcset="${g.srcset}" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(cap || t(getItem(slug).title))}" loading="${lead ? 'eager' : 'lazy'}" decoding="async">${sec}
+    <figure class="${cls}${n ? ' pv__fig--pins' : ''}">
+      <button class="pv__zoom" type="button" data-act="zoom" data-i="${i}" aria-label="${esc(label)}${cap ? ': ' + esc(cap) : ''}${n ? ` (${n} ${esc(t(UI.notes))})` : ''}">
+        <img src="${g.url800}" srcset="${g.srcset}" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(cap || t(getItem(slug).title))}" loading="${lead ? 'eager' : 'lazy'}" decoding="async">${sec}${badge}
       </button>
       ${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}
     </figure>`;
@@ -395,7 +417,9 @@ function openLightbox(i) {
   img.src = g.url; img.alt = g.cap ? t(g.cap) : t(getItem(state.slug).title);
   img.width = g.w; img.height = g.h;
   lightbox.querySelector('figcaption').textContent = `${lbIndex + 1} / ${gal.length}${g.cap ? ' · ' + t(g.cap) : ''}`;
-  lightbox.dataset.kind = g.kind;
+  const drawing = g.kind === 'plan' || g.ground != null || !!g.pins;
+  lightbox.dataset.kind = drawing ? 'plan' : g.kind;
+  setupExplorer(g, drawing);
   const multi = gal.length > 1;
   lightbox.querySelector('[data-act="lb-prev"]').hidden = !multi;
   lightbox.querySelector('[data-act="lb-next"]').hidden = !multi;
@@ -408,11 +432,207 @@ function openLightbox(i) {
   }
 }
 function closeLightbox() {
+  stopTour();
   lightbox.hidden = true;
   sheet.inert = false;
   untrap?.(); untrap = state ? trapFocus(root) : null;
   const btn = content.querySelector(`[data-act="zoom"][data-i="${lbIndex}"]`);
   btn?.focus({ preventScroll: true });
+}
+
+// ---------------- cizim gezgini (isik kutusunda plan / kesit) ----------------
+// Surukle-kaydir, tekerlek / iki parmakla yakinlastir, numarali notlar, etiket ac-kapa, otomatik tur, pafta anteti.
+const ZMAX = 5, TOUR_MS = 3800;
+const ex = { on: false, z: 1, tx: 0, ty: 0, g: null, active: -1, tour: null, labels: true, ptrs: new Map(), pinch: null, drag: null, moved: false };
+let stage, canvas, pinsEl, noteEl, toolsEl, antetEl, hintEl;
+
+function labelTools() {
+  if (!lightbox) return;
+  const q = (a) => lightbox.querySelector(`[data-act="${a}"]`);
+  q('lb-labels').textContent = t(UI.labels);
+  q('lb-tour').textContent = ex.tour ? `■ ${t(UI.stopTour)}` : `▶ ${t(UI.tour)}`;
+  q('lb-out').setAttribute('aria-label', t(UI.zoomOut));
+  q('lb-in').setAttribute('aria-label', t(UI.zoomIn));
+  q('lb-fit').setAttribute('aria-label', t(UI.fit));
+  hintEl.textContent = t(UI.dragHint);
+  if (ex.on && ex.g) { renderAntet(); if (ex.active >= 0) showNote(ex.active); }
+}
+
+function initExplorer() {
+  stage = lightbox.querySelector('.pv__lb-stage');
+  canvas = lightbox.querySelector('.pv__lb-canvas');
+  pinsEl = lightbox.querySelector('.pv__lb-pins');
+  noteEl = lightbox.querySelector('.pv__lb-note');
+  toolsEl = lightbox.querySelector('.pv__lb-tools');
+  antetEl = lightbox.querySelector('.pv__lb-antet');
+  hintEl = lightbox.querySelector('.pv__lb-hint');
+  stage.addEventListener('pointerdown', onPtrDown);
+  stage.addEventListener('pointermove', onPtrMove);
+  stage.addEventListener('pointerup', onPtrUp);
+  stage.addEventListener('pointercancel', onPtrUp);
+  stage.addEventListener('wheel', onWheel, { passive: false });
+  stage.addEventListener('dblclick', (e) => {
+    if (!ex.on || e.target.closest('.pv__pin')) return;
+    stopTour();
+    zoomAt(ex.z > 1.4 ? 1 : 2.2, e.clientX, e.clientY, true);
+  });
+  pinsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.pv__pin');
+    if (!b || ex.moved) return;
+    stopTour();
+    const i = +b.dataset.n;
+    if (ex.active === i) { hideNote(); return; }
+    focusPin(i, ex.z < 1.6);
+  });
+}
+
+function setupExplorer(g, drawing) {
+  stopTour();
+  ex.on = drawing; ex.g = g; ex.active = -1;
+  lightbox.classList.toggle('pv__lb--ex', drawing);
+  toolsEl.hidden = !drawing;
+  antetEl.hidden = !drawing;
+  hideNote();
+  const pins = g.pins || [];
+  pinsEl.innerHTML = pins.map((p, i) => `<button class="pv__pin" type="button" data-n="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(t(UI.note))} ${i + 1}: ${esc(t(p))}"><span>${i + 1}</span></button>`).join('');
+  lightbox.querySelector('[data-act="lb-tour"]').hidden = !pins.length;
+  lightbox.querySelector('[data-act="lb-labels"]').hidden = !pins.length;
+  pinsEl.hidden = !ex.labels;
+  lightbox.querySelector('[data-act="lb-labels"]').setAttribute('aria-pressed', String(ex.labels));
+  setXform(1, 0, 0, false);
+  if (drawing) {
+    renderAntet();
+    hintEl.classList.remove('is-gone');
+    clearTimeout(hintEl._t); hintEl._t = setTimeout(() => hintEl.classList.add('is-gone'), 4200);
+  }
+  labelTools();
+}
+
+function renderAntet() {
+  const g = ex.g; const p = getItem(state.slug);
+  const cells = [
+    [t(UI.aSubject), t(p.title)],
+    [t(UI.aDrawing), g.cap ? t(g.cap).split(' / ').pop().split('. ')[0] : '—'],
+    [t(UI.aScale), g.scale || t(UI.nts)],
+  ];
+  if (g.pins?.length) cells.push([t(UI.notes), String(g.pins.length)]);
+  antetEl.innerHTML = cells.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+}
+
+function setXform(z, tx, ty, anim) {
+  const r = canvas.getBoundingClientRect();
+  const w = r.width / ex.z, h = r.height / ex.z;
+  z = Math.min(ZMAX, Math.max(1, z));
+  const mx = Math.max(0, (z - 1) * w / 2), my = Math.max(0, (z - 1) * h / 2);
+  ex.z = z; ex.tx = Math.min(mx, Math.max(-mx, tx)); ex.ty = Math.min(my, Math.max(-my, ty));
+  canvas.classList.toggle('is-anim', !!anim && !reducedMotion());
+  canvas.style.setProperty('--z', ex.z);
+  canvas.style.transform = `translate(${ex.tx}px, ${ex.ty}px) scale(${ex.z})`;
+  stage.classList.toggle('is-zoomed', ex.z > 1.01);
+}
+
+// Ekrandaki (sx, sy) noktasi yerinde kalacak sekilde yakinlastir.
+function zoomAt(z1, sx, sy, anim) {
+  const r = canvas.getBoundingClientRect();
+  const cx = r.left + r.width / 2 - ex.tx, cy = r.top + r.height / 2 - ex.ty;
+  const ux = (sx - cx - ex.tx) / ex.z, uy = (sy - cy - ex.ty) / ex.z;
+  z1 = Math.min(ZMAX, Math.max(1, z1));
+  setXform(z1, sx - cx - z1 * ux, sy - cy - z1 * uy, anim);
+}
+function zoomBy(k) {
+  const r = stage.getBoundingClientRect();
+  zoomAt(ex.z * k, r.left + r.width / 2, r.top + r.height / 2, true);
+}
+
+function focusPin(i, zoom) {
+  const p = ex.g?.pins?.[i];
+  if (!p) return;
+  const r = canvas.getBoundingClientRect();
+  const w = r.width / ex.z, h = r.height / ex.z;
+  const z = zoom ? Math.min(ZMAX, Math.max(2.2, ex.z)) : ex.z;
+  const ux = (p.x / 100 - 0.5) * w, uy = (p.y / 100 - 0.5) * h;
+  setXform(z, -z * ux, -z * uy, true);
+  showNote(i);
+}
+function showNote(i) {
+  const p = ex.g.pins[i];
+  ex.active = i;
+  pinsEl.querySelectorAll('.pv__pin').forEach((b) => b.classList.toggle('is-on', +b.dataset.n === i));
+  noteEl.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b><span>${esc(t(p))}</span>`;
+  noteEl.hidden = false;
+}
+function hideNote() {
+  ex.active = -1;
+  noteEl.hidden = true;
+  pinsEl.querySelectorAll('.pv__pin.is-on').forEach((b) => b.classList.remove('is-on'));
+}
+
+function startTour() {
+  const n = ex.g?.pins?.length;
+  if (!n) return;
+  if (!ex.labels) toggleLabels(true);
+  let i = 0;
+  const step = () => {
+    if (!ex.tour) return;
+    if (i >= n) { stopTour(); hideNote(); setXform(1, 0, 0, true); return; }
+    focusPin(i++, true);
+    ex.tour = setTimeout(step, TOUR_MS);
+  };
+  ex.tour = setTimeout(step, 0);
+  sfx.play('select');
+  labelTools();
+  lightbox.querySelector('[data-act="lb-tour"]').setAttribute('aria-pressed', 'true');
+}
+function stopTour() {
+  if (!ex.tour) return;
+  clearTimeout(ex.tour); ex.tour = null;
+  if (lightbox) { labelTools(); lightbox.querySelector('[data-act="lb-tour"]').setAttribute('aria-pressed', 'false'); }
+}
+function toggleLabels(on = !ex.labels) {
+  ex.labels = on;
+  pinsEl.hidden = !on;
+  if (!on) hideNote();
+  lightbox.querySelector('[data-act="lb-labels"]').setAttribute('aria-pressed', String(on));
+}
+
+function onPtrDown(e) {
+  if (!ex.on || e.button > 0) return;
+  stopTour();
+  ex.moved = false;
+  if (e.target.closest('.pv__pin')) return;
+  ex.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  try { stage.setPointerCapture(e.pointerId); } catch { /* yok say */ }
+  if (ex.ptrs.size === 1) ex.drag = { x: e.clientX, y: e.clientY, tx: ex.tx, ty: ex.ty };
+  if (ex.ptrs.size === 2) {
+    const [a, b] = [...ex.ptrs.values()];
+    ex.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ex.z };
+    ex.drag = null;
+  }
+}
+function onPtrMove(e) {
+  if (!ex.ptrs.has(e.pointerId)) return;
+  ex.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ex.pinch && ex.ptrs.size === 2) {
+    const [a, b] = [...ex.ptrs.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    zoomAt(ex.pinch.z * (d / Math.max(1, ex.pinch.d)), (a.x + b.x) / 2, (a.y + b.y) / 2, false);
+    ex.moved = true;
+  } else if (ex.drag) {
+    const dx = e.clientX - ex.drag.x, dy = e.clientY - ex.drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) ex.moved = true;
+    if (ex.z > 1) setXform(ex.z, ex.drag.tx + dx, ex.drag.ty + dy, false);
+  }
+}
+function onPtrUp(e) {
+  ex.ptrs.delete(e.pointerId);
+  if (ex.ptrs.size < 2) ex.pinch = null;
+  if (!ex.ptrs.size) ex.drag = null;
+}
+function onWheel(e) {
+  if (!ex.on) return;
+  e.preventDefault();
+  stopTour();
+  zoomAt(ex.z * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY, false);
 }
 
 // ---------------- olaylar ----------------
@@ -437,6 +657,11 @@ async function onClick(e) {
   else if (act === 'lb-close') closeLightbox();
   else if (act === 'lb-prev') openLightbox(lbIndex - 1);
   else if (act === 'lb-next') openLightbox(lbIndex + 1);
+  else if (act === 'lb-labels') { stopTour(); toggleLabels(); }
+  else if (act === 'lb-tour') { if (ex.tour) stopTour(); else startTour(); }
+  else if (act === 'lb-in') { stopTour(); zoomBy(1.5); }
+  else if (act === 'lb-out') { stopTour(); zoomBy(1 / 1.5); }
+  else if (act === 'lb-fit') { stopTour(); setXform(1, 0, 0, true); }
   else if (act === 'copy') {
     try {
       await navigator.clipboard.writeText(b.dataset.copy);
@@ -452,6 +677,11 @@ function onKey(e) {
   if (!lightbox.hidden) {
     if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
     if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+    if (ex.on && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (e.key === '+' || e.key === '=') { stopTour(); zoomBy(1.5); }
+      else if (e.key === '-' || e.key === '_') { stopTour(); zoomBy(1 / 1.5); }
+      else if (e.key === '0') { stopTour(); setXform(1, 0, 0, true); }
+    }
     return;
   }
   if (state.kind === 'project' && !e.target.closest('input,textarea')) {
