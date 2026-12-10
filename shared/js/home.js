@@ -12,8 +12,8 @@ const DICT = {
   portfolio: { tr: 'PORTFOLYO 2026', en: 'PORTFOLIO 2026' },
   pickH: { tr: 'Bir deneyim seç', en: 'Pick an experience' },
   pickP: {
-    tr: 'Aynı projeler, üç farklı oda. Aşağı kaydır, kalem odaları senin için çizsin.',
-    en: 'The same projects in three different rooms. Scroll down and the pencil draws them for you.',
+    tr: 'Aynı projeler, üç farklı oda. Aşağı kaydır, kalem odaları senin için çizsin. Acelen varsa hızlı bakışa geç.',
+    en: 'The same projects in three different rooms. Scroll down and the pencil draws them for you. In a hurry? Use the quick view.',
   },
   dAtolye: {
     tr: 'Bodrum manzaralı çizim atölyesi. Kübo rafları gösterir; pafta kendini çizer, proje bir şarkıyla açılır.',

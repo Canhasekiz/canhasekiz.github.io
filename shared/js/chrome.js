@@ -1,4 +1,4 @@
-// Ust menu: isim (ana sayfa), Hakkimda, Iletisim, Gorunum, TR|EN, ses, mobilde ☰.
+// Ust menu: isim (ana sayfa), Hakkimda, Iletisim, Hizli bakis, Gorunum, TR|EN, ses, mobilde ☰.
 //
 // import { mountChrome } from '../shared/js/chrome.js';
 // const chrome = mountChrome({ page: 'atolye', skin: 'atolye' });
@@ -46,10 +46,11 @@ export function mountChrome({ page = 'home', skin = 'default', onAbout, onContac
 
   const btnAbout = el('button', { class: 'chr__link', type: 'button', on: { click: about } });
   const btnContact = el('button', { class: 'chr__link', type: 'button', on: { click: contact } });
+  const lnkList = el('a', { class: 'chr__link', href: url('liste.html'), 'aria-current': page === 'list' ? 'page' : null });
   const btnThemes = el('button', { class: 'chr__link', type: 'button', 'aria-expanded': 'false', 'aria-haspopup': 'true', 'aria-controls': 'chr-pop' });
   const pop = el('ul', { class: 'chr__pop', id: 'chr-pop', hidden: true }, themeLinks(''));
   const menu = el('div', { class: 'chr__menu' }, btnThemes, pop);
-  const nav = el('nav', { class: 'chr__nav' }, btnAbout, btnContact, menu);
+  const nav = el('nav', { class: 'chr__nav' }, btnAbout, btnContact, lnkList, menu);
 
   const btnLang = el('button', { class: 'chr__lang', type: 'button', on: { click: () => { setLang(getLang() === 'tr' ? 'en' : 'tr'); sfx.play('click'); } } });
   const btnSound = el('button', { class: 'chr__sound', type: 'button', on: { click: () => sfx.toggle() } });
@@ -64,10 +65,11 @@ export function mountChrome({ page = 'home', skin = 'default', onAbout, onContac
   // mobil cekmece
   const dAbout = el('button', { class: 'chr__link', type: 'button', on: { click: about } });
   const dContact = el('button', { class: 'chr__link', type: 'button', on: { click: contact } });
+  const dList = el('a', { class: 'chr__link', href: url('liste.html') });
   const dHome = el('a', { class: 'chr__link', href: url('index.html') });
   const dThemesH = el('h2');
   const drawer = el('div', { class: 'chr__drawer', id: 'chr-drawer', hidden: true, 'data-skin': skin },
-    el('ul', {}, el('li', {}, dHome), el('li', {}, dAbout), el('li', {}, dContact)),
+    el('ul', {}, el('li', {}, dHome), el('li', {}, dAbout), el('li', {}, dContact), el('li', {}, dList)),
     dThemesH, el('ul', {}, themeLinks('chr__theme')));
 
   // "Icerige gec" baglantisi ilk Tab duragi kalsin: menuyu ondan sonra koy.
@@ -81,6 +83,7 @@ export function mountChrome({ page = 'home', skin = 'default', onAbout, onContac
     brand.querySelector('span').textContent = L === 'tr' ? 'Mimar' : 'Architect';
     btnAbout.textContent = dAbout.textContent = t(UI.about);
     btnContact.textContent = dContact.textContent = t(UI.contact);
+    lnkList.textContent = dList.textContent = t(UI.quickView);
     dHome.textContent = t(UI.home);
     btnThemes.innerHTML = '';
     btnThemes.append(t(UI.themes), el('span', { class: 'chr__caret', 'aria-hidden': 'true' }, '▾'));

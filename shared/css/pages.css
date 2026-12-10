@@ -44,15 +44,11 @@
   animation: cover-block 1.2s var(--ease-out) both .35s;
 }
 .cover__text { position: relative; }
-.cover__name { font: 900 clamp(64px, min(13vw, 17.5svh), 200px)/.9 var(--font-head); letter-spacing: -.02em; }
+.cover__name { font: 900 clamp(64px, 13vw, 200px)/.9 var(--font-head); letter-spacing: -.02em; }
 .cover__n1 { display: block; color: var(--terra); animation: cover-in .9s var(--ease-out) both; }
 .cover__n2 { display: block; color: var(--green); animation: cover-in .9s var(--ease-out) both .12s; }
 .cover__title { margin-top: 3vh; font: 800 clamp(20px, 2.4vw, 34px)/1 var(--font-head); color: var(--green); letter-spacing: .06em; }
 .cover__sub { margin-top: 2.4vh; font: 500 clamp(13px, 1.1vw, 16px)/1 var(--font-body); color: var(--green); letter-spacing: .08em; }
-.cover__summary {
-  max-width: 46ch; margin-top: clamp(12px, 2vh, 20px);
-  color: var(--ink); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.45;
-}
 @keyframes cover-in { from { opacity: 0; transform: translateY(24px); } }
 @keyframes cover-bar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes cover-block { from { opacity: 0; transform: rotate(-9deg) translateY(30px); } }
