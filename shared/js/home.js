@@ -1,10 +1,11 @@
 // Karsilama sayfasi.
-import { t, applyI18n, onLang } from './i18n.js';
+import { t, UI, applyI18n, onLang } from './i18n.js';
 import { mountChrome } from './chrome.js';
 import { openAbout, openContact, openFromRoute, isViewerOpen } from './viewer.js';
 import { sfx } from './sound.js';
 import { el, lastTheme } from './util.js';
 import { mountDraw } from './draw.js';
+import { mountCover } from './cover.js';
 
 const DICT = {
   skipMain: { tr: 'İçeriğe geç', en: 'Skip to content' },
@@ -31,6 +32,7 @@ const DICT = {
   foot: { tr: 'Mimarlık / İç mekân / Uygulama', en: 'Architecture / Interiors / Construction' },
   lastVisit: { tr: ' · son ziyaret', en: ' · last visited' },
   credit: { tr: 'Sesler ve müzik bu site için özgün üretildi.', en: 'All sounds and music were made for this site.' },
+  ctaH: UI.ctaH, ctaP: UI.ctaP, email: UI.email, phone: UI.phone,
 };
 
 mountChrome({ page: 'home', skin: 'default' });
@@ -50,6 +52,7 @@ document.querySelectorAll('.st__link').forEach((a) => {
   a.addEventListener('pointerenter', () => sfx.play('hover'));
   if (a.dataset.theme === lastTheme()) a.querySelector('.exp__no').append(el('span', { 'data-i18n': 'lastVisit' }, t(DICT.lastVisit)));
 });
+mountCover(document.querySelector('.cover'));
 mountDraw(document.querySelector('.draw'));
 openFromRoute({ skin: 'default', backLabel: BACK });
 // Ileri tusu / sayfa ici #/... baglantisi: viewer kapaliyken rotayi ac.

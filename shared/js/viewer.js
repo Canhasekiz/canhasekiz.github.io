@@ -74,19 +74,26 @@ function titleHTML(title) {
   return `<span class="pv__t1">${esc(words.slice(0, cut).join(' '))}</span> <span class="pv__t2">${esc(words.slice(cut).join(' '))}</span>`;
 }
 
+// Kunye: mono, koseli parantezli numara + // ayraclar (acilista harfler karisip yerine oturur).
 function kicker(p) {
-  const bits = [p.no, p.office || (p.place ? t(p.place) : null), p.year].filter(Boolean);
-  return bits.join(' / ');
+  const bits = [`[${p.no}]`, t(p.type), p.office || (p.place ? t(p.place) : null), p.year].filter(Boolean);
+  return bits.join(' // ').toLocaleUpperCase(getLang() === 'tr' ? 'tr-TR' : 'en-GB');
 }
 
 function figure(g, i, slug, { lead = false } = {}) {
   const cap = g.cap ? t(g.cap) : '';
-  const cls = `pv__fig pv__fig--${g.kind}${g.alpha ? ' pv__fig--alpha' : ''}${lead ? ' pv__fig--lead' : ''}`;
+  const cls = `pv__fig pv__fig--${g.kind}${g.alpha ? ' pv__fig--alpha' : ''}${lead ? ' pv__fig--lead' : ''}${g.ground != null ? ' pv__fig--sec' : ''}`;
+  // Kesit: ±0.00 cizgisi gorselin ustune cizilir, zemin alti gorunur olunca netlesir.
+  const sec = g.ground != null ? `
+        <span class="pv__ground" aria-hidden="true" style="--gy:${g.ground * 100}%">
+          <span class="pv__ground-line"></span><span class="pv__ground-tag">${esc(t(UI.ground))}</span>
+          <span class="pv__ground-up">${esc(t(UI.above))} ↑</span><span class="pv__ground-dn">${esc(t(UI.below))} ↓</span>
+        </span>` : '';
   const sizes = lead ? '(min-width: 1100px) 1040px, 100vw' : '(min-width: 1100px) 520px, 100vw';
   return `
     <figure class="${cls}">
       <button class="pv__zoom" type="button" data-act="zoom" data-i="${i}" aria-label="${esc(t(UI.openImage))}${cap ? ': ' + esc(cap) : ''}">
-        <img src="${g.url800}" srcset="${g.srcset}" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(cap || t(getItem(slug).title))}" loading="${lead ? 'eager' : 'lazy'}" decoding="async">
+        <img src="${g.url800}" srcset="${g.srcset}" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(cap || t(getItem(slug).title))}" loading="${lead ? 'eager' : 'lazy'}" decoding="async">${sec}
       </button>
       ${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}
     </figure>`;
@@ -98,8 +105,9 @@ function projectHTML(slug) {
   const facts = (p.facts || []).map((f) => `<div class="pv__fact"><dt>${esc(t(f.k))}</dt><dd>${esc(t(f.v))}</dd></div>`).join('');
   const sections = (p.sections || []).map((s) => `<section class="pv__sec"><h3>${esc(t(s.h))}</h3><p>${esc(t(s.p))}</p></section>`).join('');
   const rest = gal.slice(1);
-  const plans = rest.filter((g) => g.kind === 'plan');
-  const imgs = rest.filter((g) => g.kind !== 'plan');
+  const secs = rest.filter((g) => g.ground != null);
+  const plans = rest.filter((g) => g.kind === 'plan' && g.ground == null);
+  const imgs = rest.filter((g) => g.kind !== 'plan' && g.ground == null);
   const idx = (g) => gal.indexOf(g);
   const steps = p.steps ? `
     <section class="pv__steps" aria-label="${esc(t(UI.howItWorks))}">
@@ -122,10 +130,10 @@ function projectHTML(slug) {
   const { prev, next } = neighbours(slug);
   return `
     <article class="pv__page pv__page--${p.group}" data-slug="${slug}" style="--accent:${p.accent}">
-      <p class="pv__kicker">${esc(kicker(p))}</p>
-      <h2 class="pv__title" id="pv-title">${titleHTML(p.title)}</h2>
+      <p class="pv__kicker pv__kicker--mono" data-scramble>${esc(kicker(p))}</p>
+      <h2 class="pv__title pv__title--fit" id="pv-title">${titleHTML(p.title)}</h2>
       <p class="pv__type">${esc(t(p.type))}${p.place && p.office ? ' · ' + esc(t(p.place)) : ''}</p>
-      ${gal[0] ? figure(gal[0], 0, slug, { lead: true }) : ''}
+      ${gal[0] ? figure(gal[0], 0, slug, { lead: true }).replace('class="pv__zoom"', `class="pv__zoom" data-sketch="${esc(siteRoot)}img/p/${slug}/sketch.svg"`) : ''}
       <div class="pv__intro">
         <p class="pv__summary">${esc(t(p.summary))}</p>
         ${facts ? `<dl class="pv__facts">${facts}</dl>` : ''}
@@ -135,9 +143,11 @@ function projectHTML(slug) {
       ${demo}
       ${steps}
       ${imgs.length ? `<div class="pv__grid">${imgs.map((g) => figure(g, idx(g), slug)).join('')}</div>` : ''}
+      ${secs.length ? `<section class="pv__secblock"><h3 class="pv__subhead">${esc(t(UI.secH))}</h3><p class="pv__note">${esc(t(UI.secNote))}</p>${secs.map((g) => figure(g, idx(g), slug)).join('')}</section>` : ''}
       ${plans.length ? `<h3 class="pv__subhead">${esc(t(UI.drawings))}</h3><div class="pv__grid pv__grid--plans">${plans.map((g) => figure(g, idx(g), slug)).join('')}</div><p class="pv__note">${esc(t(UI.scaleNote))}</p>` : ''}
       <footer class="pv__foot">
         ${p.group !== 'tool' ? `<p class="pv__note">${esc(t(PROFILE.renderNote))}</p>` : ''}
+        ${ctaHTML()}
         <nav class="pv__pn" aria-label="${esc(t(UI.project))}">
           <button class="pv__pncard" type="button" data-act="goto" data-slug="${prev.slug}"><span>‹ ${esc(t(UI.prevProject))}</span><strong>${esc(t(prev.title))}</strong></button>
           <button class="pv__pncard pv__pncard--next" type="button" data-act="goto" data-slug="${next.slug}"><span>${esc(t(UI.nextProject))} ›</span><strong>${esc(t(next.title))}</strong></button>
@@ -178,6 +188,22 @@ function contactBlock() {
     </div>`;
 }
 
+// Sicak kapanis: tek net cagri + somut donus suresi, baglantilar '>' onekli metin.
+function ctaHTML() {
+  const wa = `https://wa.me/${PERSON.phoneHref.replace(/\D/g, '')}`;
+  return `
+    <aside class="pv__cta" style="--cta-img:url('${siteRoot}img/p/elysium/02-1600.webp')">
+      <h3 class="pv__cta-h">${esc(t(UI.ctaH))}</h3>
+      <p class="pv__cta-p">${esc(t(UI.ctaP))}</p>
+      <p class="pv__cta-links">
+        <a href="mailto:${PERSON.email}">&gt; ${esc(t(UI.email))}</a>
+        <a href="${wa}" target="_blank" rel="noopener">&gt; WhatsApp</a>
+        <a href="tel:${PERSON.phoneHref}">&gt; ${esc(t(UI.phone))}</a>
+        <a href="${PERSON.pdf}" download>&gt; PDF</a>
+      </p>
+    </aside>`;
+}
+
 function contactHTML() {
   return `
     <article class="pv__page pv__page--contact">
@@ -196,7 +222,68 @@ function renderCurrent(keepScroll = false) {
   else content.innerHTML = contactHTML();
   root.dataset.kind = state.kind;
   if (keepScroll) sheet.scrollTop = y; else sheet.scrollTop = 0;
+  enhance(!keepScroll);
 }
+
+// ---------------- sayfa efektleri ----------------
+let fitRaf = 0, io = null;
+// Dev baslik: her satir kenardan kenara sigdirilir.
+function fitTitle() {
+  const h = content?.querySelector('.pv__title--fit');
+  if (!h) return;
+  const W = h.clientWidth;
+  const spans = [...h.querySelectorAll('.pv__t1, .pv__t2')];
+  spans.forEach((sp) => { sp.style.fontSize = '100px'; });
+  // tek boyut: en uzun satir kenardan kenara, digerleri ayni olcekte
+  const widest = Math.max(1, ...spans.map((sp) => sp.scrollWidth));
+  const fs = `${Math.max(32, Math.min(220, (W / widest) * 100 * 0.98))}px`;
+  spans.forEach((sp) => { sp.style.fontSize = fs; });
+}
+const SCR = 'ABCDEFGHJKLMNOPRSTUVYZ0123456789#/[]';
+function scramble(node) {
+  const fin = node.textContent;
+  const t0 = performance.now(), D = 700;
+  const step = (now) => {
+    if (!node.isConnected) return;
+    const k = Math.min(1, (now - t0) / D);
+    const n = Math.floor(fin.length * k);
+    node.textContent = fin.slice(0, n) + [...fin.slice(n)].map((c) => (c === ' ' ? ' ' : SCR[(Math.random() * SCR.length) | 0])).join('');
+    if (k < 1) requestAnimationFrame(step); else node.textContent = fin;
+  };
+  requestAnimationFrame(step);
+}
+// Lead gorsel: once eskiz cizilir (img/p/<slug>/sketch.svg, tools/build_sketch.py), sonra renk soldan saga gelir.
+function sketchLead(play) {
+  const z = content.querySelector('.pv__zoom[data-sketch]');
+  if (!z || !play || reducedMotion()) return;
+  z.classList.add('is-sk');
+  fetch(z.dataset.sketch).then((r) => (r.ok ? r.text() : '')).then((txt) => {
+    const svgEl = txt && new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement;
+    if (!svgEl || svgEl.namespaceURI !== 'http://www.w3.org/2000/svg' || !z.isConnected) { z.classList.remove('is-sk'); return; }
+    const node = document.importNode(svgEl, true);
+    node.classList.add('pv__sk');
+    z.prepend(node);
+    requestAnimationFrame(() => requestAnimationFrame(() => z.classList.add('is-drawn')));
+    setTimeout(() => { if (z.isConnected) z.classList.add('is-done'); }, 2600);
+  }).catch(() => z.classList.remove('is-sk'));
+}
+function enhance(play) {
+  cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(fitTitle);
+  document.fonts?.ready.then(() => { if (state) fitTitle(); });
+  const k = content.querySelector('[data-scramble]');
+  if (k && play && !reducedMotion()) scramble(k);
+  sketchLead(play);
+  io?.disconnect();
+  const secs = content.querySelectorAll('.pv__fig--sec');
+  if (!secs.length) return;
+  if (reducedMotion() || !('IntersectionObserver' in window)) { secs.forEach((f) => f.classList.add('is-in')); return; }
+  io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { root: sheet, threshold: 0.45 });
+  secs.forEach((f) => io.observe(f));
+}
+addEventListener('resize', () => { if (state) { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitTitle); } });
 
 // ---------------- open / close ----------------
 function hashFor(kind, slug) {

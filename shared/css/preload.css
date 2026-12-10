@@ -1,0 +1,14 @@
+/* Yukleme ekrani: koyu zemin, mono kunye, ince kiremit cubuk. Beyaz flas yok: sonerek altindaki sayfayi acar. */
+.pl {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; gap: 18px;
+  padding: 24px; background: #0F1714; color: #F4F1EA; font: 500 12px/1.4 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  letter-spacing: .12em; text-transform: uppercase; transition: opacity .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .6s;
+}
+.pl__name { font: 800 clamp(22px, 3.4vw, 40px)/1 'Montserrat', 'Arial Black', sans-serif; letter-spacing: .02em; }
+.pl__name b { color: #C34F2A; font-weight: inherit; }
+.pl__row { display: flex; justify-content: space-between; gap: 24px; color: #9AA39D; }
+.pl__bar { display: block; width: min(420px, 80vw); height: 2px; background: rgba(244, 241, 234, .14); overflow: hidden; }
+.pl__bar i { display: block; height: 100%; background: #C34F2A; transform: scaleX(0); transform-origin: left; transition: transform .25s linear; }
+.pl--quiet { opacity: 0; visibility: hidden; transition: none; }
+.pl--out { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pl, .pl__bar i { transition: none; } }

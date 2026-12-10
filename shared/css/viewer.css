@@ -245,3 +245,66 @@
 @media (prefers-reduced-motion: reduce) {
   .pv { --pv-enter: none; }
 }
+
+/* ---- proje sayfasi: kunye, dev baslik, eskiz -> render, kesit, kapanis ---- */
+.pv__kicker--mono { font-size: 12px; letter-spacing: .08em; overflow-wrap: anywhere; }
+.pv__title--fit { margin-top: 18px; }
+.pv__title--fit .pv__t1, .pv__title--fit .pv__t2 { display: block; width: max-content; white-space: nowrap; line-height: .92; letter-spacing: -.01em; }
+
+.pv__zoom .pv__sk {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+  stroke: var(--pv-head, #113F31); stroke-width: 2.2; transition: opacity .7s 2s;
+}
+.pv__sk path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--ease-out); }
+.pv__sk .sk-g:nth-child(1) path { transition-delay: 0.00s; }
+.pv__sk .sk-g:nth-child(2) path { transition-delay: 0.11s; }
+.pv__sk .sk-g:nth-child(3) path { transition-delay: 0.22s; }
+.pv__sk .sk-g:nth-child(4) path { transition-delay: 0.33s; }
+.pv__sk .sk-g:nth-child(5) path { transition-delay: 0.44s; }
+.pv__sk .sk-g:nth-child(6) path { transition-delay: 0.55s; }
+.pv__sk .sk-g:nth-child(7) path { transition-delay: 0.66s; }
+.pv__sk .sk-g:nth-child(8) path { transition-delay: 0.77s; }
+.pv__sk .sk-g:nth-child(9) path { transition-delay: 0.88s; }
+.pv__sk .sk-g:nth-child(10) path { transition-delay: 0.99s; }
+.pv__zoom.is-drawn .pv__sk path { stroke-dashoffset: 0; }
+.pv__zoom.is-drawn .pv__sk { opacity: 0; }
+.pv__zoom.is-done .pv__sk { display: none; }
+.pv__zoom.is-sk img { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--ease-in-out) 1.45s; }
+.pv__zoom.is-sk.is-drawn img { clip-path: inset(0 0 0 0); }
+
+.pv__secblock { margin-top: 48px; }
+.pv__secblock .pv__note { margin: 6px 0 18px; }
+.pv__ground { position: absolute; inset: 0; pointer-events: none; font: 600 11px/1 var(--pv-font-mono, var(--font-mono)); letter-spacing: .1em; }
+.pv__ground::after {
+  content: ''; position: absolute; left: 0; right: 0; top: var(--gy); bottom: 0;
+  background: rgba(58, 40, 26, .55); transition: opacity 1s var(--ease-out) .7s;
+}
+.pv__ground-line {
+  position: absolute; left: 0; right: 0; top: var(--gy); height: 3px; margin-top: -1.5px; z-index: 1;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out);
+}
+.pv__ground-tag, .pv__ground-up, .pv__ground-dn {
+  position: absolute; z-index: 1; padding: 4px 6px; background: rgba(255, 255, 255, .9); color: #1D2420;
+  opacity: 0; transition: opacity .5s .8s;
+}
+.pv__ground-tag { right: 8px; top: var(--gy); transform: translateY(-130%); color: var(--accent); }
+.pv__ground-up { left: 8px; top: var(--gy); transform: translateY(-130%); }
+.pv__ground-dn { left: 8px; top: var(--gy); transform: translateY(40%); }
+.pv__fig--sec.is-in .pv__ground-line { transform: none; }
+.pv__fig--sec.is-in .pv__ground::after { opacity: 0; }
+.pv__fig--sec.is-in .pv__ground-tag, .pv__fig--sec.is-in .pv__ground-up, .pv__fig--sec.is-in .pv__ground-dn { opacity: 1; }
+
+.pv__cta {
+  position: relative; isolation: isolate; overflow: hidden; margin: 36px 0 28px;
+  padding: clamp(36px, 6vw, 84px) clamp(22px, 5vw, 60px); border-radius: var(--pv-radius, 4px); color: #F4F1EA;
+  background: linear-gradient(90deg, rgba(22, 13, 7, .9) 0, rgba(22, 13, 7, .72) 48%, rgba(22, 13, 7, .25)), var(--cta-img) center / cover, #2B1710;
+}
+.pv__cta-h { margin: 0; max-width: 14ch; font: 800 clamp(30px, 4.4vw, 60px)/1.02 var(--font-head); color: #F4F1EA; text-transform: none; }
+.pv__cta-p { margin: 14px 0 0; max-width: 34ch; font-size: clamp(16px, .6vw + 12px, 19px); color: #EADBC8; }
+.pv__cta-links { margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 12px 24px; font: 600 14px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.pv__cta-links a { color: #F4F1EA; text-decoration: none; padding: 6px 0; border-bottom: 1px solid rgba(244, 241, 234, .45); }
+.pv__cta-links a:hover, .pv__cta-links a:focus-visible { color: #F2A65A; border-color: #F2A65A; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv__ground::after, .pv__ground-line, .pv__ground-tag, .pv__ground-up, .pv__ground-dn { transition: none; }
+}

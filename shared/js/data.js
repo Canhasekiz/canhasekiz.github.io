@@ -524,7 +524,7 @@ export const PROJECTS = [
       { cap: { tr: 'Konut tipleri ve ortak açık alanlar / Vaziyet planı', en: 'Housing types and shared open spaces / Site plan' } },
       { cap: { tr: '3+1 / Ara kat: üst soldaki daire', en: '3+1 / Typical floor: upper-left apartment' } },
       { cap: { tr: '4+1 / Ara kat: daire ve çekirdek bağlantısı', en: '4+1 / Typical floor: apartment and core connection' } },
-      { cap: { tr: '1+1 yapı tipi / A-A kesiti', en: '1+1 building type / Section A-A' } },
+      { cap: { tr: '1+1 yapı tipi / A-A kesiti', en: '1+1 building type / Section A-A' }, ground: 0.787 },
     ],
     tags: ['konut', 'akademik'],
   },
@@ -543,7 +543,7 @@ export const PROJECTS = [
       { cap: VIS },
       { cap: VIS },
       { cap: { tr: 'Yolcu holü ve peronlar / Zemin kat genel planı', en: 'Passenger hall and platforms / Ground-floor plan' } },
-      { cap: { tr: 'A-A kesiti', en: 'Section A-A' } },
+      { cap: { tr: 'A-A kesiti', en: 'Section A-A' }, ground: 0.752 },
     ],
     tags: ['ulaşım', 'akademik'],
   },
@@ -606,13 +606,13 @@ export const neighbours = (slug) => {
   const i = indexOf(slug);
   return { prev: ALL[(i - 1 + ALL.length) % ALL.length], next: ALL[(i + 1) % ALL.length] };
 };
-/** Proje gorsel listesi: [{url, srcset, w, h, alpha, kind, cap}] */
+/** Proje gorsel listesi: [{url, srcset, w, h, alpha, kind, cap, ground?}]. ground: kesitte ±0.00 cizgisinin yuksekligi (0-1). */
 export function galleryOf(slug) {
   const item = getItem(slug);
   const media = MEDIA[slug] || [];
   return media.map((m, i) => ({
     url: imgUrl(slug, i), url800: imgUrl(slug, i, 800), srcset: imgSrcset(slug, i),
-    w: m.w, h: m.h, alpha: m.alpha, kind: m.kind, cap: item?.gallery?.[i]?.cap,
+    w: m.w, h: m.h, alpha: m.alpha, kind: m.kind, cap: item?.gallery?.[i]?.cap, ground: item?.gallery?.[i]?.ground,
   }));
 }
 /** Kapak gorseli (yoksa null) */

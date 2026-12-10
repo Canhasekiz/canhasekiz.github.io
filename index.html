@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="shared/css/preload.css">
 <link rel="stylesheet" href="shared/css/tokens.css">
 <link rel="stylesheet" href="shared/css/base.css">
 <link rel="stylesheet" href="shared/css/chrome.css">
@@ -17,12 +18,25 @@
 <link rel="stylesheet" href="shared/css/viewer.css">
 <link rel="stylesheet" href="shared/css/pages.css">
 <link rel="stylesheet" href="shared/css/draw.css">
+<link rel="stylesheet" href="shared/css/cover.css">
 </head>
 <body class="page-home">
+<div class="pl" id="pl" aria-hidden="true"><span class="pl__name">AHMET CAN <b>HASEKİZ</b></span><span class="pl__bar"><i></i></span><span class="pl__row"><span>// PORTFOLYO ©2026</span><span><span class="pl__num">00%</span> · YÜKLENİYOR / LOADING</span></span></div>
+<script src="shared/js/preload.js"></script>
 <a class="skip" href="#main" data-i18n="skipMain">İçeriğe geç</a>
 <main id="main" class="home">
   <section class="cover" aria-labelledby="cover-name">
+    <div class="cover__grain" aria-hidden="true"></div>
     <div class="cover__lines" aria-hidden="true"></div>
+    <div class="cover__deck" aria-hidden="true">
+      <figure class="cover__card cover__card--1" data-depth="0.9"><img src="img/p/valenza/01-800.webp" alt="" width="800" height="500" decoding="async"><figcaption>01 · Valenza</figcaption></figure>
+      <figure class="cover__card cover__card--2" data-depth="0.5"><img src="img/p/puppetry/01-800.webp" alt="" width="800" height="500" decoding="async"><figcaption>02 · Puppetry</figcaption></figure>
+      <figure class="cover__card cover__card--3" data-depth="0.7"><img src="img/p/kultur-muzesi/01-800.webp" alt="" width="800" height="500" decoding="async"><figcaption>03 · Kültür Müzesi</figcaption></figure>
+      <figure class="cover__card cover__card--4" data-depth="0.35"><img src="img/p/yalikavak/01-800.webp" alt="" width="800" height="500" decoding="async"><figcaption>04 · Yalıkavak</figcaption></figure>
+      <figure class="cover__card cover__card--5" data-depth="1.1"><img src="img/p/gokcebel/01-800.webp" alt="" width="800" height="500" decoding="async"><figcaption>05 · Gökçebel</figcaption></figure>
+      <figure class="cover__card cover__card--6" data-depth="0.6"><img src="img/p/restoran/01-800.webp" alt="" width="800" height="500" decoding="async"><figcaption>06 · Restoran</figcaption></figure>
+    </div>
+    <div class="cover__light" aria-hidden="true"></div>
     <img class="cover__ghost" src="img/decor/section-1600.webp" alt="" width="1584" height="1610" aria-hidden="true">
     <div class="cover__bar" aria-hidden="true"></div>
     <div class="cover__block" aria-hidden="true"></div>
@@ -76,6 +90,19 @@
       <button class="btn" type="button" data-act="about" data-i18n="about">Hakkımda</button>
       <button class="btn" type="button" data-act="contact" data-i18n="contact">İletişim</button>
     </div>
+  </section>
+
+  <section class="home-cta" aria-labelledby="home-cta-h">
+    <aside class="pv__cta" style="--cta-img:url('/img/p/elysium/02-1600.webp')">
+      <h2 class="pv__cta-h" id="home-cta-h" data-i18n="ctaH">Projenizi konuşalım.</h2>
+      <p class="pv__cta-p" data-i18n="ctaP">Kısa bir mesaj yeter; 24 saat içinde dönüş yaparım.</p>
+      <p class="pv__cta-links">
+        <a href="mailto:canhasekiz@hotmail.com">&gt; <span data-i18n="email">E-posta</span></a>
+        <a href="https://wa.me/905530091866" target="_blank" rel="noopener">&gt; WhatsApp</a>
+        <a href="tel:+905530091866">&gt; <span data-i18n="phone">Telefon</span></a>
+        <a href="files/ahmet-can-hasekiz-portfolyo-2026.pdf" download>&gt; PDF</a>
+      </p>
+    </aside>
   </section>
 
   <footer class="foot">
