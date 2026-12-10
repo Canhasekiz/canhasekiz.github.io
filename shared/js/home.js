@@ -7,6 +7,7 @@ import { el, lastTheme } from './util.js';
 import { mountDraw } from './draw.js';
 import { mountCover } from './cover.js';
 import { mountFeature } from './feature.js';
+import { PERSON } from './data.js';
 
 const DICT = {
   skipMain: { tr: 'İçeriğe geç', en: 'Skip to content' },
@@ -53,6 +54,8 @@ const apply = () => {
   document.title = document.documentElement.lang === 'en'
     ? 'Ahmet Can Hasekiz · Architect · Portfolio 2026'
     : 'Ahmet Can Hasekiz · Mimar · Portfolyo 2026';
+  // PDF baglantilari dile gore (TR / EN surumu)
+  document.querySelectorAll('a[data-pdf]').forEach((a) => { a.href = t(PERSON.pdf); });
 };
 apply();
 onLang(apply);

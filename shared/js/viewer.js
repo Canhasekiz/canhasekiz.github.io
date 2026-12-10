@@ -9,6 +9,7 @@ import {
   ALL, PERSON, PROFILE, GROUPS, getItem, indexOf, neighbours, galleryOf, coverOf, siteRoot,
 } from './data.js';
 import { t, UI, onLang, getLang } from './i18n.js';
+import { BRIEFS } from './briefs.js';
 import { sfx } from './sound.js';
 import { el, esc, trapFocus, reducedMotion } from './util.js';
 
@@ -115,10 +116,21 @@ function figure(g, i, slug, { lead = false } = {}) {
   return `
     <figure class="${cls}${n ? ' pv__fig--pins' : ''}">
       <button class="pv__zoom" type="button" data-act="zoom" data-i="${i}" aria-label="${esc(label)}${cap ? ': ' + esc(cap) : ''}${n ? ` (${n} ${esc(t(UI.notes))})` : ''}">
-        <img src="${g.url800}" srcset="${g.srcset}" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(cap || t(getItem(slug).title))}" loading="${lead ? 'eager' : 'lazy'}" decoding="async">${sec}${badge}
+        <img src="${g.url800}" srcset="${g.srcset}" sizes="${sizes}" width="${g.w}" height="${g.h}" alt="${esc(cap || t(getItem(slug).title))}" loading="${lead ? 'eager' : 'lazy'}" decoding="async">${sec}${badge}${g.kind === 'plan' ? `<span class="pv__plate" aria-hidden="true"><span>${esc(t(getItem(slug).title))}</span><span>${esc(t(UI.aSheet))} ${String(sheetNo(slug, i)).padStart(2, '0')}</span><span>${esc(g.scale || t(UI.nts))}</span></span>` : ''}
       </button>
       ${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}
     </figure>`;
+}
+
+// Pafta no: projenin cizimleri arasindaki sira (01'den)
+const sheetNo = (slug, i) => galleryOf(slug).slice(0, i + 1).filter((g) => g.kind === 'plan').length;
+
+// Problem -> fikir -> cozum seridi (briefs.js'de kaydi olan projelerde).
+function briefHTML(slug) {
+  const b = BRIEFS[slug];
+  if (!b) return '';
+  const cell = (k, n, lab) => `<li class="pv__brief-i pv__sec"><span class="pv__brief-k"><b>0${n}</b> ${esc(t(lab))}</span><p>${esc(t(b[k]))}</p></li>`;
+  return `<ol class="pv__brief" aria-label="${esc(t(UI.briefH))}">${cell('problem', 1, UI.bProblem)}${cell('idea', 2, UI.bIdea)}${cell('solution', 3, UI.bSolution)}</ol>`;
 }
 
 function projectHTML(slug) {
@@ -160,6 +172,7 @@ function projectHTML(slug) {
         <p class="pv__summary">${esc(t(p.summary))}</p>
         ${facts ? `<dl class="pv__facts">${facts}</dl>` : ''}
       </div>
+      ${briefHTML(slug)}
       ${p.highlight ? `<blockquote class="pv__hl"><p>${esc(t(p.highlight))}</p></blockquote>` : ''}
       ${sections ? `<div class="pv__secs">${sections}</div>` : ''}
       ${demo}
@@ -205,7 +218,7 @@ function contactBlock() {
     <div class="pv__contact">
       <a class="pv__cbtn" href="mailto:${PERSON.email}"><span>${esc(t(UI.email))}</span><strong>${PERSON.email}</strong></a>
       <a class="pv__cbtn" href="tel:${PERSON.phoneHref}"><span>${esc(t(UI.phone))}</span><strong>${PERSON.phone}</strong></a>
-      <a class="pv__cbtn" href="${PERSON.pdf}" download><span>${esc(t(UI.downloadPdf))}</span><strong>PDF · 2026</strong></a>
+      <a class="pv__cbtn" href="${esc(t(PERSON.pdf))}" download><span>${esc(t(UI.downloadPdf))}</span><strong>PDF · 2026</strong></a>
       <button class="pv__cbtn" type="button" data-act="copy" data-copy="${PERSON.email}"><span>${esc(t(UI.copy))}</span><strong class="pv__copy-label">${esc(t(UI.email))}</strong></button>
     </div>`;
 }
@@ -221,7 +234,7 @@ function ctaHTML() {
         <a href="mailto:${PERSON.email}">&gt; ${esc(t(UI.email))}</a>
         <a href="${wa}" target="_blank" rel="noopener">&gt; WhatsApp</a>
         <a href="tel:${PERSON.phoneHref}">&gt; ${esc(t(UI.phone))}</a>
-        <a href="${PERSON.pdf}" download>&gt; PDF</a>
+        <a href="${esc(t(PERSON.pdf))}" download>&gt; PDF</a>
       </p>
     </aside>`;
 }

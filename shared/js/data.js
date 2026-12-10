@@ -32,7 +32,8 @@ export const PERSON = {
   phoneHref: '+905530091866',
   base: { tr: 'Türkiye / Yurt dışı', en: 'Türkiye / Abroad' },
   year: '2026',
-  pdf: `${ROOT}files/ahmet-can-hasekiz-portfolyo-2026.pdf`,
+  // site iceriginden uretilir: python -I tools/pdf/build_pdf.py
+  pdf: { tr: `${ROOT}files/ahmet-can-hasekiz-portfolyo-2026.pdf`, en: `${ROOT}files/ahmet-can-hasekiz-portfolio-2026-en.pdf` },
 };
 
 export const PROFILE = {

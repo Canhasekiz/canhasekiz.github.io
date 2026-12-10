@@ -22,7 +22,10 @@ function card(p) {
     ? el('span', { class: 'card__img' },
       el('img', { src: c.url800, srcset: c.srcset, sizes: '(min-width: 1200px) 400px, (min-width: 640px) 45vw, 100vw', width: c.w, height: c.h, alt: '', loading: 'lazy', decoding: 'async' }),
       el('span', { class: 'card__no' }, p.no))
-    : el('span', { class: 'card__img card__img--tool', 'aria-hidden': 'true' }, p.mono, el('span', { class: 'card__no' }, p.no));
+    // Araclar: img/tools/<slug>.svg kapak (arac ne uretiyor, onun kucuk bir resmi)
+    : el('span', { class: 'card__img card__img--tool', 'aria-hidden': 'true' },
+      el('img', { src: `img/tools/${p.slug}.svg`, width: 400, height: 300, alt: '', loading: 'lazy', decoding: 'async' }),
+      el('span', { class: 'card__no' }, p.no));
   const meta = [t(p.type), p.year].filter(Boolean).join(' · ');
   return el('li', {}, el('button', {
     class: 'card', type: 'button', style: { '--c': p.accent }, 'data-slug': p.slug,

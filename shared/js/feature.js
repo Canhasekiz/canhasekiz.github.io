@@ -31,14 +31,15 @@ export function mountFeature(root, { backLabel } = {}) {
     const r = root.getBoundingClientRect();
     const p = clamp(-r.top / Math.max(1, r.height - innerHeight));
     const e = ease(clamp((p - 0.1) / 0.5));
-    const n = p < 0.14 ? 0 : p < 0.36 ? 1 : p < 0.58 ? 2 : 3;
+    // adimlar katman gercekten ayrildiginda yansin (p .30 -> e ~.25, p .42 -> e ~.8, p .58 -> e ~1)
+    const n = p < 0.30 ? 0 : p < 0.42 ? 1 : p < 0.58 ? 2 : 3;
     root.style.setProperty('--e', e.toFixed(4));
     root.style.setProperty('--p', p.toFixed(4));
     root.dataset.step = String(n);
     root.classList.toggle('is-done', p > 0.66);
     steps.forEach((s, i) => {
       s.classList.toggle('is-on', i < n);
-      s.classList.toggle('is-cur', i === Math.max(0, n - 1));
+      s.classList.toggle('is-cur', n > 0 && i === n - 1);
     });
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(update); };

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Arsa çevresi ve mesafeler">
+  <defs>
+    <pattern id="f" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="14" height="14" fill="#3B4A3A"/><path d="M0 0V14" stroke="#4A5C47" stroke-width="5"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="#2C3A2D"/>
+  <path d="M0 210C80 190 120 230 200 205S330 170 400 190V300H0Z" fill="url(#f)"/>
+  <path d="M-10 120L410 70" stroke="#6E7468" stroke-width="14"/>
+  <path d="M150 -10L230 310" stroke="#6E7468" stroke-width="10"/>
+  <path d="M-10 120L410 70M150 -10L230 310" stroke="#C9C2A8" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <g fill="#4F5F4C">
+    <rect x="30" y="30" width="46" height="34"/><rect x="88" y="22" width="38" height="44"/>
+    <rect x="250" y="20" width="60" height="30"/><rect x="320" y="26" width="52" height="28"/>
+    <rect x="24" y="150" width="54" height="36"/><rect x="276" y="118" width="44" height="40"/><rect x="330" y="120" width="44" height="34"/>
+  </g>
+  <g fill="none" stroke="#F9F9F4" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity=".85">
+    <path d="M196 150L64 48M196 150L342 40M196 150L350 138M196 150L52 168"/>
+  </g>
+  <path d="M168 128L228 120L234 170L172 178Z" fill="#C34F2A" fill-opacity=".35" stroke="#C34F2A" stroke-width="3"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#113F31">
+    <g transform="translate(64 48)"><circle r="12" fill="#F9F9F4"/><text y="4" text-anchor="middle">1</text></g>
+    <g transform="translate(342 40)"><circle r="12" fill="#F9F9F4"/><text y="4" text-anchor="middle">2</text></g>
+    <g transform="translate(350 138)"><circle r="12" fill="#F9F9F4"/><text y="4" text-anchor="middle">3</text></g>
+    <g transform="translate(52 168)"><circle r="12" fill="#F9F9F4"/><text y="4" text-anchor="middle">4</text></g>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#F9F9F4" letter-spacing="1">
+    <text x="118" y="92">850 m</text><text x="262" y="90">1,2 km</text><text x="262" y="138">600 m</text><text x="96" y="152">400 m</text>
+  </g>
+  <g transform="translate(24 236)">
+    <rect width="352" height="44" rx="3" fill="#F9F9F4"/>
+    <path d="M18 14L32 22L18 30Z" fill="#C34F2A"/>
+    <rect x="46" y="20" width="230" height="4" rx="2" fill="#113F31" fill-opacity=".2"/>
+    <rect x="46" y="20" width="132" height="4" rx="2" fill="#C34F2A"/>
+    <text x="336" y="26" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#113F31" text-anchor="end">00:12</text>
+  </g>
+</svg>

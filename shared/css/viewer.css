@@ -108,8 +108,17 @@
 }
 .pv__zoom img { width: 100%; height: auto; transition: transform 600ms var(--ease-out); }
 .pv__zoom:hover img { transform: scale(1.015); }
-.pv__fig--plan .pv__zoom, .pv__fig--alpha .pv__zoom { background: #fff; }
-.pv__fig--plan .pv__zoom img { padding: 8px; }
+.pv__fig--alpha .pv__zoom { background: #fff; }
+/* Teknik cizimler: tek kagit, ince cerceve ve antet seridi (tools/cizim_birlestir.py ile ayni renkler) */
+.pv__fig--plan .pv__zoom { background: #F9F9F4; border: 1px solid rgba(17, 63, 49, .35); outline: 1px solid rgba(17, 63, 49, .12); outline-offset: -7px; }
+.pv__fig--plan .pv__zoom img { padding: 14px 14px 36px; }
+.pv__plate {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px;
+  padding: 7px 12px; border-top: 1px solid rgba(17, 63, 49, .35); background: #F9F9F4;
+  font: 600 10px/1.2 var(--pv-font-mono); letter-spacing: .12em; text-transform: uppercase; color: #113F31; pointer-events: none;
+}
+.pv__plate span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv__plate span:not(:first-child) { flex: none; }
 
 .pv__intro {
   display: grid; gap: 28px; margin-top: 36px;
@@ -128,6 +137,17 @@
   background: var(--pv-bg-2); font-size: clamp(17px, 1vw + 11px, 20px); line-height: 1.5;
 }
 .pv__hl p { margin: 0; }
+/* Problem -> fikir -> cozum */
+.pv__brief { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--pv-head); counter-reset: none; }
+.pv__brief-i { padding: 16px 20px 18px 0; border-bottom: 1px solid var(--pv-line); }
+.pv__brief-i + .pv__brief-i { padding-left: 20px; border-left: 1px solid var(--pv-line); }
+.pv__brief-k { display: block; font: 600 11px/1.3 var(--pv-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.pv__brief-k b { color: var(--pv-head); margin-right: 6px; }
+.pv__brief-i p { margin: 8px 0 0; }
+@media (max-width: 760px) {
+  .pv__brief { grid-template-columns: 1fr; }
+  .pv__brief-i, .pv__brief-i + .pv__brief-i { padding: 14px 0; border-left: 0; }
+}
 .pv__secs { display: grid; gap: 28px 40px; margin-top: 44px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .pv__sec h3, .pv__steps h3, .pv__subhead {
   font: 800 clamp(18px, 1vw + 12px, 22px)/1.2 var(--pv-font-head); color: var(--pv-head);
@@ -386,3 +406,4 @@
 @media (prefers-reduced-motion: reduce) {
   .pv__ground::after, .pv__ground-line, .pv__ground-tag, .pv__ground-up, .pv__ground-dn { transition: none; }
 }
+.pv__fig--plan .pv__pinbadge { bottom: 40px; }
