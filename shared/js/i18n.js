@@ -54,7 +54,6 @@ export const UI = {
   themes: { tr: 'Deneyim', en: 'Experience' },
   quickView: { tr: 'Hızlı bakış', en: 'Quick view' },
   coverSummary: { tr: 'Konut ve ticari mekânlarda plan çözümü, uygulama çizimi ve 3B görselleştirme.', en: 'Plan layouts, construction drawings and 3D visualization for residential and commercial projects.' },
-  viewSelectedProjects: { tr: 'Seçili projeleri gör', en: 'View selected projects' },
   about: { tr: 'Hakkımda', en: 'About' },
   contact: { tr: 'İletişim', en: 'Contact' },
   downloadPdf: { tr: 'PDF portfolyo', en: 'PDF portfolio' },

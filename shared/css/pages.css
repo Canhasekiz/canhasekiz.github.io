@@ -53,7 +53,6 @@
   max-width: 46ch; margin-top: clamp(12px, 2vh, 20px);
   color: var(--ink); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.45;
 }
-.cover__cta { margin-top: 16px; }
 @keyframes cover-in { from { opacity: 0; transform: translateY(24px); } }
 @keyframes cover-bar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes cover-block { from { opacity: 0; transform: rotate(-9deg) translateY(30px); } }
