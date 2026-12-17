@@ -35,6 +35,8 @@ const DICT = {
   lastVisit: { tr: ' · son ziyaret', en: ' · last visited' },
   credit: { tr: 'Sesler ve müzik bu site için özgün üretildi.', en: 'All sounds and music were made for this site.' },
   fxKicker: { tr: 'ÖNE ÇIKAN PROJE · 14', en: 'FEATURED PROJECT · 14' },
+  cap3: { tr: '03 · Kültür Müzesi', en: '03 · Museum of Culture' },
+  cap6: { tr: '06 · Restoran', en: '06 · Restaurant' },
   fxH: { tr: 'Kültür Müzesi', en: 'Museum of Culture' },
   fxP: { tr: 'Eğrisel bir örtünün altında sergi, atölye ve konferans salonu. Kaydır, yapı katmanlarına ayrılsın.', en: 'Exhibitions, workshops and a conference hall under one curved roof. Scroll and the building comes apart, layer by layer.' },
   fx1h: { tr: 'Örtü', en: 'Roof' },

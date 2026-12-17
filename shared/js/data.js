@@ -97,8 +97,8 @@ const K = {
   type: { tr: 'Tür', en: 'Type' },
   phase: { tr: 'Aşama', en: 'Phase' },
 };
-const NOT_BUILT = { tr: 'Tasarım aşamasında kaldı; uygulanmadı.', en: 'Remained at design stage; not built.' };
-const DESIGN_VIS = { tr: 'Tasarım, modelleme ve görselleştirme.', en: 'Design, modelling and visualisation.' };
+const NOT_BUILT = { tr: 'Tasarım aşamasında kaldı; uygulanmadı', en: 'Remained at design stage; not built' };
+const DESIGN_VIS = { tr: 'Tasarım, modelleme ve görselleştirme', en: 'Design, modelling and visualisation' };
 const VIS = { tr: 'Görselleştirme', en: 'Visualisation' };
 
 /**
@@ -195,7 +195,7 @@ export const PROJECTS = [
     facts: [
       F(K.role, { tr: 'Tasarım ve görselleştirme; metraj ve fiyat çalışması', en: 'Design and visualisation; quantity take-off and pricing' }),
       F(K.phase, { tr: 'Konsept → plan revizyonları → metraj ve teklif', en: 'Concept → plan revisions → take-off and tender' }),
-      F(K.status, { tr: 'Teklif aşamasında kaldı; uygulanmadı.', en: 'Remained at proposal stage; not built.' }),
+      F(K.status, { tr: 'Teklif aşamasında kaldı; uygulanmadı', en: 'Remained at proposal stage; not built' }),
       F(K.year, '2026'),
     ],
     sections: [
@@ -476,7 +476,7 @@ export const PROJECTS = [
     type: { tr: 'Konut / Ruhsat ve uygulama projesi', en: 'Residential / Permit and construction drawings' },
     summary: {
       tr: 'Bodrum, zemin ve normal katlarda 16 daireli, asansörlü bir konut yapısının belediyeye sunulan mimari uygulama projesi. Kat planları 1/50, kesitler ve görünüşler, duvar, çatı, merdiven ve asansör detayları 1/20 ile 1/5 ölçeklerinde tek bir pafta setinde.',
-      en: 'The architectural construction drawings submitted to the municipality for a 16-flat residential block with a lift and a basement car park. Floor plans at 1:50, sections and elevations, and wall, roof, stair and lift details at 1:20 and 1:5 in one sheet set.',
+      en: 'Architectural construction drawings, submitted to the municipality, for a 16-flat residential block with a lift and a basement car park. Floor plans at 1:50, sections and elevations, and wall, roof, stair and lift details at 1:20 and 1:5 in one sheet set.',
     },
     quip: {
       tr: 'Belediyeye giden pafta seti: plandan 1/5 merdiven detayına kadar.',

@@ -12,7 +12,7 @@ export const BRIEFS = {
     'Seçilen beyaz-gri kabukta vitrinler sürekli bir cam bant, konut katları kat bantları ve köşe balkonlarıyla okunuyor.',
     'In the chosen white and grey shell, the shopfronts read as a continuous glass band and the flats through floor bands and corner balconies.',
     'Mobilyalı planlar, daire daire alan paftaları ve kat ile daire seçilerek gezilen bir sanal satış ofisi hazırlandı.',
-    'Furnished plans, flat-by-flat area sheets and a virtual sales office, explored by choosing a floor and a flat, were prepared.',
+    'Furnished plans, flat-by-flat area sheets and a virtual sales office, where visitors choose a floor and a flat, were prepared.',
   ),
   gokcebel: B(
     'Padel alanının gerektirdiği açıklık ve mevcut yapının geometrisi, spor ve sosyal alanların yerleşimini belirledi.',
@@ -72,7 +72,7 @@ export const BRIEFS = {
   ),
   uygulama: B(
     'Asansörlü, bodrumlu, 16 daireli bir konut yapısı için belediyeye sunulacak mimari uygulama projesi.',
-    'The architectural construction set to be submitted to the municipality for a 16-flat residential block with a lift and a basement.',
+    'A 16-flat residential block with a lift and a basement needed an architectural construction set for municipal submission.',
     'Tasarım kararlarını şantiyede yoruma yer bırakmayacak bir pafta setine çevirmek: plan, kesit, görünüş ve detay aynı düzende.',
     'Turn the design into a sheet set that leaves no room for guesswork on site: plans, sections, elevations and details in one system.',
     'Kat planları 1/50, kesitler ve duvar detayları 1/20, merdiven basamakları 1/5 ölçekte çizildi; alanlar, kotlar ve yönetmelik notları paftalara işlendi.',
