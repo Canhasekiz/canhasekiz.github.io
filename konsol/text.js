@@ -9,6 +9,7 @@ const N_TOOL = ALL.length - N_PROJ;
 /** Kartus etiketindeki kisa adlar. Tam ad hover/odakta TV ekraninda gorunur. */
 export const SHORT = {
   valenza: { tr: 'Valenza', en: 'Valenza' },
+  uygulama: { tr: 'Uygulama Projesi', en: 'Drawing Set' },
   gokcebel: { tr: 'Gökçebel', en: 'Gökçebel' },
   yalikavak: { tr: 'Yalıkavak', en: 'Yalıkavak' },
   elysium: { tr: 'Elysium Spa', en: 'Elysium Spa' },
@@ -19,8 +20,6 @@ export const SHORT = {
   karma: { tr: 'Karma Kullanım', en: 'Mixed-Use' },
   'plan-cozumu': { tr: 'Plan Çözümü', en: 'Plan Studies' },
   ramsey: { tr: 'Ramsey', en: 'Ramsey' },
-  volveras: { tr: 'Volveras', en: 'Volveras' },
-  'ay-reklam': { tr: 'Ay Reklam', en: 'Ay Reklam' },
   'kultur-muzesi': { tr: 'Kültür Müzesi', en: 'Museum' },
   'konut-rezidans': { tr: 'Konut', en: 'Housing' },
   lojistik: { tr: 'Lojistik', en: 'Logistics' },

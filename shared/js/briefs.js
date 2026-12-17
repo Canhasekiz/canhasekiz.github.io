@@ -70,6 +70,14 @@ export const BRIEFS = {
     'Konutlara hizmet veren ortak giriş, cephe ve daire içleriyle birlikte modellenip görselleştirildi.',
     'The residents’ shared entrance was modelled and visualised together with the façade and the flat interiors.',
   ),
+  uygulama: B(
+    'Asansörlü, bodrumlu, 16 daireli bir konut yapısı için belediyeye sunulacak mimari uygulama projesi.',
+    'The architectural construction set to be submitted to the municipality for a 16-flat residential block with a lift and a basement.',
+    'Tasarım kararlarını şantiyede yoruma yer bırakmayacak bir pafta setine çevirmek: plan, kesit, görünüş ve detay aynı düzende.',
+    'Turn the design into a sheet set that leaves no room for guesswork on site: plans, sections, elevations and details in one system.',
+    'Kat planları 1/50, kesitler ve duvar detayları 1/20, merdiven basamakları 1/5 ölçekte çizildi; alanlar, kotlar ve yönetmelik notları paftalara işlendi.',
+    'Floor plans at 1:50, sections and wall details at 1:20 and stair treads at 1:5; areas, levels and regulation notes are placed on the sheets.',
+  ),
   'plan-cozumu': B(
     'Kentsel dönüşüm ve yeni yapı işlerinde taslak planlar ihtiyaç programı ve proje koşulları üzerinden geliştirildi.',
     'In urban-renewal and new-build work, draft plans were developed from the brief and the project constraints.',

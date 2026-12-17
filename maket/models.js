@@ -241,6 +241,19 @@ const BUILD = {
     floorLines(k, 0.62, 0.62, 0.5, -0.3, 0.3, 1.0, 0.14);
     k.tree(0.4, 0.42, 0.7, 0.3); k.tree(0.7, 0.42, 0.7, 0.3);
   },
+  // Uygulama projesi: bodrum + 4 kat konut blogu, kirma cati, merdiven cekirdegi
+  uygulama(k) {
+    const W = 1.3; const D = 0.95;
+    k.box(W + 0.1, 0.16, D + 0.1, 0, 0, -0.1, 'card2');
+    for (let f = 0; f < 4; f++) {
+      k.box(W, 0.2, D, 0, 0.16 + f * 0.2, -0.1, 'card');
+      k.box(W + 0.06, 0.025, D + 0.06, 0, 0.16 + f * 0.2 + 0.19, -0.1, 'card2');
+      for (const x of [-0.45, -0.15, 0.15, 0.45]) k.glass(0.12, 0.12, x, 0.2 + f * 0.2, 0.38);
+    }
+    k.box(0.3, 1.12, 0.3, 0, 0, -0.1, 'balsa');
+    k.box(W * 0.7, 0.18, D * 0.6, 0, 0.98, -0.1, 'card2');
+    k.tree(-0.9, 0.7, 0.8); k.tree(0.9, 0.6, 0.7);
+  },
   // 10 Plan cozumu: kat dosemeleri ust uste, kolonlar, cekirdek (plan calismasi)
   'plan-cozumu'(k) {
     const W = 1.4; const D = 1.0;
@@ -261,27 +274,6 @@ const BUILD = {
     k.box(0.9, 0.025, 0.24, 0, 0.34, 0.27, 'balsa');
     for (let i = 0; i < 4; i++) k.box(0.03, 0.48, 0.03, -0.39 + i * 0.26, 0, 0.16, 'card');
     k.tree(-0.6, 0.65, 0.8); k.tree(0.6, 0.65, 0.8);
-  },
-  // 12 Volveras: dikey balsa kanatli magaza cephesi
-  volveras(k) {
-    k.box(1.35, 0.56, 0.9, 0, 0, -0.25);
-    k.glass(1.25, 0.46, 0, 0.03, 0.21);
-    for (let i = 0; i < 12; i++) k.box(0.028, 0.5, 0.13, -0.6 + i * 0.109, 0.03, 0.28, 'balsa');
-    k.box(1.4, 0.03, 0.3, 0, 0.53, 0.12, 'card');
-    k.tree(-0.85, 0.7, 0.8); k.tree(0.85, 0.7, 0.9);
-  },
-  // 13 Ay Reklam: testere disi catili fabrika + ofis blogu
-  'ay-reklam'(k) {
-    const pts = [[-0.8, 0], [0.8, 0], [0.8, 0.34]];
-    for (let i = 3; i >= 0; i--) { const x0 = -0.8 + i * 0.4; pts.push([x0 + 0.4, 0.34], [x0 + 0.4, 0.54], [x0, 0.34]); }
-    pts.push([-0.8, 0.34]);
-    const clean = pts.filter((p, i) => i === 0 || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]);
-    k.prism(clean, 1.0, 0.15, 0, -0.45, 'card');
-    k.box(0.75, 0.52, 0.5, -0.55, 0, 0.5, 'card');
-    for (let i = 0; i < 9; i++) k.box(0.022, 0.4, 0.06, -0.87 + i * 0.08, 0.06, 0.77, 'accent');
-    k.glass(0.68, 0.4, -0.55, 0.06, 0.755);
-    k.box(0.3, 0.2, 0.02, 0.45, 0, 0.065, 'card2');
-    k.tree(0.7, 0.7, 0.9); k.tree(0.35, 0.8, 0.7);
   },
   // 14 Kultur muzesi: uzun yatay kutle, kaide, rampa, avlu
   'kultur-muzesi'(k) {

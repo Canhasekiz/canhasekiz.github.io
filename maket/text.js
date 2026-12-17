@@ -4,6 +4,7 @@
 /** Maket etiketleri icin kisa adlar. Tam ad hover/odakta gorunur. */
 export const SHORT = {
   valenza: { tr: 'Valenza', en: 'Valenza' },
+  uygulama: { tr: 'Uygulama Projesi', en: 'Drawing Set' },
   gokcebel: { tr: 'Gökçebel', en: 'Gökçebel' },
   yalikavak: { tr: 'Yalıkavak', en: 'Yalıkavak' },
   elysium: { tr: 'Elysium', en: 'Elysium' },
@@ -14,8 +15,6 @@ export const SHORT = {
   karma: { tr: 'Karma Kullanım', en: 'Mixed-Use' },
   'plan-cozumu': { tr: 'Plan Çözümü', en: 'Plan Studies' },
   ramsey: { tr: 'Ramsey', en: 'Ramsey' },
-  volveras: { tr: 'Volveras', en: 'Volveras' },
-  'ay-reklam': { tr: 'Ay Reklam', en: 'Ay Reklam' },
   'kultur-muzesi': { tr: 'Kültür Müzesi', en: 'Museum' },
   'konut-rezidans': { tr: 'Konut', en: 'Housing' },
   lojistik: { tr: 'Lojistik', en: 'Logistics' },
@@ -27,9 +26,9 @@ export const SHORT = {
 export const SHORT_NARROW = {
   moda: { tr: 'Butik', en: 'Boutique' },
   karma: { tr: 'Karma', en: 'Mixed-Use' },
+  uygulama: { tr: 'Pafta', en: 'Drawings' },
   'plan-cozumu': { tr: 'Plan', en: 'Plans' },
   'kultur-muzesi': { tr: 'Müze', en: 'Museum' },
-  'ay-reklam': { tr: 'Ay Reklam', en: 'Ay Reklam' },
 };
 
 export const TXT = {

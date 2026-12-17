@@ -77,18 +77,11 @@
   "bpm": 104
  },
  {
-  "file": "proje/volveras.mp3",
-  "slug": "volveras",
+  "file": "proje/plan-cozumu.mp3",
+  "slug": "uygulama",
   "dropAt": 3.0,
-  "title": "volveras_2602",
-  "bpm": 131
- },
- {
-  "file": "proje/ay-reklam.mp3",
-  "slug": "ay-reklam",
-  "dropAt": 3.0,
-  "title": "ay-reklam_2602",
-  "bpm": 59
+  "title": "plan-cozumu_2602",
+  "bpm": 92
  },
  {
   "file": "proje/kultur-muzesi.mp3",

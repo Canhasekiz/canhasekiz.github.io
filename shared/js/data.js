@@ -18,7 +18,8 @@ export function imgSrcset(slug, i) {
   const m = MEDIA[slug]?.[i];
   if (!m) return '';
   const big = Math.min(1600, m.w);
-  return `${imgUrl(slug, i, 800)} ${Math.min(800, m.w)}w, ${imgUrl(slug, i, 1600)} ${big}w`;
+  const hi = m.hi ? `, ${imgUrl(slug, i, 2400)} 2400w` : '';
+  return `${imgUrl(slug, i, 800)} ${Math.min(800, m.w)}w, ${imgUrl(slug, i, 1600)} ${big}w${hi}`;
 }
 export const decorUrl = (name, size = 1600) => `${ROOT}img/decor/${name}-${size}.webp`;
 export const siteRoot = ROOT;
@@ -66,7 +67,7 @@ export const PROFILE = {
   education: { tr: 'Aksaray Üniversitesi, Mimarlık / 2018 – 2025', en: 'Aksaray University, Architecture / 2018 – 2025' },
   language: { tr: 'İngilizce B2 · IELTS 6', en: 'English B2 · IELTS 6' },
   certificate: { tr: 'Bina Akustiği · D1 · 2025', en: 'Building Acoustics · D1 · 2025' },
-  tools: ['AutoCAD', 'SketchUp', '3ds Max', 'Rhino', 'D5 Render', 'Lumion'],
+  tools: ['AutoCAD', 'SketchUp', '3ds Max', 'Rhino', 'D5 Render', 'Lumion', 'Unreal Engine', 'Agisoft Metashape', 'Photoshop', 'Premiere Pro'],
   next: {
     h: { tr: 'Bir sonraki işte', en: 'In my next role' },
     p: {
@@ -94,6 +95,7 @@ const K = {
   year: { tr: 'Yıl', en: 'Year' },
   place: { tr: 'Yer', en: 'Location' },
   type: { tr: 'Tür', en: 'Type' },
+  phase: { tr: 'Aşama', en: 'Phase' },
 };
 const NOT_BUILT = { tr: 'Tasarım aşamasında kaldı; uygulanmadı.', en: 'Remained at design stage; not built.' };
 const DESIGN_VIS = { tr: 'Tasarım, modelleme ve görselleştirme.', en: 'Design, modelling and visualisation.' };
@@ -116,11 +118,12 @@ export const PROJECTS = [
       en: 'For a building with shopfronts on the ground floor and three residential floors above, 18 flats in total, I prepared the furnished floor plans, façade and interior visualisations, and the digital tools used in the sales process.',
     },
     quip: {
-      tr: 'Zeminde vitrinler, üstte 18 daire; bir de cebinizde satış ofisi!',
-      en: 'Shopfronts below, 18 flats above, and a sales office in your pocket!',
+      tr: 'Zeminde vitrinler, üstte 18 daire; satış için tarayıcıda çalışan bir sanal ofis.',
+      en: 'Shopfronts below, 18 flats above, and a browser-based virtual sales office.',
     },
     facts: [
       F(K.role, { tr: 'Mobilyalı kat planları, cephe alternatifleri, iç ve dış görselleştirme, tanıtım filmleri, sanal satış ofisi uygulaması', en: 'Furnished floor plans, façade options, interior and exterior visualisation, promotional films, virtual sales office app' }),
+      F(K.phase, { tr: 'Tasarım geliştirme → satış sunumu', en: 'Design development → sales presentation' }),
       F(K.place, { tr: 'Aksaray', en: 'Aksaray, Türkiye' }),
       F(K.year, '2026'),
     ],
@@ -172,6 +175,8 @@ export const PROJECTS = [
       { cap: { tr: 'Sanal satış ofisi: bina', en: 'Virtual sales office: building' } },
       { cap: { tr: 'Sanal satış ofisi: kat planı', en: 'Virtual sales office: floor plan' } },
       { cap: { tr: 'Sanal satış ofisi: iç mekân turu', en: 'Virtual sales office: interior tour' } },
+      { cap: { tr: 'Malzeme ve renk panosu: dış cephe ve örnek daire', en: 'Material and colour board: exterior and sample flat' } },
+      { cap: { tr: 'Revizyon geçmişi: aynı açıdan üç tur (22.11 → 26.11 → 29.11)', en: 'Revision history: three rounds from the same view (22.11 → 26.11 → 29.11)' } },
     ],
     tags: ['konut', 'ticari'],
   },
@@ -184,11 +189,12 @@ export const PROJECTS = [
       en: 'The size of the padel court and the geometry of the existing building set the layout of the sports and social spaces. Fitness, pilates, café and spa functions were organised together across two levels.',
     },
     quip: {
-      tr: 'Padel kortu her şeyi belirledi: fitness, pilates, kafe ve spa iki kotta!',
-      en: 'The padel court set the rules: fitness, pilates, café and spa on two levels!',
+      tr: 'Padel kortu her şeyi belirledi: fitness, pilates, kafe ve spa iki kotta.',
+      en: 'The padel court set the rules: fitness, pilates, café and spa on two levels.',
     },
     facts: [
       F(K.role, { tr: 'Tasarım ve görselleştirme; metraj ve fiyat çalışması', en: 'Design and visualisation; quantity take-off and pricing' }),
+      F(K.phase, { tr: 'Konsept → plan revizyonları → metraj ve teklif', en: 'Concept → plan revisions → take-off and tender' }),
       F(K.status, { tr: 'Teklif aşamasında kaldı; uygulanmadı.', en: 'Remained at proposal stage; not built.' }),
       F(K.year, '2026'),
     ],
@@ -233,6 +239,8 @@ export const PROJECTS = [
     },
     facts: [
       F(K.office, 'Örs Mimarlık'),
+      F(K.role, { tr: 'Rölöve, iç mekân tasarımı, modelleme, görselleştirme ve metraj', en: 'Survey, interior design, modelling, visualisation and take-off' }),
+      F(K.phase, { tr: 'Rölöve → tasarım önerisi', en: 'Survey → design proposal' }),
       F(K.status, { tr: 'Tasarım çalışması / Uygulanmadı', en: 'Design study / Not built' }),
       F(K.year, '2026'),
     ],
@@ -271,7 +279,7 @@ export const PROJECTS = [
       tr: 'Spor, bakım, dinlenme… hepsi aynı ışık ve malzeme diliyle.',
       en: 'Sport, care and rest, all speaking one language of light and material.',
     },
-    facts: [F(K.office, 'Örs Mimarlık'), F(K.role, DESIGN_VIS), F(K.status, NOT_BUILT), F(K.year, '2026')],
+    facts: [F(K.office, 'Örs Mimarlık'), F(K.role, DESIGN_VIS), F(K.phase, { tr: 'Konsept', en: 'Concept' }), F(K.status, NOT_BUILT), F(K.year, '2026')],
     sections: [],
     gallery: [
       { cap: { tr: 'Spor alanı', en: 'Gym' } },
@@ -290,12 +298,13 @@ export const PROJECTS = [
       en: 'A team project. My contribution: interior renders, massing diagrams and some of the design decisions.',
     },
     quip: {
-      tr: 'Bulgaristan’da bir kukla sanatları merkezi! Ekip işiydi; iç mekân renderları benden.',
-      en: 'A puppetry arts centre in Bulgaria! A team effort; the interior renders are mine.',
+      tr: 'Bulgaristan’da bir kukla sanatları merkezi. Ekip projesi; iç mekân renderları bana ait.',
+      en: 'A puppetry arts centre in Bulgaria. A team project; the interior renders are mine.',
     },
     facts: [
       F(K.place, { tr: 'Stara Zagora, Bulgaristan', en: 'Stara Zagora, Bulgaria' }),
       F(K.role, { tr: 'İç mekân renderları, kütle diyagramları ve bazı tasarım kararları', en: 'Interior renders, massing diagrams and some design decisions' }),
+      F(K.phase, { tr: 'Konsept (ekip projesi)', en: 'Concept (team project)' }),
       F(K.year, '2023'),
     ],
     sections: [
@@ -322,10 +331,10 @@ export const PROJECTS = [
       en: 'The seating layout was shaped around planted islands. With timber and metal surfaces continuing on both sides of the glass partitions, the design aims for material continuity between the interior and the courtyard.',
     },
     quip: {
-      tr: 'Bitkili adaların çevresinde bir masa ister misin?',
-      en: 'Fancy a table around the planted islands?',
+      tr: 'Oturma düzeni bitkili adaların çevresinde kuruldu.',
+      en: 'Seating arranged around planted islands.',
     },
-    facts: [F(K.role, DESIGN_VIS), F(K.type, { tr: 'Serbest çalışma', en: 'Freelance' })],
+    facts: [F(K.role, DESIGN_VIS), F(K.phase, { tr: 'Konsept', en: 'Concept' }), F(K.type, { tr: 'Serbest çalışma', en: 'Freelance' })],
     sections: [],
     gallery: [
       { cap: VIS },
@@ -344,11 +353,12 @@ export const PROJECTS = [
       en: 'The client wanted a space unlike the usual shops in Aksaray, and that was the starting point. While creating continuity with an organic ceiling and display elements, I aimed to make the narrow sales floor feel deeper with mirrors and glossy surfaces.',
     },
     quip: {
-      tr: 'Aynalar ve parlak yüzeyler dar mağazayı bir anda derinleştirdi. Üstelik uygulandı!',
-      en: 'Mirrors and glossy surfaces made a narrow shop feel deep. And it was built!',
+      tr: 'Aynalar ve parlak yüzeyler dar mağazayı bir anda derinleştirdi. Proje uygulandı.',
+      en: 'Mirrors and glossy surfaces made a narrow shop feel deep. The project was built.',
     },
     facts: [
       F(K.role, { tr: 'Mekân tasarımı, görselleştirme ve ustalar için açıklayıcı çizimler', en: 'Space design, visualisation and explanatory drawings for the craftsmen' }),
+      F(K.phase, { tr: 'Tasarım → usta çizimleri → uygulandı', en: 'Design → drawings for the craftsmen → built' }),
       F(K.status, { tr: 'Uygulandı. Uygulama takibinde yer almadım.', en: 'Built. I was not involved in the construction follow-up.' }),
       F(K.year, '2025'),
     ],
@@ -381,7 +391,7 @@ export const PROJECTS = [
       tr: 'Gelinlik ve moda butiği: merdiven bile vitrinin bir parçası.',
       en: 'A bridal and fashion boutique where even the stair is part of the display.',
     },
-    facts: [F(K.role, { tr: 'Mağaza konsepti, iç mekân ve görselleştirme', en: 'Store concept, interior and visualisation' }), F(K.year, '2025')],
+    facts: [F(K.role, { tr: 'Mağaza konsepti, iç mekân ve görselleştirme', en: 'Store concept, interior and visualisation' }), F(K.phase, { tr: 'Konsept', en: 'Concept' }), F(K.year, '2025')],
     sections: [],
     gallery: [
       { cap: VIS },
@@ -399,10 +409,10 @@ export const PROJECTS = [
       en: 'Design, modelling and visualisation of the façade, the shared entrance and the apartment interiors.',
     },
     quip: {
-      tr: 'Zeminde mağazalar, üstte evler. Girişler asla karışmıyor!',
-      en: 'Shops below, homes above, and the entrances never mix!',
+      tr: 'Zeminde mağazalar, üstte evler. Girişler birbirinden ayrı.',
+      en: 'Shops below, homes above, with separate entrances.',
     },
-    facts: [F(K.office, 'Aktaş Mimarlık'), F(K.role, DESIGN_VIS), F(K.year, '2023 – 2024')],
+    facts: [F(K.office, 'Aktaş Mimarlık'), F(K.role, DESIGN_VIS), F(K.phase, { tr: 'Konsept', en: 'Concept' }), F(K.year, '2023 – 2024')],
     sections: [
       {
         h: { tr: 'Sokaktan içeriye', en: 'From the street inside' },
@@ -431,7 +441,7 @@ export const PROJECTS = [
       tr: 'Bu arsadan kaç daire çıkar? Taslak planlar burada.',
       en: 'How many flats fit on this plot? The draft plans are here.',
     },
-    facts: [F(K.year, '2026')],
+    facts: [F(K.role, { tr: 'Taslak kat ve daire yerleşimleri, şartname', en: 'Draft floor and flat layouts, specification' }), F(K.phase, { tr: 'Fizibilite / ön tasarım', en: 'Feasibility / pre-design' }), F(K.year, '2026')],
     sections: [
       { h: { tr: '01 Geriş: mevcut proje üzerinde büyütme', en: '01 Geriş: extending an existing project' }, p: { tr: 'Konutun büyütülmesi kapsamında plan yerleşimlerini geliştirdim. Projenin uygulaması sürüyor.', en: 'I developed the plan layouts for enlarging the house. Construction is ongoing.' } },
       { h: { tr: '02 Merter Cem Apartmanı: taslak plan ve şartname', en: '02 Merter Cem Apartments: draft plan and specification' }, p: { tr: 'İstanbul’daki konut taslak çalışmalarından bir örnek. Kat ve daire yerleşimiyle birlikte teknik şartnamede malzeme ve uygulama esaslarını tarifledim.', en: 'One of my residential draft studies in Istanbul. Along with the floor and apartment layouts, I set out the materials and workmanship principles in the technical specification.' } },
@@ -451,7 +461,7 @@ export const PROJECTS = [
       en: 'I built the 3D model of the store according to the new layout and the requested modules.',
     },
     quip: { tr: '2021’den bir mağaza modeli: sergileme düzeni ve satış tezgâhı.', en: 'A store model from 2021: display layout and sales counter.' },
-    facts: [F(K.office, 'Akrotes Mimarlık'), F(K.year, '2021')],
+    facts: [F(K.office, 'Akrotes Mimarlık'), F(K.role, { tr: 'Üç boyutlu model ve görselleştirme', en: '3D model and visualisation' }), F(K.phase, { tr: 'Tasarım geliştirme', en: 'Design development' }), F(K.year, '2021')],
     sections: [],
     gallery: [
       { cap: { tr: '01 Sergileme düzeni', en: '01 Display layout' } },
@@ -460,35 +470,52 @@ export const PROJECTS = [
     tags: ['ticari'],
   },
   {
-    slug: 'volveras', no: '12', group: 'work', accent: '#A8742F', mono: 'V',
-    title: { tr: 'Volveras', en: 'Volveras' },
-    type: { tr: 'Ayakkabı mağazası / Cephe ve iç mekân görselleştirmesi', en: 'Shoe store / Façade and interior visualisation' },
+    slug: 'uygulama', no: '12', group: 'work', year: '2026', office: 'Aktaş Mimarlık', accent: '#3A4A5C', mono: '▦',
+    place: { tr: 'Aksaray', en: 'Aksaray, Türkiye' },
+    title: { tr: 'Uygulama Projesi', en: 'Construction Drawing Set' },
+    type: { tr: 'Konut / Ruhsat ve uygulama projesi', en: 'Residential / Permit and construction drawings' },
     summary: {
-      tr: 'Ayakkabı mağazası için cephe ve iç mekân görselleştirmesi.',
-      en: 'Façade and interior visualisation for a shoe store.',
+      tr: 'Bodrum, zemin ve normal katlarda 16 daireli, asansörlü bir konut yapısının belediyeye sunulan mimari uygulama projesi. Kat planları 1/50, kesitler ve görünüşler, duvar, çatı, merdiven ve asansör detayları 1/20 ile 1/5 ölçeklerinde tek bir pafta setinde.',
+      en: 'The architectural construction drawings submitted to the municipality for a 16-flat residential block with a lift and a basement car park. Floor plans at 1:50, sections and elevations, and wall, roof, stair and lift details at 1:20 and 1:5 in one sheet set.',
     },
-    quip: { tr: 'Ayakkabı mağazası, cephesiyle birlikte.', en: 'A shoe store, façade included.' },
-    facts: [F(K.type, { tr: 'Mağaza görselleştirmesi', en: 'Store visualisation' })],
-    sections: [],
-    gallery: [{ cap: { tr: 'Cephe ve iç mekân', en: 'Façade and interior' } }],
-    tags: ['ticari'],
+    quip: {
+      tr: 'Belediyeye giden pafta seti: plandan 1/5 merdiven detayına kadar.',
+      en: 'The set that went to the municipality: from floor plan down to a 1:5 stair detail.',
+    },
+    facts: [
+      F(K.office, 'Aktaş Mimarlık'),
+      F(K.role, { tr: 'Mimari uygulama projesinin çizimi: kat planları, kesitler, görünüşler, detaylar, alan hesapları ve antet düzeni', en: 'Drawing the architectural construction set: floor plans, sections, elevations, details, area schedules and title blocks' }),
+      F(K.phase, { tr: 'Ruhsat / uygulama projesi', en: 'Permit / construction documentation' }),
+      F({ tr: 'Yazılım', en: 'Software' }, 'AutoCAD'),
+      F(K.year, '2026'),
+    ],
+    sections: [
+      {
+        h: { tr: 'Pafta seti', en: 'The sheet set' },
+        p: {
+          tr: 'Set; vaziyet ve aplikasyon planı, kalıp planı, bodrum, zemin ve normal kat planları, çatı planı, A-A ve B-B kesitleri, dört cephe görünüşü ve detay paftasından oluşuyor. Her pafta aynı antet, ölçek ve katman düzeniyle çizildi; mahal listesi ve daire başına net ve brüt alanlar planların üzerinde.',
+          en: 'The set comprises the site and setting-out plan, the structural layout, basement, ground and typical floor plans, the roof plan, sections A-A and B-B, four elevations and a detail sheet. Every sheet follows the same title block, scale and layer system; room schedules and net and gross areas for each flat sit on the plans.',
+        },
+      },
+      {
+        h: { tr: 'Ölçekten ölçeğe', en: 'From scale to scale' },
+        p: {
+          tr: 'Kat planlarında akslar, ölçüler ve kotlar; kesitlerde döşeme, çatı ve temel katmanları; detay paftasında dış ve iç duvar kesitleri 1/20, merdiven basamakları 1/5, asansör kuyusu ve makine dairesi 1/20 ölçekte çözüldü. Yangın, su yalıtımı, akustik ve erişilebilirlik notları ilgili paftalara işlendi.',
+          en: 'The floor plans carry grids, dimensions and levels; the sections resolve the floor, roof and foundation build-ups; the detail sheet resolves the external and internal wall sections at 1:20, the stair treads at 1:5 and the lift shaft and machine room at 1:20. Fire, waterproofing, acoustic and accessibility notes are placed on the relevant sheets.',
+        },
+      },
+    ],
+    gallery: [
+      { cap: { tr: 'Zemin kat planı / Ölçek 1/50', en: 'Ground-floor plan / Scale 1:50' } },
+      { cap: { tr: 'A-A ve B-B kesitleri, dış ve iç duvar detayları', en: 'Sections A-A and B-B, external and internal wall details' } },
+      { cap: { tr: 'Batı, güney, doğu ve kuzey cepheleri', en: 'West, south, east and north elevations' } },
+      { cap: { tr: 'Detay paftası: kapı-pencere, çatı, ıslak hacim, merdiven ve asansör', en: 'Detail sheet: doors and windows, roof, wet room, stair and lift' } },
+      { cap: { tr: 'Merdiven nokta detayları / Ölçek 1/5', en: 'Stair details / Scale 1:5' } },
+    ],
+    tags: ['konut', 'uygulama'],
   },
   {
-    slug: 'ay-reklam', no: '13', group: 'work', accent: '#B8322A', mono: 'A',
-    title: { tr: 'Ay Reklam', en: 'Ay Reklam' },
-    type: { tr: 'Fabrika ve ofis / Cephe konsepti', en: 'Factory and office / Façade concept' },
-    summary: {
-      tr: 'Fabrika ve ofis yapısı için cephe konsepti.',
-      en: 'A façade concept for a factory and office building.',
-    },
-    quip: { tr: 'Fabrika ve ofis için bir cephe konsepti.', en: 'A façade concept for a factory and office.' },
-    facts: [F(K.type, { tr: 'Cephe konsepti', en: 'Façade concept' })],
-    sections: [],
-    gallery: [{ cap: { tr: 'Cephe konsepti', en: 'Façade concept' } }],
-    tags: ['endüstriyel', 'cephe'],
-  },
-  {
-    slug: 'kultur-muzesi', no: '14', group: 'academic', year: '2022 – 2023', accent: '#9C4A2C', mono: 'K',
+    slug: 'kultur-muzesi', no: '13', group: 'academic', year: '2022 – 2023', accent: '#9C4A2C', mono: 'K',
     title: { tr: 'Kültür Müzesi', en: 'Museum of Culture' },
     type: { tr: 'Akademik proje', en: 'Academic project' },
     summary: {
@@ -496,7 +523,7 @@ export const PROJECTS = [
       en: 'A cultural building that brings together exhibition spaces, workshops, a conference hall and a foyer. Architectural design, modelling and technical drawings.',
     },
     quip: { tr: 'Eğrisel bir örtünün altında sergi, atölye ve konferans salonu.', en: 'Exhibitions, workshops and a conference hall under one curved roof.' },
-    facts: [F(K.type, { tr: 'Akademik proje', en: 'Academic project' }), F(K.role, { tr: 'Mimari tasarım, modelleme ve teknik çizimler', en: 'Architectural design, modelling and technical drawings' }), F(K.year, '2022 – 2023')],
+    facts: [F(K.type, { tr: 'Akademik proje', en: 'Academic project' }), F(K.role, { tr: 'Mimari tasarım, modelleme ve teknik çizimler', en: 'Architectural design, modelling and technical drawings' }), F(K.year, '2022 – 2023'), F(K.phase, { tr: 'Konsept → teknik çizim', en: 'Concept → technical drawings' })],
     sections: [],
     gallery: [
       { cap: VIS },
@@ -508,15 +535,15 @@ export const PROJECTS = [
     tags: ['kültür', 'akademik'],
   },
   {
-    slug: 'konut-rezidans', no: '15', group: 'academic', year: '2023 – 2024', accent: '#2F5D45', mono: 'K',
+    slug: 'konut-rezidans', no: '14', group: 'academic', year: '2023 – 2024', accent: '#2F5D45', mono: 'K',
     title: { tr: 'Konut ve Rezidans', en: 'Housing & Residences' },
     type: { tr: 'Akademik proje', en: 'Academic project' },
     summary: {
       tr: 'Mimarlık eğitimi sırasında geliştirilen bu çalışma, dört konut tipini ortak açık alanlar çevresinde bir araya getiren 16 blokluk bir yerleşkeyi ele alır. Tasarım, modelleme ve çizimler bana aittir.',
       en: 'Developed during my architectural studies, this project is a 16-block settlement that gathers four housing types around shared open spaces. The design, modelling and drawings are my own.',
     },
-    quip: { tr: '16 blok, 4 konut tipi, ortak açık alanlar. Çizimlerin hepsi benim!', en: '16 blocks, 4 housing types, shared open spaces. Every drawing is mine!' },
-    facts: [F(K.type, { tr: 'Akademik proje', en: 'Academic project' }), F(K.role, { tr: 'Tasarım, modelleme ve çizimler', en: 'Design, modelling and drawings' }), F(K.year, '2023 – 2024')],
+    quip: { tr: '16 blok, 4 konut tipi, ortak açık alanlar. Tüm çizimler bana ait.', en: '16 blocks, 4 housing types, shared open spaces. All drawings are my own.' },
+    facts: [F(K.type, { tr: 'Akademik proje', en: 'Academic project' }), F(K.role, { tr: 'Tasarım, modelleme ve çizimler', en: 'Design, modelling and drawings' }), F(K.year, '2023 – 2024'), F(K.phase, { tr: 'Konsept → teknik çizim', en: 'Concept → technical drawings' })],
     sections: [
       { h: { tr: 'Yerleşim ve açık alanlar', en: 'Layout & open spaces' }, p: { tr: 'Konut tipleri ortak açık alanlar çevresinde gruplandı: 1+1 (2 yapı), 2+1 (8 yapı), 3+1 (2 yapı), 4+1 (4 yapı). Çalışma, eğitim sürecindeki tasarım ve planlama yaklaşımımı yansıtır.', en: 'The housing types are grouped around shared open spaces: 1+1 (2 buildings), 2+1 (8), 3+1 (2) and 4+1 (4). The work reflects my approach to design and planning during my studies.' } },
     ],
@@ -531,15 +558,15 @@ export const PROJECTS = [
     tags: ['konut', 'akademik'],
   },
   {
-    slug: 'lojistik', no: '16', group: 'academic', year: '2023', accent: '#3E7C8C', mono: 'L',
+    slug: 'lojistik', no: '15', group: 'academic', year: '2023', accent: '#3E7C8C', mono: 'L',
     title: { tr: 'Lojistik Merkezi', en: 'Logistics Centre' },
     type: { tr: 'Akademik proje', en: 'Academic project' },
     summary: {
       tr: 'Tren garı, yolcu alanları ve peronlar. Mimari tasarım, modelleme, görselleştirme ve teknik çizimler.',
       en: 'A railway station with passenger areas and platforms. Architectural design, modelling, visualisation and technical drawings.',
     },
-    quip: { tr: 'Tren garı ve peronlar. Çuf çuf!', en: 'A station and its platforms. Choo choo!' },
-    facts: [F(K.type, { tr: 'Akademik proje', en: 'Academic project' }), F(K.role, { tr: 'Mimari tasarım, modelleme, görselleştirme ve teknik çizimler', en: 'Architectural design, modelling, visualisation and technical drawings' }), F(K.year, '2023')],
+    quip: { tr: 'Tren garı, yolcu holü ve peronlar.', en: 'A station, its passenger hall and platforms.' },
+    facts: [F(K.type, { tr: 'Akademik proje', en: 'Academic project' }), F(K.role, { tr: 'Mimari tasarım, modelleme, görselleştirme ve teknik çizimler', en: 'Architectural design, modelling, visualisation and technical drawings' }), F(K.year, '2023'), F(K.phase, { tr: 'Konsept → teknik çizim', en: 'Concept → technical drawings' })],
     sections: [],
     gallery: [
       { cap: VIS },
@@ -613,7 +640,7 @@ export function galleryOf(slug) {
   const item = getItem(slug);
   const media = MEDIA[slug] || [];
   return media.map((m, i) => ({
-    url: imgUrl(slug, i), url800: imgUrl(slug, i, 800), srcset: imgSrcset(slug, i),
+    url: imgUrl(slug, i, m.hi ? 2400 : 1600), url800: imgUrl(slug, i, 800), srcset: imgSrcset(slug, i),
     w: m.w, h: m.h, alpha: m.alpha, kind: m.kind, cap: item?.gallery?.[i]?.cap, ground: item?.gallery?.[i]?.ground,
     pins: PINS[slug]?.[i]?.pins || null, scale: PINS[slug]?.[i]?.scale || null,
   }));

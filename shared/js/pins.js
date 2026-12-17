@@ -76,6 +76,26 @@ export const PINS = {
       P(64, 63, 'Kardiyo ve reformer alanları.', 'Cardio and reformer areas.'),
     ] },
   },
+  uygulama: {
+    0: { scale: '1/50', pins: [
+      P(34, 33, 'Her dairede net ve brüt alan planın üzerinde (ör. Daire 1: net 59,22 m², brüt 74,73 m²).', 'Net and gross areas are written on every flat (e.g. Flat 1: 59.22 m² net, 74.73 m² gross).'),
+      P(47, 46, 'Merdiven ve asansör çekirdeği; korunumlu merdiven holü 120 dakika yangına dayanıklı.', 'Stair and lift core; the protected stair hall is rated for 120 minutes of fire resistance.'),
+      P(43, 57, 'Asansör kuyusu 2,00 × 2,20 m, 10 kişilik.', 'Lift shaft 2.00 × 2.20 m, 10-person car.'),
+      P(23, 21, 'Kapalı otopark rampası: genişlik 380 cm, eğim %5,90.', 'Covered car-park ramp: 380 cm wide, 5.90% slope.'),
+      P(66, 49, 'Bina girişi ve engelli erişimi; bahçe yolu ve rampalar kaymaz yüzeyli.', 'Building entrance and accessible route; garden path and ramps have non-slip surfaces.'),
+    ] },
+    1: { scale: '1/50', pins: [
+      P(27, 44, 'Bodrum katta otopark ve su deposu; temel ve perde duvarlarda su yalıtımı notu.', 'Basement car park and water tank; waterproofing note for the foundation and retaining walls.'),
+      P(47, 64, 'B-B kesiti merdiven kovasından geçiyor; her kat sahanlığı kotlandı.', 'Section B-B cuts through the stair; every landing is levelled.'),
+      P(38, 8, 'Ahşap çatı konstrüksiyonu ve kiremit örtü.', 'Timber roof structure with tiled covering.'),
+      P(92, 60, '15’lik bims dış duvar, 5 cm XPS mantolama; 10’luk iç duvar detayları 1/20.', '15 cm pumice-block external wall with 5 cm XPS insulation; 10 cm internal wall details at 1:20.'),
+    ] },
+    2: { scale: '1/50' },
+    3: { scale: '1/20 – 1/5' },
+    4: { scale: '1/5', pins: [
+      P(12, 55, 'Basamak 27 cm; kaplama, harç ve tesviye katmanları milimetre düzeyinde ölçülendirildi.', 'Treads are 27 cm; finish, mortar and screed layers are dimensioned to the millimetre.'),
+    ] },
+  },
   'plan-cozumu': {
     0: { pins: [
       P(26, 46, 'Açık mutfak (30 m²), adayla salona bağlanıyor.', 'Open kitchen (30 m²) linked to the living room by an island.'),
