@@ -487,7 +487,7 @@ export const PROJECTS = [
       F(K.role, { tr: 'Çalışma konularının seçimi: sergi, oyun sahnesi ve cephe aracı', en: 'Choice of the three areas to explore: exhibition, game scene and façade tool' }),
       F(K.phase, { tr: 'Konsept proje', en: 'Concept project' }),
       F({ tr: 'Yazılım', en: 'Software' }, 'Blender, Unreal Engine 5.7, three.js'),
-      F({ tr: 'Yapay zekâ kullanımı', en: 'Use of AI' }, { tr: 'Konsepti, planı, sergi tasarımını, üç boyutlu modeli ve metinleri yapay zekâ üretti; cephe aracının kodunu da yapay zekâ yazdı.', en: 'AI produced the concept, the plan, the exhibition design, the 3D model and the texts; it also wrote the code of the façade tool.' }),
+      F({ tr: 'Yapay zekâ kullanımı', en: 'Use of AI' }, { tr: 'Konsepti, planı, sergi tasarımını, üç boyutlu modeli ve metinleri yapay zekâ üretti; renderlar görüntü üreten yapay zekâ ile işlendi. Cephe aracının kodunu da yapay zekâ yazdı.', en: 'AI produced the concept, the plan, the exhibition design, the 3D model and the texts; the renders were reworked with image-generating AI. AI also wrote the code of the façade tool.' }),
       F(K.year, '2026'),
     ],
     sections: [
@@ -533,13 +533,13 @@ export const PROJECTS = [
       w: 864, h: 1080,
       title: { tr: 'Kısa film', en: 'Short film' },
       text: {
-        tr: 'Film cepheden başlar ve ziyaretçinin sırasıyla beş salondan geçer: Nehir, Toprak, Çark, Ateş, Kap. Görüntüler modelin Blender Cycles çıktısıdır. Süre 19 saniye, sesli.',
-        en: 'The film starts at the façade and passes through the five galleries in the visitor’s order: River, Earth, Wheel, Fire, Vessel. The footage is Blender Cycles output of the model. 19 seconds, with sound; on-screen titles are in Turkish.',
+        tr: 'Film cepheden başlar ve ziyaretçinin sırasıyla beş salondan geçer: Nehir, Toprak, Çark, Ateş, Kap. Görüntüler sayfadaki renderlardan üretildi: her plan, tek bir karenin üzerinde yavaş bir kamera hareketidir. Süre 19 saniye, sesli.',
+        en: 'The film starts at the façade and passes through the five galleries in the visitor’s order: River, Earth, Wheel, Fire, Vessel. It is made from the renders on this page: each shot is a slow camera move over a single still. 19 seconds, with sound; on-screen titles are in Turkish.',
       },
     },
     renderNote: {
-      tr: 'Renderlar, kodla kurulan modelin Blender Cycles çıktısıdır; görüntü üreten yapay zekâ kullanılmadı.',
-      en: 'The renders are Blender Cycles output of the code-built model; no image-generating AI was used.',
+      tr: 'Renderlar, kodla kurulan modelin Blender Cycles çıktısından hazırlandı; malzeme, ışık, bitki ve insanlar görüntü üreten yapay zekâ ile (Google Nano Banana 3) işlendi.',
+      en: 'The renders started as Blender Cycles output of the code-built model; materials, light, planting and people were then reworked with image-generating AI (Google Nano Banana 3).',
     },
     gallery: [
       { cap: { tr: 'Giriş cephesi ve fırın kulesi', en: 'Entrance façade and kiln tower' } },
