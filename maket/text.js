@@ -4,6 +4,7 @@
 /** Maket etiketleri icin kisa adlar. Tam ad hover/odakta gorunur. */
 export const SHORT = {
   valenza: { tr: 'Valenza', en: 'Valenza' },
+  cark: { tr: 'ÇARK Müzesi', en: 'ÇARK Museum' },
   uygulama: { tr: 'Uygulama Projesi', en: 'Drawing Set' },
   gokcebel: { tr: 'Gökçebel', en: 'Gökçebel' },
   yalikavak: { tr: 'Yalıkavak', en: 'Yalıkavak' },
@@ -26,6 +27,7 @@ export const SHORT = {
 export const SHORT_NARROW = {
   moda: { tr: 'Butik', en: 'Boutique' },
   karma: { tr: 'Karma', en: 'Mixed-Use' },
+  cark: { tr: 'ÇARK', en: 'ÇARK' },
   uygulama: { tr: 'Pafta', en: 'Drawings' },
   'plan-cozumu': { tr: 'Plan', en: 'Plans' },
   'kultur-muzesi': { tr: 'Müze', en: 'Museum' },

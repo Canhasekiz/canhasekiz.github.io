@@ -1,0 +1,45 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ÇARK cephe aracı</title><link rel="icon" href="../../shared/img/favicon.svg" type="image/svg+xml">
+<style>
+:root{--k:#2a211c;--s:#6b5a4d;--z:#f1ece3;--c:#d3c8b9;--t:#a4452a}
+*{box-sizing:border-box;margin:0}body{font:15px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;color:var(--k);background:var(--z);height:100dvh;display:grid;grid-template-columns:340px 1fr;overflow:hidden}
+aside{padding:26px 24px;overflow:auto;border-right:1px solid var(--c)}h1{font-size:30px;font-weight:600;line-height:1.05}aside>p{color:var(--s);margin:8px 0 20px}
+#sahne{position:relative;min-width:0;min-height:0}canvas{display:block;touch-action:none}
+.hz{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:20px}button{font:inherit;color:inherit;background:none;border:1px solid var(--c);padding:9px 10px;cursor:pointer;text-align:left;border-radius:3px}
+button:hover{border-color:var(--k)}button[aria-pressed=true]{background:var(--k);color:var(--z);border-color:var(--k)}:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+label{display:grid;grid-template-columns:1fr auto;margin-bottom:11px}label output{color:var(--s);font-variant-numeric:tabular-nums}input{grid-column:1/-1;width:100%;accent-color:var(--t);height:22px}
+.ind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}.ind button{text-align:center}
+#oz{position:absolute;left:24px;bottom:20px;display:flex;gap:30px;pointer-events:none;flex-wrap:wrap}#oz b{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}#oz span{color:var(--s);font-size:13px}
+@media(max-width:800px){body{grid-template:46dvh 1fr/1fr}#sahne{order:-1}aside{border:0;border-top:1px solid var(--c);padding:18px}#oz{left:14px;bottom:10px;gap:16px}#oz b{font-size:18px}h1{font-size:24px}}
+</style></head><body>
+<aside><h1>ÇARK cephe aracı</h1><p>Pişmiş toprak çubuklar girişe ve pencereye yaklaştıkça açılır. Görünümü sürükleyerek döndürün.</p><p>Konsept proje. Can Hasekiz, mimar, 2026. Kodu yapay zekâ ile yazıldı.</p><div class="hz" id="hz"></div><div id="sr"></div>
+<div class="ind"><button id="bj">JSON</button><button id="bd">DXF</button><button id="bp">Görüntü</button></div></aside>
+<main id="sahne"><div id="oz" aria-live="polite"></div></main>
+<script src="three.paket.js"></script><script src="cephe_motor.js"></script><script src="ayarlar.js"></script><script>
+THREE.ColorManagement.legacyMode=false;const $=q=>document.getElementById(q),kap=$("sahne"),R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;kap.prepend(R.domElement);
+const S=new THREE.Scene;S.background=new THREE.Color(0xe9e2d6);S.fog=new THREE.Fog(0xe9e2d6,70,160);
+const C=new THREE.PerspectiveCamera(32,1,.5,400),O=new THREE.OrbitControls(C,R.domElement);C.position.set(-27,10,52);O.target.set(-1,3.2,4);O.maxPolarAngle=1.53;O.minDistance=8;O.maxDistance=95;O.enableDamping=true;
+S.add(new THREE.HemisphereLight(0xdfe8f5,0xa8937c,.6));const G=new THREE.DirectionalLight(0xffe9d0,1.45);G.castShadow=true;G.shadow.mapSize.set(4096,4096);Object.assign(G.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:1,far:160});G.shadow.bias=-.0004;G.shadow.normalBias=.03;S.add(G);
+const mt=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+// plan (x,y) -> sahne (x-18, z=15-y)
+function kutu(x0,y0,z0,x1,y1,z1,m){const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),m);b.position.set((x0+x1)/2-18,(z0+z1)/2,15-(y0+y1)/2);b.castShadow=b.receiveShadow=true;S.add(b);return b}
+kutu(-150,-150,-1,186,180,-.35,mt(0xc9bda9));kutu(6,-14,-.35,30,-.2,0,mt(0xb9b0a3));kutu(-.2,-.2,-.35,36.2,30.2,6.45,mt(0x8a6a50));
+const cam=mt(0x1c1613,.25);for(const c in Cephe.ACIK)for(const[a,b,h]of Cephe.ACIK[c]){const q={guney:[a,-.24,b,-.19],kuzey:[a,30.19,b,30.24],bati:[-.24,a,-.19,b],dogu:[36.19,a,36.24,b]}[c];kutu(q[0],q[1],0,q[2],q[3],h,cam)}
+const kule=new THREE.Mesh(new THREE.CylinderGeometry(5.4,5.4,4.8,72),mt(0x8f4a30));kule.position.set(0,8.85,1);kule.castShadow=true;S.add(kule);
+let M,p,son;const cm=mt(0xb5583a,.8),bg=new THREE.BoxGeometry(1,1,1),o3=new THREE.Object3D;
+const SR=[["amin","En dar aralık",.12,.4,.01,"m"],["amax","En geniş aralık",.2,.6,.01,"m"],["a0","Kapalı bölgede dönüş",0,90,1,"°"],["a1","Açıklıkta dönüş",0,90,1,"°"],["R","Etki mesafesi",2,18,.5,"m"],["genlik","Dalga derinliği",0,.3,.01,"m"],["periyot","Dalga boyu",3,24,.5,"m"],["d","Çubuk derinliği",.08,.3,.01,"m"]];
+const tr=(v,n=0)=>v.toLocaleString("tr-TR",{minimumFractionDigits:n,maximumFractionDigits:n});
+function kur(){p.amax=Math.max(p.amax,p.amin);son=Cephe.uret(p);const c=son.cubuklar;
+ if(M){S.remove(M);M.dispose()}M=new THREE.InstancedMesh(bg,cm,c.length);M.castShadow=M.receiveShadow=true;const r=new THREE.Color;
+ c.forEach((q,i)=>{o3.position.set(q.x-18,(q.z0+q.z1)/2,15-q.y);o3.rotation.set(0,q.aci_derece*Math.PI/180,0);o3.scale.set(q.w,q.z1-q.z0,q.d);o3.updateMatrix();M.setMatrixAt(i,o3.matrix);const t=.9+.2*((i*7919%97)/97);M.setColorAt(i,r.setRGB(t,t,t))});S.add(M);
+ const z=son.ozet;$("oz").innerHTML=`<div><b>${tr(z.adet)}</b><span>çubuk</span></div><div><b>${tr(z.toplam_metre)} m</b><span>toplam uzunluk</span></div><div><b>%${tr(z.kaplama_orani_yuzde.guney)}</b><span>giriş cephesi kapalılığı</span></div>`}
+function goster(){for(const[k,,,,ad,b]of SR){$("r_"+k).value=p[k];$("o_"+k).textContent=tr(p[k],ad<.1?2:ad<1?1:0)+" "+b}}
+function gunes(h){const a=(h-12)/12*Math.PI,y=Math.max(.06,Math.cos(a)*.62+.1);G.position.set(-Math.sin(a)*70,y*80,55);G.color.setHSL(.09,.75,.68+.2*Math.min(1,y));$("o_g").textContent=`${Math.floor(h)}.${h%1?"30":"00"}`}
+$("sr").innerHTML=SR.map(([k,a,n,x,s])=>`<label>${a}<output id="o_${k}"></output><input type="range" id="r_${k}" min="${n}" max="${x}" step="${s}"></label>`).join("")+`<label>Temsili gün saati<output id="o_g"></output><input type="range" id="r_g" min="7" max="18" step=".5" value="15.5"></label>`;
+SR.forEach(([k])=>$("r_"+k).oninput=e=>{p[k]=+e.target.value;document.querySelectorAll("#hz button").forEach(b=>b.setAttribute("aria-pressed",false));kur();goster()});$("r_g").oninput=e=>gunes(+e.target.value);
+Object.keys(AYARLAR).forEach(ad=>{const b=document.createElement("button");b.textContent=ad;b.onclick=()=>{p={...AYARLAR[ad]};document.querySelectorAll("#hz button").forEach(x=>x.setAttribute("aria-pressed",x===b));kur();goster()};$("hz").append(b)});$("hz").firstChild.click();gunes(15.5);
+const in_=(v,t,ad)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v],{type:t}));a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)};
+$("bj").onclick=()=>in_(JSON.stringify(son),"application/json","cubuklar.json");$("bd").onclick=()=>in_(Cephe.dxf(son),"application/dxf","cephe.dxf");$("bp").onclick=()=>R.domElement.toBlob(b=>in_(b,"image/png","cephe.png"));
+function boy(){const w=kap.clientWidth,h=kap.clientHeight;R.setSize(w,h);C.aspect=w/h;C.fov=w/h<1.2?52:34;C.updateProjectionMatrix()}new ResizeObserver(boy).observe(kap);boy();
+R.setAnimationLoop(()=>{O.update();R.render(S,C)});
+</script></body></html>

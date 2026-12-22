@@ -161,6 +161,13 @@ function projectHTML(slug) {
       </a>
       ${p.demo.note ? `<p class="pv__demo-note" id="pv-demo-note">${esc(t(p.demo.note))}</p>` : ''}
     </div>` : '';
+  // Kisa film (kayitta film alani varsa): kendiliginden oynamaz, tiklanana kadar video inmez.
+  const base = `${siteRoot}img/p/${slug}/`;
+  const film = p.film ? `
+    <section class="pv__film">
+      <video controls playsinline preload="none" width="${p.film.w}" height="${p.film.h}" poster="${esc(base)}film-poster.webp" src="${esc(base)}film.mp4" aria-label="${esc(t(p.title))}: ${esc(t(p.film.title))}"></video>
+      <div class="pv__sec"><h3>${esc(t(p.film.title))}</h3><p>${esc(t(p.film.text))}</p></div>
+    </section>` : '';
   const { prev, next } = neighbours(slug);
   return `
     <article class="pv__page pv__page--${p.group}" data-slug="${slug}" style="--accent:${p.accent}">
@@ -176,12 +183,13 @@ function projectHTML(slug) {
       ${p.highlight ? `<blockquote class="pv__hl"><p>${esc(t(p.highlight))}</p></blockquote>` : ''}
       ${sections ? `<div class="pv__secs">${sections}</div>` : ''}
       ${demo}
+      ${film}
       ${steps}
       ${imgs.length ? `<div class="pv__grid">${imgs.map((g) => figure(g, idx(g), slug)).join('')}</div>` : ''}
       ${secs.length ? `<section class="pv__secblock"><h3 class="pv__subhead">${esc(t(UI.secH))}</h3><p class="pv__note">${esc(t(UI.secNote))}</p>${secs.map((g) => figure(g, idx(g), slug)).join('')}</section>` : ''}
       ${plans.length ? `<h3 class="pv__subhead">${esc(t(UI.drawings))}</h3><div class="pv__grid pv__grid--plans">${plans.map((g) => figure(g, idx(g), slug)).join('')}</div><p class="pv__note">${esc(t(UI.scaleNote))}</p>` : ''}
       <footer class="pv__foot">
-        ${p.group !== 'tool' ? `<p class="pv__note">${esc(t(PROFILE.renderNote))}</p>` : ''}
+        ${p.group !== 'tool' ? `<p class="pv__note">${esc(t(p.renderNote || PROFILE.renderNote))}</p>` : ''}
         ${ctaHTML()}
         <nav class="pv__pn" aria-label="${esc(t(UI.project))}">
           <button class="pv__pncard" type="button" data-act="goto" data-slug="${prev.slug}"><span>‹ ${esc(t(UI.prevProject))}</span><strong>${esc(t(prev.title))}</strong></button>

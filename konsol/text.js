@@ -9,6 +9,7 @@ const N_TOOL = ALL.length - N_PROJ;
 /** Kartus etiketindeki kisa adlar. Tam ad hover/odakta TV ekraninda gorunur. */
 export const SHORT = {
   valenza: { tr: 'Valenza', en: 'Valenza' },
+  cark: { tr: 'ÇARK Müzesi', en: 'ÇARK Museum' },
   uygulama: { tr: 'Uygulama Projesi', en: 'Drawing Set' },
   gokcebel: { tr: 'Gökçebel', en: 'Gökçebel' },
   yalikavak: { tr: 'Yalıkavak', en: 'Yalıkavak' },

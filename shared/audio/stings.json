@@ -77,6 +77,13 @@
   "bpm": 104
  },
  {
+  "file": "proje/kultur-muzesi.mp3",
+  "slug": "cark",
+  "dropAt": 3.0,
+  "title": "kultur-muzesi_5204",
+  "bpm": 104
+ },
+ {
   "file": "proje/plan-cozumu.mp3",
   "slug": "uygulama",
   "dropAt": 3.0,

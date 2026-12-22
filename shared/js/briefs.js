@@ -70,6 +70,14 @@ export const BRIEFS = {
     'Konutlara hizmet veren ortak giriş, cephe ve daire içleriyle birlikte modellenip görselleştirildi.',
     'The residents’ shared entrance was modelled and visualised together with the façade and the flat interiors.',
   ),
+  cark: B(
+    'Menemen çömlekçiliğini vitrinlerle değil, yürünen bir deneyimle anlatan kurgusal bir müze tasarlamak.',
+    'To design a fictional museum that tells the story of Menemen pottery through a walk rather than display cases alone.',
+    'Müzeyi bir kabın yapım sırasına göre kurmak: önce malzeme, sonra hareket, en son ısı.',
+    'Arrange the museum in the order a pot is made: first the material, then the movement and finally the heat.',
+    'Beş salon, fırın kulesinin çevresinde tek yönlü bir halkaya dizildi. Renderlar, oyun sahnesi ve cephe aracı aynı plan ölçülerini kullanır.',
+    'Five galleries were set out in a one-way loop around the kiln tower. The renders, the game scene and the façade tool all use the same plan dimensions.',
+  ),
   uygulama: B(
     'Asansörlü, bodrumlu, 16 daireli bir konut yapısı için belediyeye sunulacak mimari uygulama projesi.',
     'A 16-flat residential block with a lift and a basement needed an architectural construction set for municipal submission.',

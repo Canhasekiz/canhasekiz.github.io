@@ -76,6 +76,16 @@ export const PINS = {
       P(64, 63, 'Kardiyo ve reformer alanları.', 'Cardio and reformer areas.'),
     ] },
   },
+  cark: {
+    11: { pins: [
+      P(84, 47, '1 Nehir (188,2 m²): su aynasının üzerinde asılı 342 damla.', '1 River (188.2 m²): 342 drops hanging above the reflecting pool.'),
+      P(69, 5.5, '2 Toprak (169,0 m²): katmanlı duvar, önünde dokunma masaları.', '2 Earth (169.0 m²): the layered wall with touch tables in front.'),
+      P(25.5, 14, '3 Çark (169,0 m²): dönen platformda 26 dilime ayrılmış kap.', '3 Wheel (169.0 m²): a vessel cut into 26 slices on a turning platform.'),
+      P(50, 35.7, '4 Ateş (78,5 m²): 11 m yüksekliğindeki fırın kulesi; dördüncü durakta girilir.', '4 Fire (78.5 m²): the 11 m high kiln tower, entered at the fourth stop.'),
+      P(17, 42, '5 Kap (188,2 m²): kapların sergilendiği raf duvarları.', '5 Vessel (188.2 m²): shelf walls displaying the pots.'),
+      P(52, 85, 'Yol giriş meydanında başlar ve burada biter; giriş ve çıkış aynı fuayeden.', 'The route begins and ends on the entrance square; visitors enter and leave through the same foyer.'),
+    ] },
+  },
   uygulama: {
     0: { scale: '1:50', pins: [
       P(34, 33, 'Her dairede net ve brüt alan planın üzerinde (ör. Daire 1: net 59,22 m², brüt 74,73 m²).', 'Net and gross areas are written on every flat (e.g. Flat 1: 59.22 m² net, 74.73 m² gross).'),

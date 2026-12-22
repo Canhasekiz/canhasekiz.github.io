@@ -241,6 +241,30 @@ const BUILD = {
     floorLines(k, 0.62, 0.62, 0.5, -0.3, 0.3, 1.0, 0.14);
     k.tree(0.4, 0.42, 0.7, 0.3); k.tree(0.7, 0.42, 0.7, 0.3);
   },
+  // CARK muzesi: catisi kaldirilmis bes salon, ortada firin kulesi, cubuk cephe, giris meydani (plan olculeri, 1 birim = 1 m)
+  cark(k) {
+    const S = 0.048; const H = 0.38; const X = (v) => (v - 18) * S; const Z = (v) => (v - 15) * S - 0.33;
+    const wall = (x0, y0, x1, y1, h = H, m = 'card') => k.box(Math.max(0.022, (x1 - x0) * S), h, Math.max(0.022, (y1 - y0) * S), X((x0 + x1) / 2), 0.02, Z((y0 + y1) / 2), m);
+    k.box(24 * S, 0.012, 14 * S, X(18), 0, Z(37), 'card2');                          // giris meydani
+    k.box(36 * S, 0.02, 30 * S, X(18), 0, Z(15), 'card2');                           // doseme
+    wall(0, 0, 36, 0); wall(0, 0, 0, 30); wall(36, 0, 36, 30);                       // dis duvarlar
+    wall(0, 30, 15, 30); wall(21, 30, 36, 30); k.glass(6 * S, 0.17, X(18), 0.02, Z(30));
+    wall(0, 10, 15, 10); wall(18, 10, 29.5, 10); wall(32.5, 10, 36, 10);             // ic duvarlar
+    wall(18, 0, 18, 3.3); wall(18, 6.4, 18, 10); wall(26, 10, 26, 23.8); wall(26, 26.8, 26, 30);
+    wall(10, 10, 10, 14.6); wall(10, 17.2, 10, 23.8); wall(10, 26.8, 10, 30); wall(10, 22, 26, 22);
+    k.cyl(5.4 * S, 0.66, X(18), 0.02, Z(16), 'accent', 36);                          // firin kulesi
+    k.cyl(5.5 * S, 0.02, X(18), 0.68, Z(16), 'card2', 36); k.cyl(1.4 * S, 0.004, X(18), 0.7, Z(16), 'dark', 24);
+    k.box(3.8 * S, 0.012, 13.8 * S, X(31.5), 0.02, Z(21.5), 'dark');                 // su aynasi
+    k.cyl(2.7 * S, 0.02, X(8.2), 0.02, Z(5), 'balsa', 24); k.cyl(0.9 * S, 0.2, X(8.2), 0.04, Z(5), 'balsa', 16, 1.3 * S);
+    const step = 0.9; const wob = (v) => 0.012 * Math.sin(v * 0.57);                 // cubuk cephe (dalgali derinlik)
+    for (let v = 0; v <= 36; v += step) {
+      const door = v > 14.6 && v < 21.4;
+      k.box(0.014, door ? H - 0.17 : H + 0.05, 0.03, X(v), door ? 0.21 : 0, Z(30) + 0.024 + wob(v), 'balsa');
+      k.box(0.014, H + 0.05, 0.03, X(v), 0, Z(0) - 0.024 - wob(v), 'balsa');
+      if (v <= 30) for (const e of [-1, 1]) k.box(0.03, H + 0.05, 0.014, e * (18 * S + 0.024 + wob(v)), 0, Z(v), 'balsa');
+    }
+    k.tree(-0.85, 0.72, 0.8); k.tree(0.86, 0.8, 0.7);
+  },
   // Uygulama projesi: bodrum + 4 kat konut blogu, kirma cati, merdiven cekirdegi
   uygulama(k) {
     const W = 1.3; const D = 0.95;

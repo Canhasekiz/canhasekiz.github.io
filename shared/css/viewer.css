@@ -191,6 +191,15 @@
   .pv__demo-btn:hover, .pv__demo-btn:hover .pv__demo-ico { transform: none; }
 }
 
+/* Ç kuyrugu ikinci satira degmesin */
+.pv__page[data-slug="cark"] .pv__t1 { padding-bottom: .08em; }
+
+/* kisa film (kayitta film alani varsa) */
+.pv__film { margin-top: 44px; display: grid; gap: 24px 40px; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: center; }
+.pv__film video { width: 100%; height: auto; background: #1b1512; border-radius: var(--pv-radius); }
+.pv__film video:focus-visible { outline: 3px solid var(--pv-accent); outline-offset: 3px; }
+@media (max-width: 760px) { .pv__film { grid-template-columns: 1fr; } }
+
 /* araclar: adimlar */
 .pv__steps { margin-top: 48px; }
 .pv__steps ol { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
