@@ -1,0 +1,85 @@
+:root{--kagit:#f4f0e9;--murekkep:#2b2622;--soluk:#6b6157;--mese:#b98a5a;--koyu-mese:#8a5f33;--cizgi:rgba(43,38,34,.16);--bosluk:16px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--murekkep);color:var(--murekkep);font:15px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--koyu-mese);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+
+#sahne{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#sahne.tutuldu{cursor:grabbing}
+#sahne:focus-visible{outline:0;box-shadow:none}
+#sahne:focus-visible::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;border:3px solid var(--koyu-mese);box-shadow:inset 0 0 0 2px #fff}
+.kat{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}
+.kat img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none;backface-visibility:hidden}
+
+#kapilar{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none;transition:opacity .2s}
+#kapilar.gizli{opacity:0;visibility:hidden}
+.kapi{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:22px;background:var(--kagit);box-shadow:0 2px 12px rgba(20,14,8,.28);font-weight:600;white-space:nowrap;pointer-events:auto}
+.kapi svg{width:32px;height:32px;padding:7px;border-radius:50%;background:var(--koyu-mese);fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease-out}
+.kapi:hover svg{transform:translateX(2px)}
+.kapi:active{background:#e8dfd1}
+
+.ust{position:fixed;z-index:3;left:calc(var(--bosluk) + env(safe-area-inset-left));top:calc(var(--bosluk) + env(safe-area-inset-top));background:var(--kagit);border-radius:4px;padding:9px 16px 10px;pointer-events:none}
+.ust h1{font-size:20px;font-weight:600;line-height:1.2;display:flex;align-items:baseline;gap:10px}
+.ust small{font-size:14px;font-weight:400;color:var(--soluk);font-variant-numeric:tabular-nums}
+
+.araclar{position:fixed;z-index:3;right:calc(var(--bosluk) + env(safe-area-inset-right));top:calc(var(--bosluk) + env(safe-area-inset-top));display:flex;background:var(--kagit);border-radius:4px;overflow:hidden}
+.araclar button{display:flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px}
+.araclar button+button{border-left:1px solid var(--cizgi)}
+.araclar svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.araclar button:focus-visible{outline-offset:-4px;box-shadow:none}
+.dur,.oynuyor .oynat{display:none}.oynuyor .dur{display:inline}
+
+.alt{position:fixed;z-index:3;left:calc(var(--bosluk) + env(safe-area-inset-left));right:calc(var(--bosluk) + env(safe-area-inset-right));bottom:calc(var(--bosluk) + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:var(--bosluk);pointer-events:none}
+.plan-kutu,.acilar,#odalar{pointer-events:auto}
+.plan-kutu{width:270px;flex:none;background:var(--kagit);border-radius:4px;padding:10px 10px 8px;display:none}
+.plan-acik .plan-kutu{display:block}
+.plan-kutu svg{display:block;width:100%}
+.plan-kutu p{font-size:12px;color:var(--soluk);margin-top:6px}
+.oda{fill:#e3dace;stroke:var(--murekkep);stroke-width:9;stroke-linejoin:round;cursor:pointer;transition:fill .15s}
+.oda:hover{fill:#dccbb2}.oda.secili{fill:#d9b88f}
+.bos{fill:#efeae1;stroke:var(--murekkep);stroke-width:9;stroke-linejoin:round}
+.balkon{fill:none;stroke:var(--murekkep);stroke-width:5;stroke-dasharray:16 11}
+.aciklik{stroke:var(--kagit);stroke-width:12}
+.koni{fill:var(--koyu-mese);opacity:.38;pointer-events:none}
+.nokta{fill:var(--koyu-mese);stroke:var(--kagit);stroke-width:7;cursor:pointer}
+.nokta.secili{fill:var(--murekkep)}
+
+.gezinme{display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:0;margin-left:auto}
+.acilar{display:flex;gap:8px;align-self:flex-end}
+.acilar button{width:104px;height:62px;border-radius:4px;padding:0;overflow:hidden;border:2px solid var(--kagit);background:var(--kagit)}
+.acilar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.acilar [aria-pressed=true]{border-color:var(--koyu-mese);box-shadow:0 0 0 2px var(--kagit)}
+#odalar{list-style:none;padding:0;display:flex;background:var(--kagit);border-radius:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+#odalar::-webkit-scrollbar{display:none}
+#odalar li{flex:none}
+#odalar button{min-height:46px;padding:0 15px;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent}
+#odalar button:hover{background:#e9e1d4}
+#odalar [aria-current=true]{font-weight:600;border-bottom-color:var(--koyu-mese)}
+#odalar button:focus-visible{outline-offset:-4px;box-shadow:none}
+
+.ipucu,.durum{position:fixed;z-index:4;left:50%;transform:translateX(-50%);background:var(--murekkep);color:var(--kagit);border-radius:4px;padding:10px 16px;text-align:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);transition:opacity .3s}
+.ipucu{top:calc(84px + env(safe-area-inset-top))}
+.ipucu.gitti{opacity:0;visibility:hidden}
+.durum{top:46%}
+.durum button{display:block;min-height:44px;margin:8px auto 2px;padding:0 18px;border-radius:4px;background:var(--kagit);color:var(--murekkep);font-weight:600;pointer-events:auto}
+
+@media (max-width:1100px){.araclar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.araclar button{padding:0 12px}}
+@media (max-width:860px),(max-height:480px){
+  :root{--bosluk:10px}
+  .ust h1{font-size:18px}
+  .alt{flex-direction:column;align-items:stretch}
+  .gezinme{align-items:stretch;margin:0;width:100%}
+  .acilar{justify-content:flex-end}
+  .acilar button{width:84px;height:50px}
+  .plan-kutu{width:auto;align-self:stretch}
+  .plan-kutu svg{max-height:46vh}
+  .plan-acik .acilar{display:none}
+  .plan-acik #kapilar{visibility:hidden}
+}
+@media (max-height:480px){
+  .plan-kutu{position:fixed;left:calc(10px + env(safe-area-inset-left));top:62px;bottom:70px;width:auto;aspect-ratio:1.42}
+  .plan-kutu svg{height:calc(100% - 22px);max-height:none}
+  .kapi{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
