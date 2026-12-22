@@ -474,20 +474,20 @@ export const PROJECTS = [
   {
     slug: 'cark', no: '12', group: 'work', year: '2026', accent: '#A4452A', mono: 'Ç',
     title: { tr: 'ÇARK Müzesi', en: 'ÇARK Museum' },
-    type: { tr: 'Konsept proje / Sergi tasarımı', en: 'Concept project / Exhibition design' },
+    type: { tr: 'Konsept proje / Yapay zekâ tasarımı', en: 'Concept project / Designed by AI' },
     summary: {
-      tr: 'ÇARK, Menemen çömlekçiliği üzerine bir deneyim müzesi için hazırlanmış konsept projedir; gerçek bir arsası ya da işvereni yoktur. Ziyaretçi bir kabın yolunu yürür: nehir, toprak, çark, ateş ve kap. Aynı tasarım üç biçimde çalışıldı: sergi mekânı, Unreal Engine’de gezilebilir bir blokaj sahnesi ve tarayıcıda çalışan bir cephe aracı.',
-      en: 'ÇARK (Turkish for “wheel”) is a concept project for an experience museum about the pottery of Menemen; it has no real site or client. Visitors walk the path of a pot: river, earth, wheel, fire and vessel. The same design was worked out in three forms: the exhibition space, an explorable blockout scene in Unreal Engine and a façade tool that runs in the browser.',
+      tr: 'ÇARK, Menemen çömlekçiliği üzerine bir deneyim müzesi için hazırlanmış konsept projedir. Müzeyi yapay zekâ (Claude) tasarladı; gerçek bir arsası ya da işvereni yoktur. Ziyaretçi bir kabın yolunu yürür: nehir, toprak, çark, ateş ve kap. Aynı tasarım üç biçimde çalışıldı: sergi mekânı, Unreal Engine’de gezilebilir bir blokaj sahnesi ve tarayıcıda çalışan bir cephe aracı.',
+      en: 'ÇARK (Turkish for “wheel”) is a concept project for an experience museum about the pottery of Menemen. The museum was designed by AI (Claude); it has no real site or client. Visitors walk the path of a pot: river, earth, wheel, fire and vessel. The same design was worked out in three forms: the exhibition space, an explorable blockout scene in Unreal Engine and a façade tool that runs in the browser.',
     },
     quip: {
       tr: 'Konsept bir çömlek müzesi: nehirden başlayan yol, ateşten geçip kaplara varıyor.',
       en: 'A concept pottery museum: a one-way path from river to vessel, with fire at its centre.',
     },
     facts: [
-      F(K.role, { tr: 'Konsept ve sergi tasarımı', en: 'Concept and exhibition design' }),
+      F(K.role, { tr: 'Çalışma konularının seçimi: sergi, oyun sahnesi ve cephe aracı', en: 'Choice of the three areas to explore: exhibition, game scene and façade tool' }),
       F(K.phase, { tr: 'Konsept proje', en: 'Concept project' }),
       F({ tr: 'Yazılım', en: 'Software' }, 'Blender, Unreal Engine 5.7, three.js'),
-      F({ tr: 'Yapay zekâ kullanımı', en: 'Use of AI' }, { tr: 'Planı çizen, modeli kuran ve cephe aracını çalıştıran kodu yapay zekâ yazdı.', en: 'AI wrote the code that draws the plan, builds the model and runs the façade tool.' }),
+      F({ tr: 'Yapay zekâ kullanımı', en: 'Use of AI' }, { tr: 'Konsepti, planı, sergi tasarımını, üç boyutlu modeli ve metinleri yapay zekâ üretti; cephe aracının kodunu da yapay zekâ yazdı.', en: 'AI produced the concept, the plan, the exhibition design, the 3D model and the texts; it also wrote the code of the façade tool.' }),
       F(K.year, '2026'),
     ],
     sections: [
