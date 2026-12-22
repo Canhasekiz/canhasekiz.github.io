@@ -2,11 +2,11 @@
    Kütüphane yok, file:// üzerinden de çalışır. Veriler veri.js içindedir. */
 (function () {
 'use strict';
-var V = window.TUR, $ = function (id) { return document.getElementById(id); };
-var ACI = 80 * Math.PI / 180;          // renderların yaklaşık yatay görüş açısı
+var V = window.TUR, GOMULU = window.parent !== window, $ = function (id) { return document.getElementById(id); };
+var ACI = (V.aci || 80) * Math.PI / 180;   // renderların yaklaşık yatay görüş açısı
 var DONUS = .6;                        // kaydırmanın ne kadarı dönüş, ne kadarı kayma
 var PAY = 1.25, ENYAKIN = 2.4;           // sürüklerken izin verilen kendiliğinden yakınlaşma; en çok yakınlaşma
-var ORAN = 16 / 9;
+var ORAN = V.oran || 16 / 9;
 var sahne = $('sahne'), kapiKat = $('kapilar');
 var azHareket = matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -17,7 +17,7 @@ V.odalar.forEach(function (o) {
     sira.push(k[0]);
   });
 });
-function hashKare(h) { for (var i = 0; i < sira.length; i++) if (kareler[sira[i]].hash === h) return sira[i]; return null; }
+function hashKare(h) { if (kareler[h]) return h; for (var i = 0; i < sira.length; i++) if (kareler[sira[i]].hash === h) return sira[i]; return null; }
 
 /* ---------- görüntü geometrisi ---------- */
 var vw, vh, W, H, D;
@@ -198,12 +198,19 @@ function engelOlc() {
   engel.alt = [$('plan-kutu'), $('acilar'), $('odalar')].map(function (e) { return e.getBoundingClientRect(); }).filter(function (d) { return d.width && d.top > vh * .3; });
 }
 function kapilariKoy(m) {
+  var konan = [];
   kapiler.forEach(function (p) {
     var e = ekran(m, p.u, p.v), y = p.w / 2;
     var gor = e[0] > -8 && e[0] < vw + 8 && e[1] > 0 && e[1] < vh;
     // kenardaki kapının etiketi ekranın içinde kalır
     var x = Math.min(vw - y - 8, Math.max(y + 8, e[0])), Y = Math.max(e[1], engel.ust + 30);
     engel.alt.forEach(function (k) { if (x + y > k.left - 8 && x - y < k.right + 8) Y = Math.min(Y, k.top - 30); });
+    for (var i = 0, say = 0; i < konan.length; i++) if (gor && Math.abs(konan[i][0] - x) < konan[i][2] + y + 4 && Math.abs(konan[i][1] - Y) < 46) {
+      if (konan[i][1] - 46 >= engel.ust + 26) Y = konan[i][1] - 46;   // etiketler üst üste binmez: yukarı, yer yoksa yana
+      else { var sg = konan[i][0] + konan[i][2] + y + 8; x = sg + y < vw - 8 ? sg : konan[i][0] - konan[i][2] - y - 8; }
+      i = -1; if (++say > 20) break;
+    }
+    if (gor) konan.push([x, Y, y]);
     p.el.style.visibility = gor ? '' : 'hidden';
     p.el.style.transform = 'translate(' + (x - y).toFixed(1) + 'px,' + (Y - 22).toFixed(1) + 'px)';
   });
@@ -216,10 +223,26 @@ function durum(yazi, yeniden) {
 }
 window.addEventListener('online', function () { if (!$('b-yeniden').hidden) $('b-yeniden').click(); });
 function odakla() { sahne.focus({ preventScroll: true }); }
-function hashYaz(k) { if (location.hash !== '#' + k.hash) history.replaceState(null, '', '#' + k.hash); }
+/* Satış ofisi gibi bir sayfanın içinde (iframe) açılınca iki yönlü haberleşme */
+function haber(tip, ek) { if (GOMULU) window.parent.postMessage(Object.assign({ tur: 1, tip: tip }, ek), '*'); }
+if (GOMULU) {
+  document.documentElement.classList.add('gomulu');
+  window.addEventListener('message', function (e) {
+    var m = e.data; if (e.source !== window.parent || !m || m.tur !== 1) return;
+    if (m.tip === 'pay') { ['ust', 'alt', 'sol', 'sag'].forEach(function (n) { document.documentElement.style.setProperty('--pay-' + n, (+m[n] || 0) + 'px'); }); engelOlc(); yenile(); }
+    else if (m.tip === 'dur') oynat(false);
+    else if (m.tip === 'tus') document.dispatchEvent(new KeyboardEvent('keydown', { key: String(m.tus), bubbles: true, cancelable: true }));
+    else if (m.tip === 'git') { var id = hashKare(String(m.yer)); if (id) { oynat(false); git(id); } else if (aktif) hashYaz(aktif.kare); }
+  });
+  ['pointerdown', 'keydown', 'wheel'].forEach(function (n) { window.addEventListener(n, function () { haber('dokundu'); }, { passive: true, capture: true }); });
+}
+function hashYaz(k) {
+  haber('oda', { yer: k.hash });
+  if (location.hash !== '#' + k.hash) history.replaceState(null, '', '#' + k.hash);
+}
 function arayuz(k) {
   document.querySelector('.ust').hidden = false;
-  $('oda-adi').textContent = k.oda.ad; $('oda-alan').textContent = k.oda.alan;
+  $('oda-adi').textContent = k.oda.ad; $('oda-alan').textContent = k.oda.alan || '';
   document.title = k.oda.ad + ' · ' + V.ad + ' · Etkileşimli Daire Turu';
   kapilariYap(k);
   odaDugme.forEach(function (d) {
@@ -255,6 +278,11 @@ function kur() {
   var x0 = Math.min.apply(0, xs) - p, y0 = Math.min.apply(0, ys) - p;
   $('plan').setAttribute('viewBox', [x0, y0, Math.max.apply(0, xs) + p - x0, Math.max.apply(0, ys) + p - y0].join(' '));
   $('plan').setAttribute('aria-label', 'Kat planı. Odalara alttaki oda listesinden de geçebilirsiniz.');
+  if (V.planResim) {   // çizim yerine döşeli plan görseli; oda alanları üstünde saydam durur
+    var R = V.planResim; $('plan').classList.add('resimli');
+    svg('image', { href: R[0], x: R[1], y: -R[2], width: R[3], height: R[4], preserveAspectRatio: 'none' });
+    $('plan').setAttribute('viewBox', [R[1], -R[2], R[3], R[4]].join(' '));
+  }
   V.balkon.forEach(function (b) { cokgen(b, 'balkon'); }); V.bos.forEach(function (b) { svg('title', {}, cokgen(b.kose, 'bos')).textContent = b.ad; });
   V.odalar.forEach(function (o) {
     var poly = cokgen(o.kose, 'oda'), li = document.createElement('li'), b = document.createElement('button');
@@ -278,6 +306,9 @@ function kur() {
     noktalar.push({ id: id, el: c });
   });
   $('not').textContent = V.not;
+  var vb = $('plan').getAttribute('viewBox').split(' ');
+  document.documentElement.style.setProperty('--plan-en', Math.round(Math.min(250, 290 * vb[2] / vb[3])) + 'px');
+  document.documentElement.style.setProperty('--plan-oran', vb[2] / vb[3]);
 }
 var dar = matchMedia('(max-width:860px),(max-height:480px)');
 function planAc(acik) { document.body.classList.toggle('plan-acik', acik); $('b-plan').setAttribute('aria-expanded', acik); engelOlc(); if (aktif) ciz(aktif); }
@@ -358,7 +389,11 @@ sahne.addEventListener('dblclick', function (e) { if (aktif && !e.target.closest
 ['gesturestart', 'gesturechange'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }); });
 
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') { oynat(false); if (dar.matches) planAc(false); return; }
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'y') { haber('yonetici'); return; }
+  if (e.key === 'Escape') {
+    if (oynuyor) oynat(false); else if (dar.matches && document.body.classList.contains('plan-acik')) planAc(false); else haber('geri');
+    return;
+  }
   if (e.ctrlKey || e.metaKey || e.altKey || !aktif || gecen) return;
   var a = 70, y = { ArrowLeft: [a, 0], ArrowRight: [-a, 0], ArrowUp: [0, a], ArrowDown: [0, -a] }[e.key];
   if (y) kaydir(y[0], y[1]);
@@ -399,7 +434,7 @@ function sahneOyna(no) {
 $('b-plan').addEventListener('click', function () { planAc(!document.body.classList.contains('plan-acik')); if (dar.matches) ipucuGitti(); });
 $('b-oynat').addEventListener('click', function () { oynat(!oynuyor); });
 var kok = document.documentElement, tamAc = kok.requestFullscreen || kok.webkitRequestFullscreen;
-if (!tamAc) $('b-tam').hidden = true;
+if (!tamAc || GOMULU) $('b-tam').hidden = true;   // gömülüyken tam ekran düğmesi ana sayfadadır
 $('b-tam').addEventListener('click', function () {
   if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
   else { var s = tamAc.call(kok); if (s && s.catch) s.catch(function () {}); }
@@ -411,4 +446,5 @@ window.addEventListener('hashchange', function () { var k = hashKare(location.ha
 olc(); kur(); planAc(!dar.matches);
 git(hashKare(location.hash.slice(1)) || hashKare(V.baslangic) || sira[0]);
 setTimeout(ipucuGitti, 9000);
+haber('hazir');
 })();

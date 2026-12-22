@@ -1,0 +1,9 @@
+/* Satış ofisinin renkleri ve yazı tipi */
+@font-face{font-family:Archivo;src:url(../fonts/archivo-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-600.ttf);font-weight:600 700;font-display:swap}
+:root{--kagit:rgba(34,35,37,.84);--murekkep:#f2eee7;--soluk:rgba(242,238,231,.72);--mese:#c08a63;--koyu-mese:#e2b48c;--cizgi:rgba(242,238,231,.18);--uzeri:rgba(242,238,231,.12);--dugme-yazi:#1d1410;--oda-secili:#c08a63;--kose:10px;--perde:blur(16px) saturate(1.2);--zemin:#141416}
+html,body{font-family:Archivo,"Segoe UI",system-ui,-apple-system,sans-serif}
+.ipucu,.durum{background:rgba(34,35,37,.92);color:var(--murekkep)}
+.durum button{background:var(--koyu-mese);color:var(--dugme-yazi)}
+.plan-kutu svg{border-radius:6px;background:#fff}
+.acilar button{border-color:rgba(242,238,231,.55);background:#222}.acilar [aria-pressed=true]{border-color:var(--koyu-mese);box-shadow:0 0 0 2px rgba(20,20,22,.7)}

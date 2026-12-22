@@ -76,8 +76,8 @@
   </nav>
   <div class="tools">
     <div class="daynight" role="group" aria-label="Işık">
-      <button data-light="gunduz" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg><span>Gündüz</span></button>
-      <button data-light="gece" aria-pressed="false"><svg class="ic"><use href="#i-moon"/></svg><span>Gece</span></button>
+      <button data-light="gunduz" aria-label="Gündüz" aria-pressed="true"><svg class="ic"><use href="#i-sun"/></svg><span>Gündüz</span></button>
+      <button data-light="gece" aria-label="Gece" aria-pressed="false"><svg class="ic"><use href="#i-moon"/></svg><span>Gece</span></button>
     </div>
     <button class="iconbtn" id="btnFull" aria-label="Tam ekran"><svg class="ic"><use href="#i-full"/></svg></button>
     <button class="iconbtn" id="btnMore" aria-label="Diğer" aria-haspopup="menu" aria-expanded="false"><svg class="ic"><use href="#i-more"/></svg></button>
@@ -155,17 +155,7 @@
 </section>
 
 <!-- İç mekân -->
-<section id="tourScreen" aria-label="İç mekân gezintisi">
-  <div class="tour-view" id="tourView"></div>
-  <div class="tour-caption">
-    <p class="tour-room" id="tourRoom"></p>
-    <p class="tour-unit" id="tourUnit"></p>
-  </div>
-  <button class="round tour-prev" id="tourPrev" aria-label="Önceki oda"><svg class="ic"><use href="#i-left"/></svg></button>
-  <button class="round tour-next" id="tourNext" aria-label="Sonraki oda"><svg class="ic"><use href="#i-right"/></svg></button>
-  <div class="tour-mini glass" id="tourMini" aria-label="Daire planı"></div>
-  <div class="tour-strip" id="tourStrip" role="listbox" aria-label="Odalar"></div>
-</section>
+<section id="tourScreen" aria-label="İç mekân gezintisi"></section>
 
 <!-- Film -->
 <section id="filmScreen" aria-label="Tanıtım filmi">

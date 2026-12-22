@@ -49,7 +49,7 @@
     return `${bed}+1`;
   };
 
-  const S = { mode: "intro", view: 0, light: "gunduz", floor: 1, unit: null, hoverFloor: null, is3d: false, onlyFree: false, room: 0, filter: "hepsi", sort: ["kat", 1] };
+  const S = { mode: "intro", view: 0, light: "gunduz", floor: 1, unit: null, hoverFloor: null, is3d: false, onlyFree: false, filter: "hepsi", sort: ["kat", 1] };
 
   /* ------------------------------------------------------------ yardımcılar */
   let toastT;
@@ -483,75 +483,36 @@
     const k = th.dataset.sort; S.sort = [k, S.sort[0] === k ? -S.sort[1] : 1]; buildList();
   }));
 
-  /* ------------------------------------------------------------ iç mekân */
-  const R = D.icMekan.odalar;
-  const tv = $("#tourView");
-  let tImg = null, pan = { x: 0, y: 0, s: 1, w: 0, h: 0, vx: 0, vy: 0 }, panRAF = null, drift = 0, lastInput = 0;
-  function buildTour() {
-    $("#tourUnit").textContent = D.icMekan.baslik;
-    $("#tourMini").innerHTML = `<div class="mini-plan"><img src="img/plan/daire1-mini.webp" alt="1. kat, daire 1 planı">${R.map((r, k) => `<button class="hs" data-k="${k}" style="left:${r.x * 100}%;top:${r.y * 100}%" aria-label="${esc(r.ad)}"></button>`).join("")}</div>`;
-    $$("#tourMini .hs").forEach((b) => b.addEventListener("click", () => showRoom(+b.dataset.k)));
-    $("#tourStrip").innerHTML = R.map((r, k) => `<button class="thumb" role="option" data-k="${k}" aria-selected="false"><img src="img/ic/${r.id}-T.webp" alt="" loading="lazy"><span>${esc(r.ad)}</span></button>`).join("");
-    $$("#tourStrip .thumb").forEach((b) => b.addEventListener("click", () => showRoom(+b.dataset.k)));
+  /* ------------------------------------------------------------ iç mekân
+     Etkileşimli daire turu tur/ klasöründedir; tam ekran bir çerçevede açılır ve postMessage ile haberleşir. */
+  const tourBox = $("#tourScreen");
+  let tourFrame = null, tourReady = false, tourAt = "";
+  const toTour = (m) => { if (tourReady) tourFrame.contentWindow.postMessage({ tur: 1, ...m }, "*"); };
+  function openTour() {
+    setHash(tourAt ? `ic/${tourAt}` : "ic");
+    if (tourFrame) return tourInsets();
+    tourFrame = document.createElement("iframe");
+    tourFrame.title = "Etkileşimli daire turu";
+    tourFrame.src = "tur/index.html" + (tourAt ? "#" + encodeURIComponent(tourAt) : "");
+    tourBox.append(tourFrame);
   }
-  function fitPan(img) {
-    const W = tv.clientWidth, H = tv.clientHeight, iw = img.naturalWidth || 2400, ih = img.naturalHeight || 1800;
-    const s = Math.max(W / iw, H / ih) * 1.16;
-    return { s, w: iw * s, h: ih * s, W, H };
+  function closeTour() { if (tourFrame) tourFrame.remove(); tourFrame = null; tourReady = false; tourAt = ""; }
+  /* turun başlığı ve düğmeleri üst çubuğun altında, telefonda alttaki sekmelerin üstünde durur */
+  function tourInsets() {
+    const bar = $(".topbar"), tabs = getComputedStyle($(".tabs")), pad = getComputedStyle(bar);
+    toTour({ tip: "pay", ust: bar.offsetTop + bar.offsetHeight, alt: tabs.position === "fixed" ? $(".tabs").offsetHeight + parseFloat(tabs.bottom) : 0, sol: parseFloat(pad.paddingLeft), sag: parseFloat(pad.paddingRight) });
   }
-  function applyPan() {
-    if (!tImg) return;
-    const f = fitPan(tImg);
-    pan.x = clamp(pan.x, f.W - f.w, 0); pan.y = clamp(pan.y, f.H - f.h, 0);
-    tImg.style.width = f.w + "px"; tImg.style.height = f.h + "px";
-    tImg.style.transform = `translate(${pan.x}px, ${pan.y}px)`;
-  }
-  async function showRoom(k) {
-    k = (k + R.length) % R.length; S.room = k;
-    const r = R[k];
-    const img = new Image(); img.alt = r.ad; img.draggable = false; img.decoding = "async";
-    img.src = `img/ic/${r.id}-${size()}.webp`;
-    try { await img.decode(); } catch (e) {}
-    if (S.room !== k) return;
-    img.style.opacity = 0;
-    tv.append(img);
-    const f = fitPan(img);
-    pan.x = (f.W - f.w) / 2; pan.y = (f.H - f.h) / 2;
-    const old = tImg; tImg = img; applyPan();
-    requestAnimationFrame(() => { img.style.opacity = 1; });
-    if (old) setTimeout(() => old.remove(), 800);
-    $("#tourRoom").textContent = r.ad;
-    $$("#tourMini .hs").forEach((b) => b.classList.toggle("on", +b.dataset.k === k));
-    $$("#tourStrip .thumb").forEach((b) => b.setAttribute("aria-selected", +b.dataset.k === k ? "true" : "false"));
-    const th = $(`#tourStrip .thumb[data-k="${k}"]`); th && th.scrollIntoView({ block: "nearest", inline: "center", behavior: REDUCED ? "auto" : "smooth" });
-    preload(`img/ic/${R[(k + 1) % R.length].id}-${size()}.webp`);
-    if (S.mode === "ic") setHash(`ic/${r.id}`);
-    drift = 0;
-  }
-  (function tourDrag() {
-    let p0 = null;
-    tv.addEventListener("pointerdown", (e) => { p0 = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, t: performance.now() }; tv.setPointerCapture(e.pointerId); pan.vx = pan.vy = 0; lastInput = performance.now(); });
-    tv.addEventListener("pointermove", (e) => {
-      if (!p0) return;
-      const nx = p0.px + (e.clientX - p0.x), ny = p0.py + (e.clientY - p0.y);
-      pan.vx = nx - pan.x; pan.vy = ny - pan.y; pan.x = nx; pan.y = ny; applyPan(); lastInput = performance.now();
-    });
-    const up = () => { p0 = null; };
-    tv.addEventListener("pointerup", up); tv.addEventListener("pointercancel", up);
-    const loop = () => {
-      if (S.mode === "ic" && tImg) {
-        if (!p0 && (Math.abs(pan.vx) > 0.1 || Math.abs(pan.vy) > 0.1)) { pan.x += pan.vx; pan.y += pan.vy; pan.vx *= 0.92; pan.vy *= 0.92; applyPan(); }
-        else if (!p0 && !REDUCED && performance.now() - lastInput > 2500) {
-          drift += 0.0016; const f = fitPan(tImg);
-          pan.x = (f.W - f.w) / 2 + Math.sin(drift) * (f.w - f.W) * 0.45; applyPan();
-        }
-      }
-      panRAF = requestAnimationFrame(loop);
-    };
-    panRAF = requestAnimationFrame(loop);
-  })();
-  $("#tourPrev").addEventListener("click", () => showRoom(S.room - 1));
-  $("#tourNext").addEventListener("click", () => showRoom(S.room + 1));
+  function tourTo(id) { tourAt = id; toTour({ tip: "git", yer: id }); }
+  addEventListener("message", (e) => {
+    const m = e.data;
+    if (!tourFrame || e.source !== tourFrame.contentWindow || !m || m.tur !== 1) return;
+    if (m.tip === "hazir") { tourReady = true; tourInsets(); if (tourAt) tourTo(tourAt); if (S.mode !== "ic") toTour({ tip: "dur" }); }
+    else if (m.tip === "oda") { tourAt = String(m.yer); if (S.mode === "ic") setHash(`ic/${tourAt}`); }
+    else if (m.tip === "dokundu") { tourTouch(); if (!menu.hidden) toggleMenu(false); }
+    else if (m.tip === "geri" && S.mode === "ic") go("bina");
+    else if (m.tip === "yonetici") setAdmin(!ADMIN);
+  });
+  let tourTouch = () => {}; /* kiosk: turdaki dokunuş da bekleme süresini sıfırlar */
 
   /* ------------------------------------------------------------ film ve açılış */
   const portraitNow = () => innerWidth / innerHeight < 0.85;
@@ -602,7 +563,7 @@
       if (!opt.silent) { closeUnit(); setHash(`plan/${S.floor}`); }
     }
     if (mode === "liste") { buildList(); setHash("liste"); }
-    if (mode === "ic") { if (!tImg) showRoom(S.room); else setHash(`ic/${R[S.room].id}`); }
+    if (mode === "ic") openTour(); else if (prev === "ic") { toTour({ tip: "dur" }); if (document.activeElement === tourFrame) { tourFrame.blur(); window.focus(); } }
     if (mode === "film") setHash("film");
     $("#ctaContact").hidden = !hasContact();
   }
@@ -623,7 +584,7 @@
     else if (a === "plan") goPlan(clamp(+b || 1, 1, 3));
     else if (a === "daire" && unitById(b)) { go("plan", { silent: true }); openUnit(b); }
     else if (a === "liste") go("liste");
-    else if (a === "ic") { const k = R.findIndex((r) => r.id === b); if (k >= 0) S.room = k; go("ic"); if (k >= 0 && tImg) showRoom(k); }
+    else if (a === "ic") { if (b) tourTo(b.replace(/^I(?=\d)/, "")); go("ic"); }
     else if (a === "film") go("film");
     else go("intro");
   }
@@ -708,7 +669,7 @@
     if (e.key === "Escape") {
       if (!$("#contactSheet").hidden) return ($("#contactSheet").hidden = true);
       if (!$("#iosSheet").hidden) return ($("#iosSheet").hidden = true);
-      if (S.unit) return closeUnit();
+      if (S.unit && S.mode === "plan") return closeUnit();
       if (S.mode !== "intro" && S.mode !== "bina") return go("bina");
     }
     if (S.mode === "bina") {
@@ -716,7 +677,7 @@
       if (e.key === "ArrowLeft") { hideHint(); showView(S.view - 1, -1); }
       if (["1", "2", "3"].includes(e.key)) goPlan(+e.key);
     }
-    if (S.mode === "ic") { if (e.key === "ArrowRight") showRoom(S.room + 1); if (e.key === "ArrowLeft") showRoom(S.room - 1); }
+    if (S.mode === "ic" && !e.ctrlKey && !e.metaKey && !e.altKey && /^(Arrow|[+=-]$)/.test(e.key)) toTour({ tip: "tus", tus: e.key });
     if (e.key === "n" || e.key === "N") setLight(S.light === "gunduz" ? "gece" : "gunduz");
   });
   addEventListener("hashchange", route);
@@ -726,7 +687,7 @@
     rT = setTimeout(() => {
       const v = VIEWS[S.view]; layout(currentLayer(), v);
       const o = layers[1 - front]; const ov = VIEWS.find((x) => x.id === o.dataset.v); if (ov) layout(o, ov);
-      applyPan(); layoutSlab();
+      tourInsets(); layoutSlab();
       if (S.unit) zoomTo(unitBox(unitById(S.unit).no), 1);
       if (S.mode === "intro") introVideo();
     }, 120);
@@ -735,9 +696,9 @@
   /* kiosk: kimse dokunmazsa açılışa dön */
   if (KIOSK && AY.kioskBekleme > 0) {
     let idle;
-    const reset = () => { clearTimeout(idle); idle = setTimeout(() => { if (S.mode !== "intro" && !autoT) { setLight("gunduz"); go("intro"); } }, AY.kioskBekleme * 1000); };
+    const reset = () => { clearTimeout(idle); idle = setTimeout(() => { if (S.mode !== "intro" && !autoT) { setLight("gunduz"); go("intro"); closeTour(); } }, AY.kioskBekleme * 1000); };
     ["pointerdown", "keydown", "wheel"].forEach((ev) => addEventListener(ev, reset, { passive: true }));
-    reset();
+    reset(); tourTouch = reset;
     $("#miAdmin").hidden = !ADMIN;
   }
 
@@ -746,7 +707,7 @@
   $("#viewDots").innerHTML = VIEWS.map((v, k) => `<button aria-label="${esc(v.ad)}" aria-current="${k === 0}"></button>`).join("");
   $$("#viewDots button").forEach((b, k) => b.addEventListener("click", () => { stopAuto(); hideHint(); showView(k, k > S.view ? 1 : -1); }));
   try { if (localStorage.getItem("valenza.hint")) $("#dragHint").classList.add("gone"); } catch (e) {}
-  buildStrip(); buildPlan(); setFloor(1); buildTour();
+  buildStrip(); buildPlan(); setFloor(1);
   $("#ctaContact").hidden = !hasContact();
   setAdmin(ADMIN);
   if (ADMIN) toast("Yönetici modu açık");
@@ -756,7 +717,7 @@
 
   /* ------------------------------------------------------------ portfolyo demosu şeridi */
   const demoBar = $("#demoBar");
-  const demoOff = () => { body.classList.remove("demo-on"); demoBar.hidden = true; };
+  const demoOff = () => { body.classList.remove("demo-on"); demoBar.hidden = true; tourInsets(); };
   try { if (params.get("serit") === "0" || sessionStorage.getItem("valenza.demoBar") === "0") demoOff(); } catch (e) {}
   $("#demoClose").addEventListener("click", () => { demoOff(); try { sessionStorage.setItem("valenza.demoBar", "0"); } catch (e) {} });
 })();
