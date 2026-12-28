@@ -369,3 +369,9 @@ body.demo-on { --demo-h: 34px; --top: calc(max(14px, env(safe-area-inset-top)) +
   #adminBar { left: 12px; right: 12px; transform: none; flex-wrap: wrap; padding: 12px 14px; }
   #adminBar p { flex: 1 1 100%; }
 }
+
+/* Apartments table on phones: number and floor on two lines, areas never wrap */
+.units td.num { white-space: nowrap; }
+@media (max-width: 640px) {
+  .units td.uname b, .units td.uname span { display: block; margin-left: 0; white-space: nowrap; }
+}
