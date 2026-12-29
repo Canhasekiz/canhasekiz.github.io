@@ -416,3 +416,12 @@
   .pv__ground::after, .pv__ground-line, .pv__ground-tag, .pv__ground-up, .pv__ground-dn { transition: none; }
 }
 .pv__fig--plan .pv__pinbadge { bottom: 40px; }
+
+/* Yan tutulan telefon: kapatma ve geri dugmeleri centigin altinda kalmasin; dokununca kart buyuk kalmasin */
+button, a, [role="button"] { touch-action: manipulation; }
+.pv { --pv-pad: max(clamp(18px, 4vw, 56px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+.pv__lb { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.pv__lb-close { right: max(10px, env(safe-area-inset-right, 0px)); top: max(10px, env(safe-area-inset-top, 0px)); }
+.toast { bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 760px) { .pv__lb-prev, .pv__lb-next { bottom: max(14px, env(safe-area-inset-bottom, 0px)); } }
+@media (hover: none) { .card:hover .card__img img, .pv__zoom:hover img { transform: none; } }
